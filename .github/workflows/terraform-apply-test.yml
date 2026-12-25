@@ -42,10 +42,10 @@ jobs:
         with:
           creds: >
             {
-              "clientId": "31c748f0-b4de-4b33-9b0f-468da0552204",
-              "tenantId": "5828ec3b-6006-47de-96c1-715abf32063c",
-              "subscriptionId": "d14dca3d-36eb-474a-8c2e-12607926f099",
-              "clientSecret": "DPO8Q~ATKH~m5cuTSK~EbvUqTyVxbEYGeWG0Kcea",
+              "clientId": "a8b6fb0a-d83b-47e1-b280-8c0a9fed0dc9",
+              "tenantId": "fefbb96b-b801-41cb-9cc2-afb43acdecb6",
+              "subscriptionId": "655efa33-cdf6-476b-a8db-a0ca7960494c",
+              "clientSecret": "8tg8Q~RtoljJbUBsjIutKBpZUFp3BSQ_LlE~5bEr",
               "activeDirectoryEndpointUrl": "https://login.microsoftonline.com",
               "resourceManagerEndpointUrl": "https://management.azure.com/"
             }
