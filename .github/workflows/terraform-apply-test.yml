@@ -1,0 +1,37 @@
+name: "Terraform Apply for test"
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
+
+jobs:
+  terraform-apply-stage:
+    name: "Terraform Apply for test"
+    runs-on: ubuntu-26.04
+    # environment: localTest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+        with:
+          fetch-depth: 0
+      
+      - name: Login to Azure  # ステップ②：Azure にログイン
+        uses: azure/login@v1
+        with:
+          creds: >
+            {
+              "clientId": "a8b6fb0a-d83b-47e1-b280-8c0a9fed0dc9",
+              "tenantId": "fefbb96b-b801-41cb-9cc2-afb43acdecb6",
+              "subscriptionId": "655efa33-cdf6-476b-a8db-a0ca7960494c",
+              "clientSecret": "8tg8Q~RtoljJbUBsjIutKBpZUFp3BSQ_LlE~5bEr",
+              "activeDirectoryEndpointUrl": "https://login.microsoftonline.com",
+              "resourceManagerEndpointUrl": "https://management.azure.com/"
+            }
+
+      - name: Verify Azure Connection
+        run: |
+          az account show
