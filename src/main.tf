@@ -16,13 +16,3 @@ module "data_factory" {
   custom_role_name = var.custom_role_name
   reference_integration_runtime_name = var.reference_integration_runtime_name
 }
-
-module "api_management" {
-  source = "./modules/api_management"
-  target_resource_group = var.target_resource_group
-  target_api_management = var.target_api_management
-  apim_api_version = var.apim_api_version
-  apim_api_headers = var.apim_api_headers
-  apim_api_key_vault_list = var.apim_api_key_vault_list
-  apim_product_to_api = var.apim_product_to_api
-}
