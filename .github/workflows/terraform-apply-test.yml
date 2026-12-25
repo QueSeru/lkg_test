@@ -2,15 +2,33 @@ name: "Terraform Apply for test"
 
 on:
   workflow_dispatch:
-  # push:
-  #   branches:
-  #     - main
+  push:
+    branches:
+      - main
+
+env:
+    TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+    TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
+    TF_WORKSPACE: ${{ vars.TF_WORKSPACE }}
+    RESOURCE_GROUP: ${{ vars.RESOURCE_GROUP }}
+    DATA_FACTORY_NAME: ${{ vars.DATA_FACTORY_NAME }}
+    TOPIC_NAME: ${{ vars.TOPIC_NAME }}
+    CUSTOMER_TENANT: ${{ secrets.CUSTOMER_TENANT }}
+    DATA_FACTORY_ID: ${{ secrets.DATA_FACTORY_ID }}
+    SUBSCRIPTION_ID: ${{ secrets.SUBSCRIPTION_ID }}
+    TEANT_ID: ${{ secrets.TEANT_ID }}
+    STORAGEACCOUNT: ${{ vars.STORAGEACCOUNT }}
+    AZURE_RESOURCE_SERVICE_NAME_STAGE: ${{ vars.AZURE_RESOURCE_SERVICE_NAME_STAGE }}
+    AZURE_RESOURCE_DB_NAME_STAGE: ${{ vars.AZURE_RESOURCE_DB_NAME_STAGE }}
+    ADMIN_NAME_STAGE: ${{ vars.ADMIN_NAME_STAGE }}
+    ADMIN_PASSWORD_STAGE: ${{ secrets.ADMIN_PASSWORD_STAGE }}
+    # NEW_TABLES: ${{ vars.NEW_TABLES }}
 
 jobs:
   terraform-apply-stage:
     name: "Terraform Apply for test"
     runs-on: ubuntu-26.04
-    # environment: localTest
+    environment: localTest
     permissions:
       contents: read
     steps:
@@ -24,14 +42,388 @@ jobs:
         with:
           creds: >
             {
-              "clientId": "a8b6fb0a-d83b-47e1-b280-8c0a9fed0dc9",
-              "tenantId": "fefbb96b-b801-41cb-9cc2-afb43acdecb6",
-              "subscriptionId": "655efa33-cdf6-476b-a8db-a0ca7960494c",
-              "clientSecret": "8tg8Q~RtoljJbUBsjIutKBpZUFp3BSQ_LlE~5bEr",
+              "clientId": "31c748f0-b4de-4b33-9b0f-468da0552204",
+              "tenantId": "5828ec3b-6006-47de-96c1-715abf32063c",
+              "subscriptionId": "d14dca3d-36eb-474a-8c2e-12607926f099",
+              "clientSecret": "DPO8Q~ATKH~m5cuTSK~EbvUqTyVxbEYGeWG0Kcea",
               "activeDirectoryEndpointUrl": "https://login.microsoftonline.com",
               "resourceManagerEndpointUrl": "https://management.azure.com/"
             }
 
-      - name: Verify Azure Connection
+      - name: Detect if this is a rerun
+        id: is_rerun
+        run: |        
+          # github.run_attempt は1から始まります。1より大きければリトライまたは手動rerunです
+          RUN_ATTEMPT=${{ github.run_attempt }}
+          if [ "$RUN_ATTEMPT" -gt 1 ]; then
+            echo "rerun=true" >> $GITHUB_OUTPUT
+          else
+            echo "rerun=false" >> $GITHUB_OUTPUT
+          fi
+          
+      - name: Download trigger diff artifact if rerun
+        if: steps.is_rerun.outputs.rerun == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: trigger-diff
+        
+      - name: Detect trigger changes
+        id: detect_changes
         run: |
-          az account show
+          mkdir -p diff
+
+          if [ -f added.txt ] && [ -f modified.txt ] && [ -f deleted.txt ] && [ -f modified_pipeline.txt ] && [ -f created_table.txt ] && [ -f altered_table.txt ]; then
+            echo "Restoring trigger diff from artifact"
+            ADDED=$(cat added.txt)
+            MODIFIED=$(cat modified.txt)
+            DELETED=$(cat deleted.txt)
+            # トリガーを解除の対象
+            if [ -f modified_pipeline_trigger.txt ]; then
+              # についてのパイプライン対象
+              MODIFIED_TRIGGERS=$(cat modified_pipeline_trigger.txt)
+            else
+              # についてのトリガー対象              
+              MODIFIED_PIPELINE=$(cat modified_pipeline.txt)
+            fi
+            # テーブル
+            CREATED_TABLE=$(cat created_table.txt)
+            ALTERED_TABLE=$(cat altered_table.txt)
+          else
+            echo "No previous diff found, computing new diff"
+
+            BEFORE=${{ github.event.before }}
+            AFTER=${{ github.sha }}
+    
+            git diff --name-status $BEFORE $AFTER | echo "Changed files: $(cat)"
+            
+            # まず git diff で変更があるか確認する
+            DIFF=$(git diff --name-status --no-renames $BEFORE $AFTER | grep 'src/modules/data_factory/trigger/.*\.json' || true)
+            echo "DIFF: $DIFF"
+            # パイプラインのリスト
+            DIFF_Pipelines=$(git diff --name-status --no-renames $BEFORE $AFTER | grep 'src/modules/data_factory/pipeline/.*\.json' || true)
+            echo "DIFF_Pipelines: $DIFF_Pipelines"
+            # テーブル
+            DIFF_Table=$(git diff --name-status --no-renames $BEFORE $AFTER | grep 'src/modules/tables/.*\.sql' || true)
+            echo "DIFF_Table: $DIFF_Table"
+      
+            ADDED=""
+            MODIFIED=""
+            DELETED=""
+      
+            while IFS=$'\t' read -r STATUS FILE; do
+              if [[ "$FILE" == src/modules/data_factory/trigger/*.json ]]; then
+                TRIGGER_NAME=$(basename "$FILE" .json)
+                case "$STATUS" in
+                  A) ADDED="$ADDED $TRIGGER_NAME" ;;
+                  M) MODIFIED="$MODIFIED $TRIGGER_NAME" ;;
+                  D) DELETED="$DELETED $TRIGGER_NAME" ;;
+                esac
+              fi
+            done <<< "$DIFF"
+
+            MODIFIED_PIPELINE=""
+            MODIFIED_TRIGGERS=""
+              
+            while IFS=$'\t' read -r STATUS FILE; do
+              if [[ "$FILE" == src/modules/data_factory/pipeline/*.json ]]; then
+                PIPELINE_NAME=$(basename "$FILE" .json)
+                case "$STATUS" in
+                  M) MODIFIED_PIPELINE="$MODIFIED_PIPELINE $PIPELINE_NAME" ;;
+                esac
+              fi
+            done <<< "$DIFF_Pipelines"
+
+            # テーブル
+            CREATED_TABLE=""
+            ALTERED_TABLE=""
+            while IFS=$'\t' read -r STATUS FILE; do
+              if [[ "$FILE" == src/modules/tables/*.sql ]]; then
+                TABLE_NAME=$(basename "$FILE" .sql)
+                case "$STATUS" in
+                  A) CREATED_TABLE="$CREATED_TABLE $TABLE_NAME" ;;
+                  M) ALTERED_TABLE="$ALTERED_TABLE $TABLE_NAME" ;;                    
+                esac
+              fi
+            done <<< "$DIFF_Table"
+          fi
+
+          echo "$ADDED" > diff/added.txt
+          echo "$MODIFIED" > diff/modified.txt
+          echo "$DELETED" > diff/deleted.txt
+          echo "$MODIFIED_PIPELINE" > diff/modified_pipeline.txt
+          echo "$MODIFIED_TRIGGERS" > diff/modified_pipeline_trigger.txt
+          echo "$CREATED_TABLE" > diff/added_table.txt
+          echo "$ALTERED_TABLE" > diff/altered_table.txt
+        
+          echo "added=${ADDED}" >> $GITHUB_OUTPUT
+          echo "modified=${MODIFIED}" >> $GITHUB_OUTPUT
+          echo "deleted=${DELETED}" >> $GITHUB_OUTPUT
+          echo "modified_pipeline=${MODIFIED_PIPELINE}" >> $GITHUB_OUTPUT
+          echo "modified_triggers=${MODIFIED_TRIGGERS}" >> $GITHUB_OUTPUT
+          echo "created_table=${CREATED_TABLE}" >> $GITHUB_OUTPUT
+          echo "altered_table=${ALTERED_TABLE}" >> $GITHUB_OUTPUT
+
+      - name: Save diff artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trigger-diff
+          path: diff/
+          overwrite: true
+          
+      - name: Get pipeline reference trigger
+        id: pipeline_reference_trigger
+        if: steps.detect_changes.outputs.modified_pipeline != ''
+        run: |
+          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
+          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+
+          MODIFIED_TRIGGERS=""
+          echo "pipelines: ${{steps.detect_changes.outputs.modified_pipeline}}"
+          
+          for PIPELINE in ${{steps.detect_changes.outputs.modified_pipeline}}; do
+            echo "Getting triggers for pipeline: $PIPELINE"
+            TRIGGERS=$(az datafactory trigger list \
+              --resource-group "$RESOURCE_GROUP" \
+              --factory-name "$FACTORY_NAME" \
+              --query "[?properties.pipelines[?pipelineReference.referenceName=='$PIPELINE']].name" \
+              --output tsv)
+
+            if [[ -n "$TRIGGERS" ]]; then
+              echo "Triggers found for pipeline $PIPELINE: $TRIGGERS"
+              MODIFIED_TRIGGERS="$MODIFIED_TRIGGERS $TRIGGERS"
+            fi
+          done
+
+          echo "$MODIFIED_TRIGGERS" > diff/modified_pipeline_trigger.txt
+          echo "modified_triggers=$MODIFIED_TRIGGERS" >> $GITHUB_OUTPUT
+          
+      - name: Save diff_modified_pipeline_trigger artifact
+        if: steps.detect_changes.outputs.modified_pipeline != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: trigger-diff
+          path: diff/
+          overwrite: true
+      
+      - name: Stop deleted or modified triggers
+        if: steps.detect_changes.outputs.deleted != '' || steps.detect_changes.outputs.modified != '' || steps.pipeline_reference_trigger.outputs.modified_triggers != '' || steps.detect_changes.outputs.modified_triggers != ''
+        run: |
+          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
+          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+  
+            for TRIGGER in ${{ steps.detect_changes.outputs.deleted }} ${{ steps.detect_changes.outputs.modified }} ${{steps.pipeline_reference_trigger.outputs.modified_triggers}} ${{steps.detect_changes.outputs.modified_triggers}}; do
+              echo "Stopping trigger: $TRIGGER"
+              az datafactory trigger stop \
+                --resource-group "$RESOURCE_GROUP" \
+                --factory-name "$FACTORY_NAME" \
+                --name "$TRIGGER" || echo "Failed to stop $TRIGGER (maybe it doesn't exist)"
+            done
+
+      - name: Get RuntimeState From Trigger
+        run: |
+          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
+          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+          for TRIGGER in ${{ steps.detect_changes.outputs.deleted }} ${{ steps.detect_changes.outputs.modified }}; do
+            TRIGGER_STATUS=$(az datafactory trigger show \
+              --resource-group "$RESOURCE_GROUP" \
+              --factory-name "$FACTORY_NAME" \
+              --name "$TRIGGER" \
+              --query "properties.runtimeState" \
+              -o tsv)
+            echo "Current status of trigger '$TRIGGER': $TRIGGER_STATUS"
+          done
+
+      - name: Unbind triggers using jq
+        if: steps.pipeline_reference_trigger.outputs.modified_triggers != ''
+        run: |
+          # リソースグループとデータファクトリを設定する
+          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
+          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+          
+          for trigger in ${{steps.pipeline_reference_trigger.outputs.modified_triggers}}; do            
+            echo "Unbinding trigger: $trigger を解除"
+            az datafactory trigger update \
+              --resource-group "$RESOURCE_GROUP" \
+              --factory-name "$FACTORY_NAME" \
+              --name "$trigger" \
+              --set "properties.pipelines=[]"
+          done
+      
+      - name: Upload Configuration
+        uses: hashicorp/tfc-workflows-github/actions/upload-configuration@main
+        id: apply-upload
+        with:
+          workspace: ${{ env.TF_WORKSPACE }}
+          directory: "./"
+
+      - name: Create Apply Run
+        uses: hashicorp/tfc-workflows-github/actions/create-run@main
+        id: apply-run
+        with:
+          workspace: ${{ env.TF_WORKSPACE }}
+          configuration_version: ${{ steps.apply-upload.outputs.configuration_version_id }}
+
+      - name: Apply
+        uses: hashicorp/tfc-workflows-github/actions/apply-run@main
+        if: fromJSON(steps.apply-run.outputs.payload).data.attributes.actions.IsConfirmable
+        id: apply
+        with:
+          run: ${{ steps.apply-run.outputs.run_id }}
+          comment: "Apply Run from GitHub Actions CI ${{ github.sha }}"
+      
+      - name: Read triggers and start each  # ステップ③：トリガー名を読み込んで順に開始
+        if: steps.detect_changes.outputs.added != '' || steps.detect_changes.outputs.modified != '' || steps.pipeline_reference_trigger.outputs.modified_triggers != '' || steps.detect_changes.outputs.modified_triggers != ''
+        run: |
+          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
+          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+  
+          for TRIGGER in ${{ steps.detect_changes.outputs.added }} ${{ steps.detect_changes.outputs.modified }} ${{steps.pipeline_reference_trigger.outputs.modified_triggers}} ${{steps.detect_changes.outputs.modified_triggers}}; do
+            echo "Starting trigger: $TRIGGER"
+            az datafactory trigger start \
+              --resource-group "$RESOURCE_GROUP" \
+              --factory-name "$FACTORY_NAME" \
+              --name "$TRIGGER"
+          done
+
+      - name: Run Azure CLI to update Event Subscriptions
+        if: steps.detect_changes.outputs.added != '' || steps.detect_changes.outputs.modified != '' || steps.detect_changes.outputs.modified_triggers != ''
+        run: |
+          # リソースグループとシステムトピック名
+          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
+          TOPIC_NAME=${{ env.TOPIC_NAME }}
+          subscriptionId=${{ env.SUBSCRIPTION_ID }}
+          dataFactoryName=${{ env.DATA_FACTORY_NAME }}
+          dataFactoryId=${{ env.DATA_FACTORY_ID }}
+          tenantId=${{ env.TEANT_ID }}
+          customerTenant=${{ env.CUSTOMER_TENANT }}
+      
+          # トリガーリストを処理
+          for trigger in ${{ steps.detect_changes.outputs.added }} ${{ steps.detect_changes.outputs.modified }} ${{ steps.detect_changes.outputs.modified_triggers }}; do
+            echo "Processing trigger: $trigger"
+      
+            # 現在のイベントサブスクリプションの詳細情報を取得
+            echo "Fetching event subscriptions..."
+            event_subscriptions=$(az eventgrid system-topic event-subscription list \
+              --resource-group "$RESOURCE_GROUP" \
+              --system-topic-name "$TOPIC_NAME" \
+              --output json)
+      
+            # 各イベントサブスクリプションを繰り返し処理
+            for subscription in $(echo "$event_subscriptions" | jq -r '.[] | @base64'); do
+              # 各サブスクリプションをデコード
+              _jq() {
+                echo ${subscription} | base64 --decode | jq -r ${1}
+              }
+      
+              # イベントサブスクリプションの endpointBaseUrl と name を取得
+              subscription_endpoint=$(echo "$(_jq '.destination.endpointBaseUrl')")
+              subscription_name=$(echo "$(_jq '.name')")
+              trigger_type=$(echo "$(_jq '.filter.includedEventTypes.[0]')")
+      
+              # トリガー名が endpointBaseUrl と一致するかチェック
+              if [[ "$subscription_endpoint" == *"$trigger"* ]]; then
+                # advancedFilters リストを取得
+                current_data_api=$(echo "$(_jq '.filter.advancedFilters')" | jq -c '.')
+                
+                # current_data_api から key が "data.api" の項目を選び、values を抽出
+                current_data_api_value=$(echo "$current_data_api" | jq -r 'map(select(.key == "data.api")) | .[0].values | @sh')
+                
+                # current_data_api_value を Bash 配列として動的に解析
+                eval "current_values=($current_data_api_value)"
+                
+                # トリガータイプに応じて data.api に適切な値を追加
+                if [[ "$trigger_type" == "Microsoft.Storage.BlobCreated" ]]; then
+                  new_values=("${current_values[@]}" "SftpCommit")
+                  echo "Adding SftpCommit to $trigger, $subscription_name"
+                elif [[ "$trigger_type" == "Microsoft.Storage.BlobDeleted" ]]; then
+                  new_values=("${current_values[@]}" "SftpRemove")
+                  echo "Adding SftpRemove to $trigger, $subscription_name"
+                else
+                  echo "Unknown trigger type for $subscription_name, skipping update."
+                  continue
+                fi
+                
+                # 重複を除去
+                readarray -t unique_new_values < <(printf '%s\n' "${new_values[@]}" | awk '!seen[$0]++')
+                
+                # 最終的な filter パラメータ構造を作成: 各 filter は (key, operator, value1, value2, ...) 形式
+                filter_args=()
+                
+                for filter in $(echo "$current_data_api" | jq -c '.[]'); do
+                  key=$(echo "$filter" | jq -r '.key')
+                  operator=$(echo "$filter" | jq -r '.operatorType')
+                
+                  if [[ "$key" == "data.api" ]]; then
+                    # 更新された unique_new_values を使用
+                    filter_args+=(--advanced-filter "$key" "$operator" "${unique_new_values[@]}")
+                  else
+                    # その他の filter: values または value を抽出
+                    value_type=$(echo "$filter" | jq -r '.values | type // "null"')
+                    if [[ "$value_type" == "array" ]]; then
+                      values_str=$(echo "$filter" | jq -r '.values | @sh')  # 安全にシェル配列へ変換
+                      eval "values_array=($values_str)"
+                      filter_args+=(--advanced-filter "$key" "$operator" "${values_array[@]}")
+                    else
+                      single_value=$(echo "$filter" | jq -r '.value')
+                      filter_args+=(--advanced-filter "$key" "$operator" "$single_value")
+                    fi
+                  fi
+                done
+                
+                # 新しいエンドポイントURLを構築
+                endpoint_url="${subscription_endpoint}?resourceName=$subscription_name&subscriptionId=$subscriptionId&resourceGroup=$RESOURCE_GROUP&dataFactoryName=$dataFactoryName&dataFactoryId=$dataFactoryId&tenantId=$tenantId&customerTenant=$customerTenant&dataFactoryVersion=2018-06-01"
+                
+                # az コマンドの引数を構築
+                args=(
+                  --resource-group "$RESOURCE_GROUP"
+                  --system-topic-name "$TOPIC_NAME"
+                  --name "$subscription_name"
+                  --endpoint "$endpoint_url"
+                )
+                
+                # filter_args を args に結合
+                args+=("${filter_args[@]}")
+                
+                # デバッグ情報を出力
+                echo "Final az command arguments:"
+                printf '  %s\n' "${args[@]}"
+                
+                # 更新を実行（すべての filters を一度に設定）
+                az eventgrid system-topic event-subscription update "${args[@]}"
+
+                echo "Add to $trigger successfully"
+              fi
+            done # イベントサブスクリプションループ終了
+          done # トリガーループ終了  
+
+      - name: Install sqlcmd (Microsoft ODBC 18 + sqlcmd)
+        run: |
+          # Microsoft GPGキーを登録
+          curl -sSL https://packages.microsoft.com/keys/microsoft.asc \
+            | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+          
+          sudo curl -sSL https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list -o /etc/apt/sources.list.d/mssql-release.list
+          sudo apt-get update
+          sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18 mssql-tools18
+          echo 'export PATH="$PATH:/opt/mssql-tools18/bin"' >> $GITHUB_ENV
+        
+      - name: create table or alter table
+        if: steps.detect_changes.outputs.created_table != '' || steps.detect_changes.outputs.altered_table != ''
+        run: |    
+          # リソースグループとデータファクトリを設定する
+          SERVICE_NAME=${{ env.AZURE_RESOURCE_SERVICE_NAME_STAGE }}
+          DB_NAME=${{ env.AZURE_RESOURCE_DB_NAME_STAGE }}
+          ADMIN_NAME=${{ env.ADMIN_NAME_STAGE }}
+          ADMIN_PASSWORD=${{ env.ADMIN_PASSWORD_STAGE }}
+          
+          for table in ${{ steps.detect_changes.outputs.created_table }} ${{ steps.detect_changes.outputs.altered_table }}; do
+            /opt/mssql-tools18/bin/sqlcmd -S "$SERVICE_NAME" \
+                 -d "$DB_NAME" \
+                 -U "$ADMIN_NAME" \
+                 -P "$ADMIN_PASSWORD" \
+                 -i "src/modules/tables/${table}.sql" \
+                 -C \
+                 -b \
+                 -r 1  
+            echo "${table} : 正常終了"
+          done
