@@ -1,0 +1,124 @@
+{
+	"name": "SBTIMP0039_pipeline02_dataFlow01_dataset03",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "miraicontainer01"
+			},
+			"columnDelimiter": ",",
+			"encodingName": "UTF-8",
+			"escapeChar": "\"",
+			"firstRowAsHeader": false,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "ZAEIFCO",
+				"type": "String"
+			},
+			{
+				"name": "LGOBE",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLNA",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLNA_E",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLCL",
+				"type": "String"
+			},
+			{
+				"name": "PARTNR",
+				"type": "String"
+			},
+			{
+				"name": "PSTLZ",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLAD1_JA",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLAD2_JA",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLAD3_JA",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLAD4_JA",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLAD1_EN",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLAD2_EN",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLAD3_EN",
+				"type": "String"
+			},
+			{
+				"name": "ZAESLAD4_EN",
+				"type": "String"
+			},
+			{
+				"name": "ERDATE",
+				"type": "String"
+			},
+			{
+				"name": "ERUSNM",
+				"type": "String"
+			},
+			{
+				"name": "EDDATE",
+				"type": "String"
+			},
+			{
+				"name": "EDUSNM",
+				"type": "String"
+			},
+			{
+				"name": "LVORM",
+				"type": "String"
+			},
+			{
+				"name": "ZAEIFNW",
+				"type": "String"
+			}
+		]
+	}
+}

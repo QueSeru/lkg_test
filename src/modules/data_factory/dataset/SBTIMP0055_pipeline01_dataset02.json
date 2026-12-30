@@ -1,0 +1,134 @@
+{
+	"name": "SBTIMP0055_pipeline01_dataset02",
+	"properties": {
+		"description": "一時ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "anbowfcontainer01"
+			},
+			"columnDelimiter": ",",
+			"rowDelimiter": "\n",
+			"encodingName": "UTF-8 without BOM",
+			"escapeChar": "\"",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "x_transaction_review_management_number",
+				"type": "String"
+			},
+			{
+				"name": "x_approval_date",
+				"type": "String"
+			},
+			{
+				"name": "x_expiration_date",
+				"type": "String"
+			},
+			{
+				"name": "x_purchaser_importer_flag",
+				"type": "String"
+			},
+			{
+				"name": "x_purchaser_importer_number",
+				"type": "String"
+			},
+			{
+				"name": "x_purchaser_importer_name",
+				"type": "String"
+			},
+			{
+				"name": "x_plot_country_name",
+				"type": "String"
+			},
+			{
+				"name": "x_waypoint_country_name",
+				"type": "String"
+			},
+			{
+				"name": "x_henceforth_country_name",
+				"type": "String"
+			},
+			{
+				"name": "x_transportation_time",
+				"type": "String"
+			},
+			{
+				"name": "x_profit_center",
+				"type": "String"
+			},
+			{
+				"name": "x_country_type",
+				"type": "String"
+			},
+			{
+				"name": "x_fixed_term_expired_flag",
+				"type": "String"
+			},
+			{
+				"name": "x_catch_all_controls_check1",
+				"type": "String"
+			},
+			{
+				"name": "x_catch_all_controls_check2",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_1",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_6",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_5",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_7",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_2",
+				"type": "String"
+			},
+			{
+				"name": "x_cargo_technology",
+				"type": "String"
+			},
+			{
+				"name": "x_delete_flag",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_on",
+				"type": "DateTime"
+			}
+		]
+	}
+}
