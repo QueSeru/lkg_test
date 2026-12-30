@@ -1,0 +1,25 @@
+{
+	"name": "SBTSUP0206-pipeline01-trigger01",
+	"properties": {
+		"description": "稟議DMPの稟議提供パイプラインを起動するためのスケジュールトリガー",
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "SBTSUP0206-pipeline01",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Day",
+				"interval": 1,
+				"startTime": "2026-09-11T03:00:00",
+				"timeZone": "Tokyo Standard Time"
+			}
+		}
+	}
+}
