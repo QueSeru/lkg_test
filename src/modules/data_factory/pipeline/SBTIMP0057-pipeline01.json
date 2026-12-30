@@ -1,0 +1,333 @@
+{
+	"name": "SBTIMP0057-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0057-pipeline01-copy01",
+				"description": "ServiceNowのでーたを一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "x_if_flag"
+								},
+								{
+									"type": "Constant",
+									"value": "1"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "x_update_class",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_update_class"
+								}
+							},
+							{
+								"source": {
+									"name": "x_doc_id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_doc_id"
+								}
+							},
+							{
+								"source": {
+									"name": "x_doc_control_no",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_doc_control_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_fixed_term_expired_flag",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_fixed_term_expired_flag"
+								}
+							},
+							{
+								"source": {
+									"name": "x_is_correct_decision_for_cargo_item",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_is_correct_decision_for_cargo_item"
+								}
+							},
+							{
+								"source": {
+									"name": "x_basis",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_basis"
+								}
+							},
+							{
+								"source": {
+									"name": "x_is_correct_decision_for_purchaser",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_is_correct_decision_for_purchaser"
+								}
+							},
+							{
+								"source": {
+									"name": "x_other_discription",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_other_discription"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_1"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_1"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_2"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_2"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_3"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_3"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_4"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_4"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_5"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_5"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_6"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_6"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_7"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_7"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_8"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_8"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_9"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_9"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_10"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_10"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_11"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_11"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_12"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_12"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_13"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_13"
+								}
+							},
+							{
+								"source": {
+									"name": "x_other_text",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_other_text"
+								}
+							},
+							{
+								"source": {
+									"name": "x_transaction_review_management_number",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_transaction_review_management_number"
+								}
+							},
+							{
+								"source": {
+									"name": "x_approval_date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_approval_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_expiration_date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_expiration_date"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_created_on"
+								},
+								"sink": {
+									"name": "sys_created_on"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0057_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0057_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_anbo_tb_ifout_mits_verification_info"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_anbo_tb_ifout_mits_verification_info"
+			}
+		},
+		"folder": {
+			"name": "IMP/anbowf"
+		},
+		"annotations": []
+	}
+}

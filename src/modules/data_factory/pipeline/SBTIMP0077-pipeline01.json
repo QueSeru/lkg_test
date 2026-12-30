@@ -1,0 +1,217 @@
+{
+	"name": "SBTIMP0077-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0077-pipeline01-copy01",
+				"description": "ServiceNowのデータを一時ファイルとして取り込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "x_if_flag"
+								},
+								{
+									"type": "Constant",
+									"value": "1"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "x_classification_control_number"
+								},
+								"sink": {
+									"name": "x_classification_control_number"
+								}
+							},
+							{
+								"source": {
+									"name": "x_list_control"
+								},
+								"sink": {
+									"name": "x_list_control"
+								}
+							},
+							{
+								"source": {
+									"name": "x_cargo_item_no"
+								},
+								"sink": {
+									"name": "x_cargo_item_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_catch_all_control"
+								},
+								"sink": {
+									"name": "x_catch_all_control"
+								}
+							},
+							{
+								"source": {
+									"name": "x_attached_table_no2"
+								},
+								"sink": {
+									"name": "x_attached_table_no2"
+								}
+							},
+							{
+								"source": {
+									"name": "x_attached_table_no2_item_no"
+								},
+								"sink": {
+									"name": "x_attached_table_no2_item_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_hs_code_6digits"
+								},
+								"sink": {
+									"name": "x_hs_code_6digits"
+								}
+							},
+							{
+								"source": {
+									"name": "x_us_products"
+								},
+								"sink": {
+									"name": "x_us_products"
+								}
+							},
+							{
+								"source": {
+									"name": "x_cargo_technology"
+								},
+								"sink": {
+									"name": "x_cargo_technology"
+								}
+							},
+							{
+								"source": {
+									"name": "x_transaction_review_management_number"
+								},
+								"sink": {
+									"name": "x_transaction_review_management_number"
+								}
+							},
+							{
+								"source": {
+									"name": "x_profit_center"
+								},
+								"sink": {
+									"name": "x_profit_center"
+								}
+							},
+							{
+								"source": {
+									"name": "x_delete_flag"
+								},
+								"sink": {
+									"name": "x_delete_flag"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_created_on"
+								},
+								"sink": {
+									"name": "sys_created_on"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0077_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0077_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_anbo_tb_ifout_mirai_classification"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_anbo_tb_ifout_mirai_classification"
+			}
+		},
+		"folder": {
+			"name": "IMP/anbowf"
+		},
+		"annotations": []
+	}
+}
