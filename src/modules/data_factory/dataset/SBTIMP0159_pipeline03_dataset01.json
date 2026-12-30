@@ -1,0 +1,132 @@
+{
+	"name": "SBTIMP0159_pipeline03_dataset01",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "guardcontainer01"
+			},
+			"compressionCodec": null
+		},
+		"schema": [
+			{
+				"name": "x_config_yymm",
+				"type": "String"
+			},
+			{
+				"name": "x_form_stat",
+				"type": "String"
+			},
+			{
+				"name": "x_form_no",
+				"type": "String"
+			},
+			{
+				"name": "x_path_dept_cd",
+				"type": "String"
+			},
+			{
+				"name": "x_guar_prty_cd",
+				"type": "String"
+			},
+			{
+				"name": "x_grntr_cd",
+				"type": "String"
+			},
+			{
+				"name": "x_guar_crncy",
+				"type": "String"
+			},
+			{
+				"name": "x_confed_amt_y",
+				"type": "String"
+			},
+			{
+				"name": "x_confed_amt_f",
+				"type": "String"
+			},
+			{
+				"name": "x_ots_amt_cnf_crn_ym",
+				"type": "String"
+			},
+			{
+				"name": "x_rollover_clause",
+				"type": "String"
+			},
+			{
+				"name": "x_valid_date",
+				"type": "String"
+			},
+			{
+				"name": "x_expiration_date",
+				"type": "String"
+			},
+			{
+				"name": "x_max_guar_amt",
+				"type": "String"
+			},
+			{
+				"name": "x_max_guar_amt_y",
+				"type": "String"
+			},
+			{
+				"name": "x_guar_clf",
+				"type": "String"
+			},
+			{
+				"name": "x_guar_debt",
+				"type": "String"
+			},
+			{
+				"name": "x_differ_calc_subjct",
+				"type": "String"
+			},
+			{
+				"name": "x_ext_risk_share",
+				"type": "String"
+			},
+			{
+				"name": "x_cr_emergency_risk",
+				"type": "String"
+			},
+			{
+				"name": "x_int_risk_share_per",
+				"type": "String"
+			},
+			{
+				"name": "x_risk_no",
+				"type": "String"
+			},
+			{
+				"name": "x_path_dept_cd_sh",
+				"type": "String"
+			},
+			{
+				"name": "x_ext_risk_share_per",
+				"type": "String"
+			}
+		]
+	}
+}
