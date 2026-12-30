@@ -1,0 +1,103 @@
+{
+	"name": "SBTSUP0207_pipeline02_dataset03",
+	"properties": {
+		"description": "提供基軸テーブルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_SQLDatabase001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"table_schema": {
+				"type": "string"
+			},
+			"table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "u_ringi_no",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_ringi_items",
+				"type": "nvarchar"
+			},
+			{
+				"name": "number",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_policy_or_execution",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_applying_amount_jpy_mil",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 2
+			},
+			{
+				"name": "u_accumulative_aggregate_sum_of_investments_loans_and_guarantees_jpy_mil",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 2
+			},
+			{
+				"name": "u_amount_of_loss_jpy_mil",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 2
+			},
+			{
+				"name": "u_currency_exchanged_from",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_currency_exchanged_to",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_exchange_rate_as_of_the_application_to_from",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "u_customer_code",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_customer_code_not_registered",
+				"type": "bit"
+			},
+			{
+				"name": "u_company_name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_note",
+				"type": "nvarchar"
+			},
+			{
+				"name": "sys_updated_on",
+				"type": "nvarchar"
+			},
+			{
+				"name": "sys_id",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().table_schema",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().table_name",
+				"type": "Expression"
+			}
+		}
+	}
+}

@@ -1,0 +1,60 @@
+{
+	"name": "SBTSUP0206_pipeline02_dataset01",
+	"properties": {
+		"description": "提供基軸テーブルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_SQLDatabase001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"table_schema": {
+				"type": "string"
+			},
+			"table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "u_ringi_no",
+				"type": "nvarchar"
+			},
+			{
+				"name": "number",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_approved_ringi_or_related_approved_ringi_no",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_approved_ringi_or_related_approved_ringi_no_by_dec_2025_on_old_ringi_wf",
+				"type": "nvarchar"
+			},
+			{
+				"name": "sys_updated_on",
+				"type": "nvarchar"
+			},
+			{
+				"name": "sys_id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "u_approved_ringi_or_related_approved_ringi",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().table_schema",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().table_name",
+				"type": "Expression"
+			}
+		}
+	}
+}
