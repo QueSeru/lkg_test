@@ -1,0 +1,190 @@
+{
+	"name": "SBTSUP0149-pipeline02",
+	"properties": {
+		"description": "提供側変換パイプライン",
+		"activities": [
+			{
+				"name": "SBTSUP0149-pipeline02-web01",
+				"description": "削除情報ファイル内容を取得するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0149-pipeline02-callDataFlow01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"headers": {
+						"x-ms-version": "2024-11-04"
+					},
+					"url": {
+						"value": "@concat(\n'https://',pipeline().parameters.del_file_blob_name,'.blob.core.windows.net/',\nreplace(pipeline().parameters.core_dir,'straviscontainer01/core','invprcontainer01/tmp'),\n'_DEL/DEL_INFO'\n)",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTSUP0149-pipeline02-web02",
+				"description": "削除情報ファイルに提供ファイルの情報を設定するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0149-pipeline02-web01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "PUT",
+					"headers": {
+						"x-ms-version": "2024-11-04",
+						"x-ms-blob-type": "BlockBlob",
+						"x-ms-meta-tmp": {
+							"value": "@activity('SBTSUP0149-pipeline02-web01').output.ADFWebActivityResponseHeaders['x-ms-meta-tmp']",
+							"type": "Expression"
+						}
+					},
+					"url": {
+						"value": "@concat(\n'https://',pipeline().parameters.del_file_blob_name,'.blob.core.windows.net/',\nreplace(pipeline().parameters.core_dir,'straviscontainer01/core','invprcontainer01/tmp'),\n'_DEL/DEL_INFO'\n)",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": {
+						"value": "@concat(\nactivity('SBTSUP0149-pipeline02-web01').output.Response,\ndecodeUriComponent('%0D%0A'),\n'sup:',pipeline().parameters.core_dir,'/',pipeline().parameters.core_file_name,\ndecodeUriComponent('%0D%0A'),\n'sup:straviscontainer01/',pipeline().parameters.sup_dir,'/',concat(\n    pipeline().parameters.sup_file_name,substring(\n        pipeline().parameters.core_file_name,sub(\n            length(\n                pipeline().parameters.core_file_name\n            ),22\n        ),22\n    )\n)\n)",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTSUP0149-pipeline02-callDataFlow01",
+				"description": "提供側基軸ファイルを変換し提供ファイル領域に格納するアクティビティ",
+				"type": "ExecuteDataFlow",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataflow": {
+						"referenceName": "SBTSUP0149_pipeline02_dataFlow01",
+						"type": "DataFlowReference",
+						"parameters": {
+							"header": {
+								"value": "'@{pipeline().parameters.file_first_header}'",
+								"type": "Expression"
+							},
+							"sup_file_name": {
+								"value": "'@{concat(pipeline().parameters.sup_file_name,\n        split(pipeline().parameters.core_file_name,pipeline().parameters.tmp_file_name)[1]\n)}'",
+								"type": "Expression"
+							}
+						},
+						"datasetParameters": {
+							"SBTSUP0149Pipline02DataFlow01Source1": {
+								"dir": {
+									"value": "@replace(pipeline().parameters.core_dir, 'straviscontainer01/', '')",
+									"type": "Expression"
+								},
+								"file_name": {
+									"value": "@pipeline().parameters.core_file_name",
+									"type": "Expression"
+								}
+							},
+							"SBTSUP0149Pipline02DataFlow01Sink01": {
+								"dir": {
+									"value": "@pipeline().parameters.sup_dir",
+									"type": "Expression"
+								},
+								"file_name": "@concat(pipeline().parameters.sup_file_name,         split(pipeline().parameters.core_file_name,pipeline().parameters.tmp_file_name)[1] )",
+								"file_first_row_header": "@pipeline().parameters.sup_file_first_row_header"
+							}
+						}
+					},
+					"compute": {
+						"coreCount": 8,
+						"computeType": "General"
+					},
+					"traceLevel": "Fine"
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"core_dir": {
+				"type": "string"
+			},
+			"core_file_name": {
+				"type": "string"
+			},
+			"sup_dir": {
+				"type": "string",
+				"defaultValue": "sup/IVCS000201"
+			},
+			"sup_file_name": {
+				"type": "string",
+				"defaultValue": "IVCS000201"
+			},
+			"sup_file_first_row_header": {
+				"type": "bool",
+				"defaultValue": false
+			},
+			"del_file_blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev01"
+			},
+			"file_first_header": {
+				"type": "string"
+			},
+			"tmp_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_invpr_ifout_capital_contribution_ratio"
+			}
+		},
+		"folder": {
+			"name": "SUP/stravis"
+		},
+		"annotations": []
+	}
+}
