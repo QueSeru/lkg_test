@@ -1,0 +1,643 @@
+{
+	"name": "SBTSUP0163_pipeline02_dataset01",
+	"properties": {
+		"description": "基軸ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob002_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "dmpcontainer01"
+			},
+			"columnDelimiter": ",",
+			"rowDelimiter": "\n",
+			"encodingName": "UTF-8",
+			"escapeChar": "\"",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "u_1_profitability",
+				"type": "String"
+			},
+			{
+				"name": "u_1_profitability_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_2_effectiveness_of_hr_utilization",
+				"type": "String"
+			},
+			{
+				"name": "u_2_effectiveness_of_hr_utilization_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_3_strategic_projects",
+				"type": "String"
+			},
+			{
+				"name": "u_3_strategic_projects_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_4_room_for_further_business_growth",
+				"type": "String"
+			},
+			{
+				"name": "u_4_room_for_further_business_growth_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_5_valueadd_by_mitsui",
+				"type": "String"
+			},
+			{
+				"name": "u_5_valueadd_by_mitsui_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_investment_book_value_after_consolidation_adjustment",
+				"type": "String"
+			},
+			{
+				"name": "u_alert_criteria_cocf",
+				"type": "String"
+			},
+			{
+				"name": "u_exemption_from_alert_criteria",
+				"type": "String"
+			},
+			{
+				"name": "u_exemption_from_alert_criteria_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_reason_for_exemption_from_alert_criteria_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_reason_for_exemption_from_alert_criteria",
+				"type": "String"
+			},
+			{
+				"name": "u_alert_criteria_over_indebtedness",
+				"type": "String"
+			},
+			{
+				"name": "u_alert_criteria_risk_return",
+				"type": "String"
+			},
+			{
+				"name": "u_amount_in_consolidated_bs",
+				"type": "String"
+			},
+			{
+				"name": "u_judgment_criteria",
+				"type": "String"
+			},
+			{
+				"name": "u_book_value",
+				"type": "String"
+			},
+			{
+				"name": "u_business_domain_cd",
+				"type": "String"
+			},
+			{
+				"name": "u_business_domain_name",
+				"type": "String"
+			},
+			{
+				"name": "u_business_cluster",
+				"type": "String"
+			},
+			{
+				"name": "u_execution_of_5_points_review",
+				"type": "String"
+			},
+			{
+				"name": "u_1_profitability_description",
+				"type": "String"
+			},
+			{
+				"name": "u_1_profitability_description_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_2_effectiveness_of_hr_utilization_description",
+				"type": "String"
+			},
+			{
+				"name": "u_2_effectiveness_of_hr_utilization_description_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_3_strategic_projects_description",
+				"type": "String"
+			},
+			{
+				"name": "u_3_strategic_projects_description_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_4_room_for_further_business_growth_description",
+				"type": "String"
+			},
+			{
+				"name": "u_4_room_for_further_business_growth_description_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_5_valueadd_by_mitsui_description",
+				"type": "String"
+			},
+			{
+				"name": "u_5_valueadd_by_mitsui_description_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_comments_our_affiliated_companies_revenue",
+				"type": "String"
+			},
+			{
+				"name": "u_company_cd",
+				"type": "String"
+			},
+			{
+				"name": "u_company_name",
+				"type": "String"
+			},
+			{
+				"name": "u_company_type",
+				"type": "String"
+			},
+			{
+				"name": "u_company_type_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_consolidated_investment_book_value",
+				"type": "String"
+			},
+			{
+				"name": "u_net_income_attributable_to_mitsui_after_deducting_deemed_interests",
+				"type": "String"
+			},
+			{
+				"name": "u_consolidated_voting_rights_ratio",
+				"type": "String"
+			},
+			{
+				"name": "u_core_operating_cash_flow_after_deducting_deemed_interests",
+				"type": "String"
+			},
+			{
+				"name": "u_corporate_tax_on_dividends",
+				"type": "String"
+			},
+			{
+				"name": "u_country",
+				"type": "String"
+			},
+			{
+				"name": "u_csi_flg",
+				"type": "String"
+			},
+			{
+				"name": "u_branch_number",
+				"type": "String"
+			},
+			{
+				"name": "u_customer_cd",
+				"type": "String"
+			},
+			{
+				"name": "u_very_difficult_to_exit",
+				"type": "String"
+			},
+			{
+				"name": "u_very_difficult_to_exit_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_dividends",
+				"type": "String"
+			},
+			{
+				"name": "u_profit_center_cd_supervising_div_reporting",
+				"type": "String"
+			},
+			{
+				"name": "u_profit_center_cd_supervising_div",
+				"type": "String"
+			},
+			{
+				"name": "u_net_income_mitsuis_portion_before_deduction_of_investment_interest",
+				"type": "String"
+			},
+			{
+				"name": "u_establishment_date",
+				"type": "String"
+			},
+			{
+				"name": "u_exit_restrictions",
+				"type": "String"
+			},
+			{
+				"name": "u_exit_restrictions_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_exit_restrictions_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_exit_restrictions_for_investment_admin_div_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_transfer_destination_exit_path",
+				"type": "String"
+			},
+			{
+				"name": "u_fair_value",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_hold_results_of_review_of_policy_for_fm_div",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_hold_results_of_review_of_policy_supervising_div",
+				"type": "String"
+			},
+			{
+				"name": "u_followup_report_target",
+				"type": "String"
+			},
+			{
+				"name": "u_followup_report_target_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_fu_comments",
+				"type": "String"
+			},
+			{
+				"name": "u_fu_comments_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_fu_progress",
+				"type": "String"
+			},
+			{
+				"name": "u_fu_progress_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_grouping_cd",
+				"type": "String"
+			},
+			{
+				"name": "u_grouping_name",
+				"type": "String"
+			},
+			{
+				"name": "u_difficulty_to_exit_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_policy",
+				"type": "String"
+			},
+			{
+				"name": "u_policy_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_policy_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_policy_for_investment_admin_div_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_original_acquisition_cost",
+				"type": "String"
+			},
+			{
+				"name": "u_intrajoint_shareholdings",
+				"type": "String"
+			},
+			{
+				"name": "u_investment_interest_after_tax",
+				"type": "String"
+			},
+			{
+				"name": "u_joint_investment_bu_name",
+				"type": "String"
+			},
+			{
+				"name": "u_joint_investment_bu_name_reporting",
+				"type": "String"
+			},
+			{
+				"name": "u_listed_mark",
+				"type": "String"
+			},
+			{
+				"name": "u_listed_mark_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_management_unit_cd_supervising_bu",
+				"type": "String"
+			},
+			{
+				"name": "u_management_unit_cd_joint_investment_bu_reporting",
+				"type": "String"
+			},
+			{
+				"name": "u_mbk_investment_date",
+				"type": "String"
+			},
+			{
+				"name": "u_number",
+				"type": "String"
+			},
+			{
+				"name": "u_consecutive_alert_met_years",
+				"type": "String"
+			},
+			{
+				"name": "u_affiliated_companys_profit_from_related_business",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_own_profit_from_related_business",
+				"type": "String"
+			},
+			{
+				"name": "u_parent_companys_customer_cd",
+				"type": "String"
+			},
+			{
+				"name": "u_expected_exit_year",
+				"type": "String"
+			},
+			{
+				"name": "u_expected_exit_year_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_expected_exit_year_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_expected_exit_year_for_investment_admin_div_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_judgment_point",
+				"type": "String"
+			},
+			{
+				"name": "u_position",
+				"type": "String"
+			},
+			{
+				"name": "u_hold_results_of_review_of_policy_for_investment_admin_div",
+				"type": "String"
+			},
+			{
+				"name": "u_hold_results_of_review_of_policy_fm_div",
+				"type": "String"
+			},
+			{
+				"name": "u_hold_results_of_review_of_policy_supervising_div",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_1_profitability",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_2_effectiveness_of_hr_utilization",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_3_strategic_projects",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_4_room_for_further_business_growth",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_5_valueadd_by_mitsui",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_alert_criteria_cocf",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_alert_criteria_excess_debt",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_alert_criteria_risk_return",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_1_profitability_description",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_2_effectiveness_of_hr_utilization_description",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_3_strategic_projects_description_if_applicable",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_4_room_for_further_business_growth_description",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_5_valueadd_by_mitsui_description",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_fu_comments",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_policy",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_policy_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_expected_exit_year",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_expected_exit_year_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_previous_period_execution_of_5_points_review",
+				"type": "String"
+			},
+			{
+				"name": "u_prior_review_transfer_destination_exit_path",
+				"type": "String"
+			},
+			{
+				"name": "u_turn_around_plan_agenda_timeline",
+				"type": "String"
+			},
+			{
+				"name": "u_representative_company_flg",
+				"type": "String"
+			},
+			{
+				"name": "u_risk_assets",
+				"type": "String"
+			},
+			{
+				"name": "u_risk_return",
+				"type": "String"
+			},
+			{
+				"name": "u_supervising_bu_name_reporting",
+				"type": "String"
+			},
+			{
+				"name": "u_management_unit_cd_supervising_bu_reporting",
+				"type": "String"
+			},
+			{
+				"name": "u_supervising_div_name_reporting",
+				"type": "String"
+			},
+			{
+				"name": "u_availability_of_judgment_cruteria",
+				"type": "String"
+			},
+			{
+				"name": "u_availability_of_judgment_cruteria_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_availability_of_turn_around_plan",
+				"type": "String"
+			},
+			{
+				"name": "u_availability_of_turn_around_plan_sys_value",
+				"type": "String"
+			},
+			{
+				"name": "u_management_unit_cd_joint_investment_bu",
+				"type": "String"
+			},
+			{
+				"name": "u_consolidated_investment_book_value_adjusted",
+				"type": "String"
+			},
+			{
+				"name": "u_investment_asset_cd",
+				"type": "String"
+			},
+			{
+				"name": "u_supervising_bu_name",
+				"type": "String"
+			},
+			{
+				"name": "u_supervising_div_name",
+				"type": "String"
+			},
+			{
+				"name": "u_company_name_as_of_march",
+				"type": "String"
+			},
+			{
+				"name": "u_supervising_bu_name_fu",
+				"type": "String"
+			},
+			{
+				"name": "u_supervising_div_name_fu",
+				"type": "String"
+			},
+			{
+				"name": "u_joint_investment_bu_name_fu",
+				"type": "String"
+			},
+			{
+				"name": "u_number_of_secondees",
+				"type": "String"
+			},
+			{
+				"name": "u_wl_in_head_office_and_overseas_trading_subsidiaries",
+				"type": "String"
+			},
+			{
+				"name": "u_investment_to_startup_or_assuming_ipo",
+				"type": "String"
+			},
+			{
+				"name": "u_opco_wacc",
+				"type": "String"
+			},
+			{
+				"name": "u_opco_roic",
+				"type": "String"
+			},
+			{
+				"name": "u_opco_pat_for_roic",
+				"type": "String"
+			},
+			{
+				"name": "u_ic",
+				"type": "String"
+			},
+			{
+				"name": "u_working_capital",
+				"type": "String"
+			},
+			{
+				"name": "u_expected_sales_value",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
