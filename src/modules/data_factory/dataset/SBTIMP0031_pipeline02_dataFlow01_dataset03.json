@@ -1,0 +1,76 @@
+{
+	"name": "SBTIMP0031_pipeline02_dataFlow01_dataset03",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "miraicontainer01"
+			},
+			"columnDelimiter": ",",
+			"encodingName": "UTF-8",
+			"escapeChar": "\"",
+			"firstRowAsHeader": false,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "MSEH3",
+				"type": "String"
+			},
+			{
+				"name": "MSEHI",
+				"type": "String"
+			},
+			{
+				"name": "MSEHT",
+				"type": "String"
+			},
+			{
+				"name": "MSEHL",
+				"type": "String"
+			},
+			{
+				"name": "ZAELABO",
+				"type": "String"
+			},
+			{
+				"name": "ERDATE",
+				"type": "String"
+			},
+			{
+				"name": "ERUSNM",
+				"type": "String"
+			},
+			{
+				"name": "-",
+				"type": "String"
+			},
+			{
+				"name": "ZAEIFNW",
+				"type": "String"
+			}
+		]
+	}
+}
