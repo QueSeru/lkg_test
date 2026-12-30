@@ -1,0 +1,47 @@
+{
+	"name": "SBTIMP0204_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0204_pipeline02_dataset05",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0204pipeline02DataFlow01Source01",
+					"description": "統合WKファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0204_pipeline02_dataset06",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0204pipeline02DataFlow01Sink01",
+					"description": "引用符追加の統合WKファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     work_file_name as string",
+				"}",
+				"source(output(",
+				"          meisai as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SBTIMP0204pipeline02DataFlow01Source01",
+				"SBTIMP0204pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($work_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0204pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

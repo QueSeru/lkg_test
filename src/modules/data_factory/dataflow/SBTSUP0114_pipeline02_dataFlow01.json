@@ -1,0 +1,82 @@
+{
+	"name": "SBTSUP0114_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0114_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0114Pipeline02DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0114_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0114Pipeline02DataFlow01Sink01",
+					"description": "提供ファイル(new)を出力する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0114_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0114Pipeline02DataFlow01Sink02",
+					"description": "提供ファイル(old)を出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_header as string,",
+				"     sup_new_file_name as string,",
+				"     sup_old_file_name as string",
+				"}",
+				"source(output(",
+				"          TOTAL_FISCAL_PERIOD as string,",
+				"          CON_FISCAL_PERIOD as string,",
+				"          CO_ACTUAL_CODE as string,",
+				"          CO_DATA_CATEGORY as string,",
+				"          PLAN_PERIOD_CATEGORY as string,",
+				"          CO_COMPANY_CODE as string,",
+				"          JNL_ATTR_CATEGORY as string,",
+				"          CO_JNL_CODE as string,",
+				"          JNL_DETAIL_LINE_NO as string,",
+				"          ACCOUNT_CD as string,",
+				"          ACCOUNT_SUB_CD as string,",
+				"          JNL_DEBIT_AMOUNT as string,",
+				"          JNL_CREDIT_AMOUNT as string,",
+				"          JNL_TYPE_CODE as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTSUP0114Pipeline02DataFlow01Source01",
+				"SBTSUP0114Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0114Pipeline02DataFlow01Sink01",
+				"SBTSUP0114Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 2,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0114Pipeline02DataFlow01Sink02"
+			]
+		}
+	}
+}
