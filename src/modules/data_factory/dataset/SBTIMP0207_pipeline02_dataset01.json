@@ -1,0 +1,88 @@
+{
+	"name": "SBTIMP0207_pipeline02_dataset01",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "mbkcorecontainer01"
+			},
+			"compressionCodec": "none"
+		},
+		"schema": [
+			{
+				"name": "active",
+				"type": "String"
+			},
+			{
+				"name": "code",
+				"type": "String"
+			},
+			{
+				"name": "description",
+				"type": "String"
+			},
+			{
+				"name": "name",
+				"type": "String"
+			},
+			{
+				"name": "numeric_code",
+				"type": "String"
+			},
+			{
+				"name": "symbol",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_by",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_on",
+				"type": "String"
+			},
+			{
+				"name": "sys_id",
+				"type": "String"
+			},
+			{
+				"name": "sys_tags",
+				"type": "String"
+			},
+			{
+				"name": "sys_mod_count",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_by",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_on",
+				"type": "String"
+			}
+		]
+	}
+}
