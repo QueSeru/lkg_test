@@ -1,0 +1,70 @@
+{
+	"name": "SBTIMP0141_pipeline01_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0141_pipeline01_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0141Pipeline01DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0141_pipeline01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0141Pipeline01DataFlow01Sink01",
+					"description": "取込側基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string,",
+				"     core_file_header as string",
+				"}",
+				"source(output(",
+				"          {レコード区分} as string,",
+				"          {データ区分} as string,",
+				"          {連結会社コード} as string,",
+				"          {ERP Companyコード} as string,",
+				"          {会計小単位コード} as string,",
+				"          {会計年度} as string,",
+				"          {会計月} as string,",
+				"          {グローバル勘定} as string,",
+				"          {増減区分} as string,",
+				"          {リース区分} as string,",
+				"          {取引先コード（SH株式）} as string,",
+				"          {取引先コード親番（SH株式）} as string,",
+				"          {取引先コード（PAバードナ）} as string,",
+				"          {取引先コード親番（PAバードナ）} as string,",
+				"          {通貨コード（現地通貨）} as string,",
+				"          {金額（現地通貨）} as string,",
+				"          {通貨コード（決算報告）} as string,",
+				"          {為替コード（決算報告現地通貨）} as string,",
+				"          {金額（決算報告通貨）} as string,",
+				"          {会計処理年月} as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTIMP0141Pipeline01DataFlow01Source01",
+				"SBTIMP0141Pipeline01DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0141Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}

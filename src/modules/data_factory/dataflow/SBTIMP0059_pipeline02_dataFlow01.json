@@ -1,0 +1,47 @@
+{
+	"name": "SBTIMP0059_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0059_pipeline02_dataFlow01_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0059Pipeline02DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0059_pipeline02_dataFlow01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0059Pipeline02DataFlow01Sink01",
+					"description": "取込側の基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SBTIMP0059Pipeline02DataFlow01Source01",
+				"SBTIMP0059Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"x_seq_no\",\",x_party_name\",\",x_country_name\",\",x_search_text\"))\r",
+				"),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0059Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

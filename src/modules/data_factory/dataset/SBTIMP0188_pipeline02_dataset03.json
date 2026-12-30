@@ -1,0 +1,48 @@
+{
+	"name": "SBTIMP0188_pipeline02_dataset03",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "ringicontainer01"
+			},
+			"compressionCodec": "none"
+		},
+		"schema": [
+			{
+				"name": "u_type_of_disclosure",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_on",
+				"type": "String"
+			},
+			{
+				"name": "sys_id",
+				"type": "String"
+			}
+		]
+	}
+}

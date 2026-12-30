@@ -1,0 +1,64 @@
+{
+	"name": "SBTIMP0115_pipeline01_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0115_pipeline01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0115Pipeline01DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0115_pipeline01_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0115Pipeline01DataFlow01Sink01",
+					"description": "取込側基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string,",
+				"     core_file_header as string",
+				"}",
+				"source(output(",
+				"          TOTAL_FISCAL_PERIOD as string,",
+				"          CON_FISCAL_PERIOD as string,",
+				"          CO_ACTUAL_CODE as string,",
+				"          CO_DATA_CATEGORY as string,",
+				"          PLAN_PERIOD_CATEGORY as string,",
+				"          CO_COMPANY_CODE as string,",
+				"          JNL_ATTR_CATEGORY as string,",
+				"          CO_JNL_CODE as string,",
+				"          JNL_DETAIL_LINE_NO as string,",
+				"          ACCOUNT_CD as string,",
+				"          ACCOUNT_SUB_CD as string,",
+				"          JNL_DEBIT_AMOUNT as string,",
+				"          JNL_CREDIT_AMOUNT as string,",
+				"          JNL_TYPE_CODE as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTIMP0115Pipeline01DataFlow01Source01",
+				"SBTIMP0115Pipeline01DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0115Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}

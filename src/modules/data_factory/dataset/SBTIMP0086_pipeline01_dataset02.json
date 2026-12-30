@@ -1,0 +1,241 @@
+{
+	"name": "SBTIMP0086_pipeline01_dataset02",
+	"properties": {
+		"description": "一時ファイル（表示値）を定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "ringicontainer01"
+			},
+			"compressionCodec": "none"
+		},
+		"schema": [
+			{
+				"name": "number",
+				"type": "String"
+			},
+			{
+				"name": "u_loan_amount_jpy_mil",
+				"type": "String"
+			},
+			{
+				"name": "u_loan_period_from",
+				"type": "String"
+			},
+			{
+				"name": "u_loan_period_to_or_years_of_loan_period",
+				"type": "String"
+			},
+			{
+				"name": "u_use_of_funds_loan_method",
+				"type": "String"
+			},
+			{
+				"name": "u_repayment_profile",
+				"type": "String"
+			},
+			{
+				"name": "u_loan_interest_rate_percent",
+				"type": "String"
+			},
+			{
+				"name": "u_security_measures_for_loan",
+				"type": "String"
+			},
+			{
+				"name": "u_supplemental_info",
+				"type": "String"
+			},
+			{
+				"name": "u_ringi_item_not_needed",
+				"type": "String"
+			},
+			{
+				"name": "u_gcms",
+				"type": "String"
+			},
+			{
+				"name": "u_project_irr",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_irr",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_rate_of_return_on_ilg",
+				"type": "String"
+			},
+			{
+				"name": "u_risk_return",
+				"type": "String"
+			},
+			{
+				"name": "u_long_term_interest_rate",
+				"type": "String"
+			},
+			{
+				"name": "u_payback_period_years",
+				"type": "String"
+			},
+			{
+				"name": "u_amount_of_guaranteed_liabilities_at_peak_jpy_mil",
+				"type": "String"
+			},
+			{
+				"name": "u_year_at_peak_of_guaranteed_liabilities",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_pat_accumulated_amount_jpy_mil",
+				"type": "String"
+			},
+			{
+				"name": "u_project_period_years",
+				"type": "String"
+			},
+			{
+				"name": "u_terminal_value_amount_jpy_mil",
+				"type": "String"
+			},
+			{
+				"name": "u_terminal_value_ratio",
+				"type": "String"
+			},
+			{
+				"name": "u_calculation_method_of_terminal_value",
+				"type": "String"
+			},
+			{
+				"name": "u_premium_amount_jpy_mil",
+				"type": "String"
+			},
+			{
+				"name": "u_premium_ratio",
+				"type": "String"
+			},
+			{
+				"name": "u_roic",
+				"type": "String"
+			},
+			{
+				"name": "u_fiscal_year_of_roic",
+				"type": "String"
+			},
+			{
+				"name": "u_cost_of_equity",
+				"type": "String"
+			},
+			{
+				"name": "u_wacc",
+				"type": "String"
+			},
+			{
+				"name": "u_market_assumptions",
+				"type": "String"
+			},
+			{
+				"name": "u_basis_of_calculation_on_investment_amount",
+				"type": "String"
+			},
+			{
+				"name": "u_accessory_conditions_related_to_investments",
+				"type": "String"
+			},
+			{
+				"name": "u_reason_for_fvtpl_or_fvto_ci",
+				"type": "String"
+			},
+			{
+				"name": "u_major_assumptions_pessimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_project_irr_pessimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_irr_pessimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_rate_of_return_on_ilg_pessimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_risk_return_pessimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_pat_pessimistic_jpy_mil",
+				"type": "String"
+			},
+			{
+				"name": "u_major_assumptions_optimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_project_irr_optimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_irr_optimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_rate_of_return_on_ilg_optimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_risk_return_optimistic",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsuis_consolidated_pat_optimistic_jpy_mil",
+				"type": "String"
+			},
+			{
+				"name": "u_business_policy_and_strategy",
+				"type": "String"
+			},
+			{
+				"name": "u_feasibility",
+				"type": "String"
+			},
+			{
+				"name": "u_exit_path",
+				"type": "String"
+			},
+			{
+				"name": "u_triggering_events_for_exit",
+				"type": "String"
+			},
+			{
+				"name": "sys_id",
+				"type": "String"
+			}
+		]
+	}
+}

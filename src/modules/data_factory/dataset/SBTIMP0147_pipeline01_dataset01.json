@@ -1,0 +1,25 @@
+{
+	"name": "SBTIMP0147_pipeline01_dataset01",
+	"properties": {
+		"description": "ServiceNowから取得したデータを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_ServiceNow_qas6001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"sn_table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "ServiceNowV2Object",
+		"schema": [],
+		"typeProperties": {
+			"tableName": {
+				"value": "@dataset().sn_table_name",
+				"type": "Expression"
+			},
+			"valueType": "display"
+		}
+	}
+}

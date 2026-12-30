@@ -1,0 +1,138 @@
+{
+	"name": "SBTSUP0162_pipeline02_dataset01",
+	"properties": {
+		"description": "基軸ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob002_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "bridgecontainer01"
+			},
+			"columnDelimiter": ",",
+			"rowDelimiter": "\n",
+			"encodingName": "UTF-8",
+			"escapeChar": "\"",
+			"firstRowAsHeader": false,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "x_config_yymm",
+				"type": "string"
+			},
+			{
+				"name": "x_form_stat",
+				"type": "string"
+			},
+			{
+				"name": "x_form_no",
+				"type": "string"
+			},
+			{
+				"name": "x_path_dept_cd",
+				"type": "string"
+			},
+			{
+				"name": "x_guar_prty_cd",
+				"type": "string"
+			},
+			{
+				"name": "x_grntr_cd",
+				"type": "string"
+			},
+			{
+				"name": "x_guar_crncy",
+				"type": "string"
+			},
+			{
+				"name": "x_confed_amt_y",
+				"type": "string"
+			},
+			{
+				"name": "x_confed_amt_f",
+				"type": "string"
+			},
+			{
+				"name": "x_ots_amt_cnf_crn_ym",
+				"type": "string"
+			},
+			{
+				"name": "x_rollover_clause",
+				"type": "string"
+			},
+			{
+				"name": "x_valid_date",
+				"type": "string"
+			},
+			{
+				"name": "x_expiration_date",
+				"type": "string"
+			},
+			{
+				"name": "x_max_guar_amt",
+				"type": "string"
+			},
+			{
+				"name": "x_max_guar_amt_y",
+				"type": "string"
+			},
+			{
+				"name": "x_guar_clf",
+				"type": "string"
+			},
+			{
+				"name": "x_guar_debt",
+				"type": "string"
+			},
+			{
+				"name": "x_differ_calc_subjct",
+				"type": "string"
+			},
+			{
+				"name": "x_ext_risk_share",
+				"type": "string"
+			},
+			{
+				"name": "x_cr_emergency_risk",
+				"type": "string"
+			},
+			{
+				"name": "x_int_risk_share_per",
+				"type": "string"
+			},
+			{
+				"name": "x_risk_no",
+				"type": "string"
+			},
+			{
+				"name": "x_path_dept_cd_sh",
+				"type": "string"
+			},
+			{
+				"name": "x_ext_risk_share_per",
+				"type": "string"
+			}
+		]
+	}
+}

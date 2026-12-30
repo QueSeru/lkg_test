@@ -1,0 +1,251 @@
+{
+	"name": "SBTSUP0208-pipeline02",
+	"properties": {
+		"description": "提供側変換パイプライン",
+		"activities": [
+			{
+				"name": "SBTSUP0208-pipeline02-copy01",
+				"description": "提供側基軸テーブルを変換し提供ファイル(old)領域に格納するアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select\r\n\txi.number,\r\n\tNULLIF(xi.u_location, '') u_location,\r\n\tNULLIF(xi.u_classification_of_investee, '') u_classification_of_investee,\r\n\tNULLIF(xi.u_country_of_actual_business_operations, ''),\r\n\tNULLIF(xi.u_date_of_capital_contribution_incorporation_starting_operation, '') u_date_of_capital_contribution_incorporation_starting_operation,\r\n\tNULLIF(xi.u_business_description, '') u_business_description,\r\n\txi.u_capital_stock_jpy_mil,\r\n\tNULLIF(xi.u_capital_structure, '') u_capital_structure,\r\n\txi.u_total_necessary_funds_jpy_mil,\r\n\tNULLIF(xi.u_breakdown_of_total_necessary_funds, '') u_breakdown_of_total_necessary_funds,\r\n\tNULLIF(xi.u_funding_methods, '') u_funding_methods,\r\n\tNULLIF(xi.u_list_of_officers_seconded_directors_employees_from_mitsui, '') u_list_of_officers_seconded_directors_employees_from_mitsui,\r\n\txi.u_number_of_employees,\r\n\tNULLIF(xi.u_dividend_policy, '') u_dividend_policy,\r\n\txi.u_project_irr,\r\n\txi.u_mitsuis_consolidated_irr,\r\n\txi.u_mitsuis_consolidated_rate_of_return_on_ilg,\r\n\txi.u_risk_return,\r\n\txi.u_long_term_interest_rate,\r\n\txi.u_payback_period_years,\r\n\txi.u_amount_of_guaranteed_liabilities_at_peak_jpy_mil,\r\n\txi.u_year_at_peak_of_guaranteed_liabilities,\r\n\txi.u_mitsuis_consolidated_pat_accumulated_amount_jpy_mil,\r\n\txi.u_project_period_years,\r\n\txi.u_terminal_value_amount_jpy_mil,\r\n\txi.u_terminal_value_ratio,\r\n\tNULLIF(xi.u_calculation_method_of_terminal_value, '') u_calculation_method_of_terminal_value,\r\n\txi.u_premium_amount_jpy_mil,\r\n\txi.u_premium_ratio,\r\n\txi.u_roic,\r\n\txi.u_fiscal_year_of_roic,\r\n\txi.u_cost_of_equity,\r\n\txi.u_wacc,\r\n\tNULLIF(xi.u_market_assumptions, '') u_market_assumptions,\r\n\tNULLIF(xi.u_basis_of_calculation_on_investment_amount, '') u_basis_of_calculation_on_investment_amount,\r\n\tNULLIF(xi.u_accessory_conditions_related_to_investments, '') u_accessory_conditions_related_to_investments,\r\n\tNULLIF(xi.u_fvtpl_or_fvto_ci, '') u_fvtpl_or_fvto_ci,\r\n\tNULLIF(xi.u_reason_for_fvtpl_or_fvto_ci, '') u_reason_for_fvtpl_or_fvto_ci,\r\n\tNULLIF(xi.u_major_assumptions_pessimistic, '') u_major_assumptions_pessimistic,\r\n\txi.u_project_irr_pessimistic,\r\n\txi.u_mitsuis_consolidated_irr_pessimistic,\r\n\txi.u_mitsuis_consolidated_rate_of_return_on_ilg_pessimistic,\r\n\txi.u_risk_return_pessimistic,\r\n\txi.u_mitsuis_consolidated_pat_pessimistic_jpy_mil,\r\n\tNULLIF(xi.u_major_assumptions_optimistic, '') u_major_assumptions_optimistic,\r\n\txi.u_project_irr_optimistic,\r\n\txi.u_mitsuis_consolidated_irr_optimistic,\r\n\txi.u_mitsuis_consolidated_rate_of_return_on_ilg_optimistic,\r\n\txi.u_risk_return_optimistic,\r\n\txi.u_mitsuis_consolidated_pat_optimistic_jpy_mil,\r\n\tNULLIF(xi.u_supplemental_info, '') u_supplemental_info,\r\n\tNULLIF(xi.u_business_policy_and_strategy, '') u_business_policy_and_strategy,\r\n\tNULLIF(xi.u_feasibility, '') u_feasibility,\r\n\tNULLIF(xi.u_exit_path, '') u_exit_path,\r\n\tNULLIF(xi.u_triggering_events_for_exit, '') u_triggering_events_for_exit,\r\n\tNULLIF(xi.u_type_of_investment, '') u_type_of_investment,\r\n\tCASE xi.u_ringi_item_not_needed\r\n\t    WHEN 1 THEN 'true'\r\n        WHEN 0 THEN 'false'\r\n        ELSE NULL\r\n        END as u_ringi_item_not_needed,\r\n\tFORMAT(try_cast(xi.sys_updated_on as datetime), 'yyyyMMdd HHmmss') sys_updated_on\r\nfrom\r\n\tsup_x_mkilm_ringi_investments_template xi  \r\n\tinner join \r\n\tcopy_x_mkilm_ringi_ringi_items_template xr on\r\n\txi.number = xr.number ",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTSUP0208_pipeline02_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"table_schema": {
+								"value": "@pipeline().parameters.table_schema",
+								"type": "Expression"
+							},
+							"table_name": {
+								"value": "@pipeline().parameters.sup_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTSUP0208_pipeline02_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.sup_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@variables('sup_old_file_name')",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTSUP0208-pipeline02-copy02",
+				"description": "提供側基軸テーブルを変換し提供ファイル(new)領域に格納するアクティビティ",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0208-pipeline02-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select\r\n\txi.number,\r\n\tNULLIF(xi.u_location, '') u_location,\r\n\tNULLIF(xi.u_classification_of_investee, '') u_classification_of_investee,\r\n\tNULLIF(xi.u_country_of_actual_business_operations, ''),\r\n\tNULLIF(xi.u_date_of_capital_contribution_incorporation_starting_operation, '') u_date_of_capital_contribution_incorporation_starting_operation,\r\n\tNULLIF(xi.u_business_description, '') u_business_description,\r\n\txi.u_capital_stock_jpy_mil,\r\n\tNULLIF(xi.u_capital_structure, '') u_capital_structure,\r\n\txi.u_total_necessary_funds_jpy_mil,\r\n\tNULLIF(xi.u_breakdown_of_total_necessary_funds, '') u_breakdown_of_total_necessary_funds,\r\n\tNULLIF(xi.u_funding_methods, '') u_funding_methods,\r\n\tNULLIF(xi.u_list_of_officers_seconded_directors_employees_from_mitsui, '') u_list_of_officers_seconded_directors_employees_from_mitsui,\r\n\txi.u_number_of_employees,\r\n\tNULLIF(xi.u_dividend_policy, '') u_dividend_policy,\r\n\txi.u_project_irr,\r\n\txi.u_mitsuis_consolidated_irr,\r\n\txi.u_mitsuis_consolidated_rate_of_return_on_ilg,\r\n\txi.u_risk_return,\r\n\txi.u_long_term_interest_rate,\r\n\txi.u_payback_period_years,\r\n\txi.u_amount_of_guaranteed_liabilities_at_peak_jpy_mil,\r\n\txi.u_year_at_peak_of_guaranteed_liabilities,\r\n\txi.u_mitsuis_consolidated_pat_accumulated_amount_jpy_mil,\r\n\txi.u_project_period_years,\r\n\txi.u_terminal_value_amount_jpy_mil,\r\n\txi.u_terminal_value_ratio,\r\n\tNULLIF(xi.u_calculation_method_of_terminal_value, '') u_calculation_method_of_terminal_value,\r\n\txi.u_premium_amount_jpy_mil,\r\n\txi.u_premium_ratio,\r\n\txi.u_roic,\r\n\txi.u_fiscal_year_of_roic,\r\n\txi.u_cost_of_equity,\r\n\txi.u_wacc,\r\n\tNULLIF(xi.u_market_assumptions, '') u_market_assumptions,\r\n\tNULLIF(xi.u_basis_of_calculation_on_investment_amount, '') u_basis_of_calculation_on_investment_amount,\r\n\tNULLIF(xi.u_accessory_conditions_related_to_investments, '') u_accessory_conditions_related_to_investments,\r\n\tNULLIF(xi.u_fvtpl_or_fvto_ci, '') u_fvtpl_or_fvto_ci,\r\n\tNULLIF(xi.u_reason_for_fvtpl_or_fvto_ci, '') u_reason_for_fvtpl_or_fvto_ci,\r\n\tNULLIF(xi.u_major_assumptions_pessimistic, '') u_major_assumptions_pessimistic,\r\n\txi.u_project_irr_pessimistic,\r\n\txi.u_mitsuis_consolidated_irr_pessimistic,\r\n\txi.u_mitsuis_consolidated_rate_of_return_on_ilg_pessimistic,\r\n\txi.u_risk_return_pessimistic,\r\n\txi.u_mitsuis_consolidated_pat_pessimistic_jpy_mil,\r\n\tNULLIF(xi.u_major_assumptions_optimistic, '') u_major_assumptions_optimistic,\r\n\txi.u_project_irr_optimistic,\r\n\txi.u_mitsuis_consolidated_irr_optimistic,\r\n\txi.u_mitsuis_consolidated_rate_of_return_on_ilg_optimistic,\r\n\txi.u_risk_return_optimistic,\r\n\txi.u_mitsuis_consolidated_pat_optimistic_jpy_mil,\r\n\tNULLIF(xi.u_supplemental_info, '') u_supplemental_info,\r\n\tNULLIF(xi.u_business_policy_and_strategy, '') u_business_policy_and_strategy,\r\n\tNULLIF(xi.u_feasibility, '') u_feasibility,\r\n\tNULLIF(xi.u_exit_path, '') u_exit_path,\r\n\tNULLIF(xi.u_triggering_events_for_exit, '') u_triggering_events_for_exit,\r\n\tNULLIF(xi.u_type_of_investment, '') u_type_of_investment,\r\n\tCASE xi.u_ringi_item_not_needed\r\n\t    WHEN 1 THEN 'true'\r\n        WHEN 0 THEN 'false'\r\n        ELSE NULL\r\n        END as u_ringi_item_not_needed,\r\n\tFORMAT(try_cast(xi.sys_updated_on as datetime), 'yyyyMMdd HHmmss') sys_updated_on\r\nfrom\r\n\tsup_x_mkilm_ringi_investments_template xi  \r\n\tinner join \r\n\tcopy_x_mkilm_ringi_ringi_items_template xr on\r\n\txi.number = xr.number ",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTSUP0208_pipeline02_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"table_schema": {
+								"value": "@pipeline().parameters.table_schema",
+								"type": "Expression"
+							},
+							"table_name": "@pipeline().parameters.sup_table_name"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTSUP0208_pipeline02_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.sup_new_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sup_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTSUP0208-pipeline02-web01",
+				"description": "削除情報ファイルに提供ファイルの情報を設定するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0208-pipeline02-copy02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "PUT",
+					"headers": {
+						"x-ms-version": "2024-11-04",
+						"x-ms-blob-type": "BlockBlob",
+						"x-ms-meta-tmp": {
+							"value": "@pipeline().parameters.tmp_file_name",
+							"type": "Expression"
+						}
+					},
+					"url": {
+						"value": "@concat( 'https://',pipeline().parameters.blob_name,'.blob.core.windows.net/','ringicontainer01/tmp/x_mkilm_ringi_investments_template', '_DEL/DEL_INFO' )",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": {
+						"value": "@concat(\n    'sup:dmpcontainer01/',pipeline().parameters.sup_dir,'/',\n    variables('sup_old_file_name'),\n    decodeUriComponent('%0D%0A'),\n    'sup:dmpcontainer01/',pipeline().parameters.sup_new_dir,'/',\n    pipeline().parameters.sup_file_name\n)",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"sup_dir": {
+				"type": "string",
+				"defaultValue": "sup/x_mkilm_ringi_investments_template/old"
+			},
+			"blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev01"
+			},
+			"sup_new_dir": {
+				"type": "string",
+				"defaultValue": "sup/x_mkilm_ringi_investments_template/new"
+			},
+			"sup_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_investments_template.csv"
+			},
+			"table_schema": {
+				"type": "string"
+			},
+			"sup_table_name": {
+				"type": "string"
+			},
+			"tmp_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_investments_template"
+			}
+		},
+		"variables": {
+			"sup_old_file_name": {
+				"type": "String",
+				"defaultValue": "@concat(if(equals(lastIndexOf(pipeline().parameters.sup_file_name, '.'), -1), pipeline().parameters.sup_file_name, substring(pipeline().parameters.sup_file_name, 0, lastIndexOf(pipeline().parameters.sup_file_name, '.'))), '_SC', formatDateTime(addhours(utcNow(), 9), 'yyyyMMdd-HHmmss'), '.csv')"
+			}
+		},
+		"folder": {
+			"name": "SUP/dmp"
+		},
+		"annotations": []
+	}
+}

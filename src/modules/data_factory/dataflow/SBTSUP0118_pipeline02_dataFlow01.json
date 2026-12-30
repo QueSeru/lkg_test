@@ -1,0 +1,77 @@
+{
+	"name": "SBTSUP0118_pipeline02_dataFlow01",
+	"properties": {
+		"description": "提供ファイルを出力するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0118_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0118Pipeline02DataFlow01Source01",
+					"description": "基軸ファイルを読み込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0118_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0118Pipeline02DataFlow01Sink01",
+					"description": "提供ファイル(new)を出力する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0118_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0118Pipeline02DataFlow01Sink02",
+					"description": "提供ファイル(old)を出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0118Pipeline01DataFlow01DerivedColumn01",
+					"description": "日付情報を末尾に挿入（日付形式はyyyy-mm-dd）"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     sup_new_file_name as string,",
+				"     sup_old_file_name as string,",
+				"     core_file_header as string",
+				"}",
+				"source(output(",
+				"          SYSTEM_ID as string,",
+				"          USER_ID as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTSUP0118Pipeline02DataFlow01Source01",
+				"SBTSUP0118Pipeline02DataFlow01Source01 derive(CURRENT_DATE = toString(currentDate(), 'yyyy-MM-dd')) ~> SBTIMP0118Pipeline01DataFlow01DerivedColumn01",
+				"SBTIMP0118Pipeline01DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0118Pipeline02DataFlow01Sink01",
+				"SBTIMP0118Pipeline01DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 2,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0118Pipeline02DataFlow01Sink02"
+			]
+		}
+	}
+}

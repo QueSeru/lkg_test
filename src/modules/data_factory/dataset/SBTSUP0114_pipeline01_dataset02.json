@@ -1,0 +1,41 @@
+{
+	"name": "SBTSUP0114_pipeline01_dataset02",
+	"properties": {
+		"description": "提供側基軸ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob002_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"core_dir": {
+				"type": "string"
+			},
+			"core_file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().core_file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().core_dir",
+					"type": "Expression"
+				},
+				"container": "pacmancontainer01"
+			},
+			"columnDelimiter": ",",
+			"rowDelimiter": "\n",
+			"encodingName": "UTF-8 without BOM",
+			"escapeChar": "\"",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}

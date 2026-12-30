@@ -10,19 +10,18 @@ env:
     TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
     TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }}
     TF_WORKSPACE: ${{ vars.TF_WORKSPACE }}
-    RESOURCE_GROUP: ${{ vars.RESOURCE_GROUP }}
-    DATA_FACTORY_NAME: ${{ vars.DATA_FACTORY_NAME }}
-    TOPIC_NAME: ${{ vars.TOPIC_NAME }}
-    CUSTOMER_TENANT: ${{ secrets.CUSTOMER_TENANT }}
-    DATA_FACTORY_ID: ${{ secrets.DATA_FACTORY_ID }}
-    SUBSCRIPTION_ID: ${{ secrets.SUBSCRIPTION_ID }}
-    TEANT_ID: ${{ secrets.TEANT_ID }}
-    STORAGEACCOUNT: ${{ vars.STORAGEACCOUNT }}
+    # AZURE_CLIENT_ID_STAGE: ${{ secrets.AZURE_CLIENT_ID_STAGE }}
+    AZURE_CLIENT_SECRET_STAGE: ${{ secrets.AZURE_CLIENT_SECRET_STAGE }}
+    AZURE_SUBSCRIPTIONS_ID_STAGE: ${{ secrets.SUBSCRIPTION_ID }}
+    AZURE_TENANT_ID_STAGE: ${{ secrets.TEANT_ID }}
+    AZURE_RESOURCE_GROUP_STAGE: ${{ vars.RESOURCE_GROUP }}
+    AZURE_DATA_FACTORY_NAME_STAGE: ${{ vars.DATA_FACTORY_NAME }}
+    AZURE_SYSTEM_TOPIC_NAME_STAGE: ${{ vars.TOPIC_NAME }}
+    AZURE_DATA_FACTORY_ID_STAGE: ${{ secrets.DATA_FACTORY_ID }}
     AZURE_RESOURCE_SERVICE_NAME_STAGE: ${{ vars.AZURE_RESOURCE_SERVICE_NAME_STAGE }}
     AZURE_RESOURCE_DB_NAME_STAGE: ${{ vars.AZURE_RESOURCE_DB_NAME_STAGE }}
     ADMIN_NAME_STAGE: ${{ vars.ADMIN_NAME_STAGE }}
     ADMIN_PASSWORD_STAGE: ${{ secrets.ADMIN_PASSWORD_STAGE }}
-    # NEW_TABLES: ${{ vars.NEW_TABLES }}
 
 jobs:
   terraform-apply-stage:
@@ -77,14 +76,7 @@ jobs:
             ADDED=$(cat added.txt)
             MODIFIED=$(cat modified.txt)
             DELETED=$(cat deleted.txt)
-            # トリガーを解除の対象
-            if [ -f modified_pipeline_trigger.txt ]; then
-              # についてのパイプライン対象
-              MODIFIED_TRIGGERS=$(cat modified_pipeline_trigger.txt)
-            else
-              # についてのトリガー対象              
-              MODIFIED_PIPELINE=$(cat modified_pipeline.txt)
-            fi
+            MODIFIED_PIPELINE=$(cat modified_pipeline.txt)
             # テーブル
             CREATED_TABLE=$(cat created_table.txt)
             ALTERED_TABLE=$(cat altered_table.txt)
@@ -122,7 +114,6 @@ jobs:
             done <<< "$DIFF"
 
             MODIFIED_PIPELINE=""
-            MODIFIED_TRIGGERS=""
               
             while IFS=$'\t' read -r STATUS FILE; do
               if [[ "$FILE" == src/modules/data_factory/pipeline/*.json ]]; then
@@ -151,7 +142,6 @@ jobs:
           echo "$MODIFIED" > diff/modified.txt
           echo "$DELETED" > diff/deleted.txt
           echo "$MODIFIED_PIPELINE" > diff/modified_pipeline.txt
-          echo "$MODIFIED_TRIGGERS" > diff/modified_pipeline_trigger.txt
           echo "$CREATED_TABLE" > diff/added_table.txt
           echo "$ALTERED_TABLE" > diff/altered_table.txt
         
@@ -159,7 +149,6 @@ jobs:
           echo "modified=${MODIFIED}" >> $GITHUB_OUTPUT
           echo "deleted=${DELETED}" >> $GITHUB_OUTPUT
           echo "modified_pipeline=${MODIFIED_PIPELINE}" >> $GITHUB_OUTPUT
-          echo "modified_triggers=${MODIFIED_TRIGGERS}" >> $GITHUB_OUTPUT
           echo "created_table=${CREATED_TABLE}" >> $GITHUB_OUTPUT
           echo "altered_table=${ALTERED_TABLE}" >> $GITHUB_OUTPUT
 
@@ -174,25 +163,29 @@ jobs:
         id: pipeline_reference_trigger
         if: steps.detect_changes.outputs.modified_pipeline != ''
         run: |
-          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
-          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+          RESOURCE_GROUP=${{ env.AZURE_RESOURCE_GROUP_STAGE }}
+          FACTORY_NAME=${{ env.AZURE_DATA_FACTORY_NAME_STAGE }}
 
-          MODIFIED_TRIGGERS=""
-          echo "pipelines: ${{steps.detect_changes.outputs.modified_pipeline}}"
+          if [ -f modified_pipeline_trigger.txt ]; then
+            MODIFIED_TRIGGERS=$(cat modified_pipeline_trigger.txt)
+          else
+            MODIFIED_TRIGGERS=""
+            echo "pipelines: ${{steps.detect_changes.outputs.modified_pipeline}}"
           
-          for PIPELINE in ${{steps.detect_changes.outputs.modified_pipeline}}; do
-            echo "Getting triggers for pipeline: $PIPELINE"
-            TRIGGERS=$(az datafactory trigger list \
-              --resource-group "$RESOURCE_GROUP" \
-              --factory-name "$FACTORY_NAME" \
-              --query "[?properties.pipelines[?pipelineReference.referenceName=='$PIPELINE']].name" \
-              --output tsv)
+            for PIPELINE in ${{steps.detect_changes.outputs.modified_pipeline}}; do
+              echo "Getting triggers for pipeline: $PIPELINE"
+              TRIGGERS=$(az datafactory trigger list \
+                --resource-group "$RESOURCE_GROUP" \
+                --factory-name "$FACTORY_NAME" \
+                --query "[?properties.pipelines[?pipelineReference.referenceName=='$PIPELINE']].name" \
+                --output tsv)
 
-            if [[ -n "$TRIGGERS" ]]; then
-              echo "Triggers found for pipeline $PIPELINE: $TRIGGERS"
-              MODIFIED_TRIGGERS="$MODIFIED_TRIGGERS $TRIGGERS"
-            fi
-          done
+              if [[ -n "$TRIGGERS" ]]; then
+                echo "Triggers found for pipeline $PIPELINE: $TRIGGERS"
+                MODIFIED_TRIGGERS="$MODIFIED_TRIGGERS $TRIGGERS"
+              fi
+            done
+          fi 
 
           echo "$MODIFIED_TRIGGERS" > diff/modified_pipeline_trigger.txt
           echo "modified_triggers=$MODIFIED_TRIGGERS" >> $GITHUB_OUTPUT
@@ -206,12 +199,12 @@ jobs:
           overwrite: true
       
       - name: Stop deleted or modified triggers
-        if: steps.detect_changes.outputs.deleted != '' || steps.detect_changes.outputs.modified != '' || steps.pipeline_reference_trigger.outputs.modified_triggers != '' || steps.detect_changes.outputs.modified_triggers != ''
+        if: steps.detect_changes.outputs.deleted != '' || steps.detect_changes.outputs.modified != '' || steps.pipeline_reference_trigger.outputs.modified_triggers != ''
         run: |
-          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
-          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+          RESOURCE_GROUP=${{ env.AZURE_RESOURCE_GROUP_STAGE }}
+          FACTORY_NAME=${{ env.AZURE_DATA_FACTORY_NAME_STAGE }}
   
-            for TRIGGER in ${{ steps.detect_changes.outputs.deleted }} ${{ steps.detect_changes.outputs.modified }} ${{steps.pipeline_reference_trigger.outputs.modified_triggers}} ${{steps.detect_changes.outputs.modified_triggers}}; do
+            for TRIGGER in ${{ steps.detect_changes.outputs.deleted }} ${{ steps.detect_changes.outputs.modified }} ${{steps.pipeline_reference_trigger.outputs.modified_triggers}}; do
               echo "Stopping trigger: $TRIGGER"
               az datafactory trigger stop \
                 --resource-group "$RESOURCE_GROUP" \
@@ -221,8 +214,8 @@ jobs:
 
       - name: Get RuntimeState From Trigger
         run: |
-          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
-          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+          RESOURCE_GROUP=${{ env.AZURE_RESOURCE_GROUP_STAGE }}
+          FACTORY_NAME=${{ env.AZURE_DATA_FACTORY_NAME_STAGE }}
           for TRIGGER in ${{ steps.detect_changes.outputs.deleted }} ${{ steps.detect_changes.outputs.modified }}; do
             TRIGGER_STATUS=$(az datafactory trigger show \
               --resource-group "$RESOURCE_GROUP" \
@@ -237,8 +230,8 @@ jobs:
         if: steps.pipeline_reference_trigger.outputs.modified_triggers != ''
         run: |
           # リソースグループとデータファクトリを設定する
-          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
-          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+          RESOURCE_GROUP=${{ env.AZURE_RESOURCE_GROUP_STAGE }}
+          FACTORY_NAME=${{ env.AZURE_DATA_FACTORY_NAME_STAGE }}
           
           for trigger in ${{steps.pipeline_reference_trigger.outputs.modified_triggers}}; do            
             echo "Unbinding trigger: $trigger を解除"
@@ -272,12 +265,12 @@ jobs:
           comment: "Apply Run from GitHub Actions CI ${{ github.sha }}"
       
       - name: Read triggers and start each  # ステップ③：トリガー名を読み込んで順に開始
-        if: steps.detect_changes.outputs.added != '' || steps.detect_changes.outputs.modified != '' || steps.pipeline_reference_trigger.outputs.modified_triggers != '' || steps.detect_changes.outputs.modified_triggers != ''
+        if: steps.detect_changes.outputs.added != '' || steps.detect_changes.outputs.modified != '' || steps.pipeline_reference_trigger.outputs.modified_triggers != ''
         run: |
-          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
-          FACTORY_NAME=${{ env.DATA_FACTORY_NAME }}
+          RESOURCE_GROUP=${{ env.AZURE_RESOURCE_GROUP_STAGE }}
+          FACTORY_NAME=${{ env.AZURE_DATA_FACTORY_NAME_STAGE }}
   
-          for TRIGGER in ${{ steps.detect_changes.outputs.added }} ${{ steps.detect_changes.outputs.modified }} ${{steps.pipeline_reference_trigger.outputs.modified_triggers}} ${{steps.detect_changes.outputs.modified_triggers}}; do
+          for TRIGGER in ${{ steps.detect_changes.outputs.added }} ${{ steps.detect_changes.outputs.modified }} ${{steps.pipeline_reference_trigger.outputs.modified_triggers}}; do
             echo "Starting trigger: $TRIGGER"
             az datafactory trigger start \
               --resource-group "$RESOURCE_GROUP" \
@@ -289,13 +282,13 @@ jobs:
         if: steps.detect_changes.outputs.added != '' || steps.detect_changes.outputs.modified != '' || steps.detect_changes.outputs.modified_triggers != ''
         run: |
           # リソースグループとシステムトピック名
-          RESOURCE_GROUP=${{ env.RESOURCE_GROUP }}
-          TOPIC_NAME=${{ env.TOPIC_NAME }}
-          subscriptionId=${{ env.SUBSCRIPTION_ID }}
-          dataFactoryName=${{ env.DATA_FACTORY_NAME }}
-          dataFactoryId=${{ env.DATA_FACTORY_ID }}
-          tenantId=${{ env.TEANT_ID }}
-          customerTenant=${{ env.CUSTOMER_TENANT }}
+          RESOURCE_GROUP=${{ env.AZURE_RESOURCE_GROUP_STAGE }}
+          TOPIC_NAME=${{ env.AZURE_SYSTEM_TOPIC_NAME_STAGE }}
+          subscriptionId=${{ env.AZURE_SUBSCRIPTIONS_ID_STAGE }}
+          dataFactoryName=${{ env.AZURE_DATA_FACTORY_NAME_STAGE }}
+          dataFactoryId=${{ env.AZURE_DATA_FACTORY_ID_STAGE }}
+          tenantId=${{ env.AZURE_TENANT_ID_STAGE }}
+          customerTenant=${{ env.AZURE_TENANT_ID_STAGE }}
       
           # トリガーリストを処理
           for trigger in ${{ steps.detect_changes.outputs.added }} ${{ steps.detect_changes.outputs.modified }} ${{ steps.detect_changes.outputs.modified_triggers }}; do

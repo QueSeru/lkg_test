@@ -1,0 +1,377 @@
+{
+	"name": "SBTIMP0043-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0043-pipeline01-copy01",
+				"description": "ServiceNowのでーたを一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"AND"
+							],
+							"operands": [
+								{
+									"type": "Nary",
+									"operators": [
+										"="
+									],
+									"operands": [
+										{
+											"type": "Field",
+											"value": "export_state"
+										},
+										{
+											"type": "Constant",
+											"value": "0"
+										}
+									]
+								},
+								{
+									"type": "Nary",
+									"operators": [
+										"="
+									],
+									"operands": [
+										{
+											"type": "Field",
+											"value": "targeted"
+										},
+										{
+											"type": "Constant",
+											"value": "true"
+										}
+									]
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_ringi_no"
+								},
+								"sink": {
+									"name": "u_ringi_no"
+								}
+							},
+							{
+								"source": {
+									"name": "u_form_type"
+								},
+								"sink": {
+									"name": "u_form_type"
+								}
+							},
+							{
+								"source": {
+									"name": "u_risk_account_dept_profit_center_code"
+								},
+								"sink": {
+									"name": "u_risk_account_dept_profit_center_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_guaranteed_party_code"
+								},
+								"sink": {
+									"name": "u_guaranteed_party_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_guaranteed_liabilities"
+								},
+								"sink": {
+									"name": "u_guaranteed_liabilities"
+								}
+							},
+							{
+								"source": {
+									"name": "u_guarantee_period_from"
+								},
+								"sink": {
+									"name": "u_guarantee_period_from"
+								}
+							},
+							{
+								"source": {
+									"name": "u_guarantee_period_to"
+								},
+								"sink": {
+									"name": "u_guarantee_period_to"
+								}
+							},
+							{
+								"source": {
+									"name": "u_beneficiary_code"
+								},
+								"sink": {
+									"name": "u_beneficiary_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_guarantee_fee"
+								},
+								"sink": {
+									"name": "u_guarantee_fee"
+								}
+							},
+							{
+								"source": {
+									"name": "u_details_on_guarantee_fee"
+								},
+								"sink": {
+									"name": "u_details_on_guarantee_fee"
+								}
+							},
+							{
+								"source": {
+									"name": "u_pledged_asset"
+								},
+								"sink": {
+									"name": "u_pledged_asset"
+								}
+							},
+							{
+								"source": {
+									"name": "u_purpose_of_pledged_asset"
+								},
+								"sink": {
+									"name": "u_purpose_of_pledged_asset"
+								}
+							},
+							{
+								"source": {
+									"name": "u_customer_code_of_pledged_receivables"
+								},
+								"sink": {
+									"name": "u_customer_code_of_pledged_receivables"
+								}
+							},
+							{
+								"source": {
+									"name": "u_customer_code_of_pledged_securities"
+								},
+								"sink": {
+									"name": "u_customer_code_of_pledged_securities"
+								}
+							},
+							{
+								"source": {
+									"name": "u_number_of_pledged_shares"
+								},
+								"sink": {
+									"name": "u_number_of_pledged_shares"
+								}
+							},
+							{
+								"source": {
+									"name": "u_note_on_pledged_securities"
+								},
+								"sink": {
+									"name": "u_note_on_pledged_securities"
+								}
+							},
+							{
+								"source": {
+									"name": "u_existing_liabilities_of_subsidiary_relation_mitsuis_pledge"
+								},
+								"sink": {
+									"name": "u_existing_liabilities_of_subsidiary_relation_mitsuis_pledge"
+								}
+							},
+							{
+								"source": {
+									"name": "u_description_of_the_subsidiary_guaranteed_liabilities"
+								},
+								"sink": {
+									"name": "u_description_of_the_subsidiary_guaranteed_liabilities"
+								}
+							},
+							{
+								"source": {
+									"name": "u_note"
+								},
+								"sink": {
+									"name": "u_note"
+								}
+							},
+							{
+								"source": {
+									"name": "u_main_currency_of_guaranteed_liab"
+								},
+								"sink": {
+									"name": "u_main_currency_of_guaranteed_liab"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_1_currency_code"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_1_currency_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_1_amount"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_1_amount"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_2_currency_code"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_2_currency_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_2_amount"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_2_amount"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_3_currency_code"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_3_currency_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_3_amount"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_3_amount"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_4_currency_code"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_4_currency_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_4_amount"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_4_amount"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_5_currency_code"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_5_currency_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_limit_of_guarantee_5_amount"
+								},
+								"sink": {
+									"name": "u_limit_of_guarantee_5_amount"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0043_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0043_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_ringi_if_out_prism_guarantee"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_if_out_prism_guarantee"
+			}
+		},
+		"folder": {
+			"name": "IMP/ringi"
+		},
+		"annotations": []
+	}
+}

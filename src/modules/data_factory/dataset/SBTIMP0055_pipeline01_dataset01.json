@@ -1,0 +1,118 @@
+{
+	"name": "SBTIMP0055_pipeline01_dataset01",
+	"properties": {
+		"description": "ServiceNowから取得したデータを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_ServiceNow_invpr001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"sn_table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "ServiceNowV2Object",
+		"schema": [
+			{
+				"name": "x_transaction_review_management_number",
+				"type": "String"
+			},
+			{
+				"name": "x_approval_date",
+				"type": "String"
+			},
+			{
+				"name": "x_expiration_date",
+				"type": "String"
+			},
+			{
+				"name": "x_purchaser_importer_flag",
+				"type": "String"
+			},
+			{
+				"name": "x_purchaser_importer_number",
+				"type": "String"
+			},
+			{
+				"name": "x_purchaser_importer_name",
+				"type": "String"
+			},
+			{
+				"name": "x_plot_country_name",
+				"type": "String"
+			},
+			{
+				"name": "x_waypoint_country_name",
+				"type": "String"
+			},
+			{
+				"name": "x_henceforth_country_name",
+				"type": "String"
+			},
+			{
+				"name": "x_transportation_time",
+				"type": "String"
+			},
+			{
+				"name": "x_profit_center",
+				"type": "String"
+			},
+			{
+				"name": "x_country_type",
+				"type": "String"
+			},
+			{
+				"name": "x_fixed_term_expired_flag",
+				"type": "String"
+			},
+			{
+				"name": "x_catch_all_controls_check1",
+				"type": "String"
+			},
+			{
+				"name": "x_catch_all_controls_check2",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_1",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_6",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_5",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_7",
+				"type": "String"
+			},
+			{
+				"name": "x_presence_or_absence_of_pointed_out_item_2",
+				"type": "String"
+			},
+			{
+				"name": "x_cargo_technology",
+				"type": "String"
+			},
+			{
+				"name": "x_delete_flag",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_on",
+				"type": "DateTime"
+			}
+		],
+		"typeProperties": {
+			"tableName": {
+				"value": "@dataset().sn_table_name",
+				"type": "Expression"
+			},
+			"valueType": "actual"
+		}
+	}
+}

@@ -1,0 +1,134 @@
+{
+	"name": "SBTIMP0084_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0084_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0084Pipeline02DataFlow01Source01",
+					"description": "表示値一時ファイルを読込む"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0084_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0084Pipeline02DataFlow01Source02",
+					"description": "実測値一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0084_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0084Pipeline02DataFlow01Sink01",
+					"description": "基軸テーブルに出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0084Pipeline02DataFlow01DerivedColumn01",
+					"description": "カラム中の改行コード変更"
+				},
+				{
+					"name": "SBTIMP0084Pipeline02DataFlow01DerivedColumn02",
+					"description": "カラム中のデータタイプ変更"
+				},
+				{
+					"name": "SBTIMP0084Pipeline02DataFlow01DerivedColumn03",
+					"description": "カラム中の改行コード変更"
+				},
+				{
+					"name": "SBTIMP0084Pipeline02DataFlow01Join01",
+					"description": "表示値と実測値ファイル結合"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     table_schema as string,",
+				"     imp_table_name as string",
+				"}",
+				"source(output(",
+				"          u_ringi_no as string,",
+				"          number as string,",
+				"          u_applying_amount_jpy_mil as string,",
+				"          u_accumulative_aggregate_sum_of_investments_loans_and_guarantees_jpy_mil as string,",
+				"          u_amount_of_loss_jpy_mil as string,",
+				"          u_currency_exchanged_from as string,",
+				"          u_currency_exchanged_to as string,",
+				"          u_exchange_rate_as_of_the_application_to_from as string,",
+				"          u_customer_code as string,",
+				"          u_customer_code_not_registered as string,",
+				"          u_company_name as string,",
+				"          u_note as string,",
+				"          sys_id as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0084Pipeline02DataFlow01Source01",
+				"source(output(",
+				"          u_ringi_items as string,",
+				"          u_policy_or_execution as string,",
+				"          sys_updated_on as string,",
+				"          sys_id as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0084Pipeline02DataFlow01Source02",
+				"SBTIMP0084Pipeline02DataFlow01Source01 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n', '\\\\r\\\\n'), '\\n', '\\\\n'))) ~> SBTIMP0084Pipeline02DataFlow01DerivedColumn01",
+				"SBTIMP0084Pipeline02DataFlow01DerivedColumn01 derive(u_customer_code_not_registered = toBoolean(u_customer_code_not_registered),",
+				"          u_applying_amount_jpy_mil = toString(replace(u_applying_amount_jpy_mil, ',', '')),",
+				"          u_accumulative_aggregate_sum_of_investments_loans_and_guarantees_jpy_mil = toString(replace(u_accumulative_aggregate_sum_of_investments_loans_and_guarantees_jpy_mil, ',', '')),",
+				"          u_amount_of_loss_jpy_mil = toString(replace(u_amount_of_loss_jpy_mil, ',', '')),",
+				"          u_exchange_rate_as_of_the_application_to_from = toString(replace(u_exchange_rate_as_of_the_application_to_from, ',', ''))) ~> SBTIMP0084Pipeline02DataFlow01DerivedColumn02",
+				"SBTIMP0084Pipeline02DataFlow01Source02 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n', '\\\\r\\\\n'), '\\n', '\\\\n'))) ~> SBTIMP0084Pipeline02DataFlow01DerivedColumn03",
+				"SBTIMP0084Pipeline02DataFlow01DerivedColumn02, SBTIMP0084Pipeline02DataFlow01DerivedColumn03 join(SBTIMP0084Pipeline02DataFlow01DerivedColumn01@sys_id == SBTIMP0084Pipeline02DataFlow01DerivedColumn03@sys_id,",
+				"     joinType:'inner',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     broadcast: 'auto')~> SBTIMP0084Pipeline02DataFlow01Join01",
+				"SBTIMP0084Pipeline02DataFlow01Join01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     truncate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"u_ringi_no,\",\"u_ringi_items,\",\"number,\",\"u_policy_or_execution,\",\"u_applying_amount_jpy_mil,\",\"u_accumulative_aggregate_sum_of_investments_loans_and_guarantees_jpy_mil,\",\"u_amount_of_loss_jpy_mil,\",\"u_currency_exchanged_from,\",\"u_currency_exchanged_to,\",\"u_exchange_rate_as_of_the_application_to_from,\",\"u_customer_code,\",\"u_customer_code_not_registered,\",\"u_company_name,\",\"u_note\"))),",
+				"     saveOrder: 1,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          u_ringi_no,",
+				"          u_ringi_items,",
+				"          number,",
+				"          u_policy_or_execution,",
+				"          u_applying_amount_jpy_mil,",
+				"          u_accumulative_aggregate_sum_of_investments_loans_and_guarantees_jpy_mil,",
+				"          u_amount_of_loss_jpy_mil,",
+				"          u_currency_exchanged_from,",
+				"          u_currency_exchanged_to,",
+				"          u_exchange_rate_as_of_the_application_to_from,",
+				"          u_customer_code,",
+				"          u_customer_code_not_registered,",
+				"          u_company_name,",
+				"          u_note,",
+				"          sys_updated_on,",
+				"          sys_id = SBTIMP0084Pipeline02DataFlow01DerivedColumn01@sys_id",
+				"     ),",
+				"     partitionBy('hash', 1)) ~> SBTIMP0084Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

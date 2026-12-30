@@ -1,0 +1,159 @@
+{
+	"name": "SBTSUP0136_pipeline02_dataFlow01",
+	"properties": {
+		"description": "提供ファイルを出力するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0136_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0136Pipeline02DataFlow01Source01",
+					"description": "提供側基軸ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0136_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0136Pipeline02DataFlow01Sink02",
+					"description": "提供ファイル(old)を出力する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0136_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0136Pipeline02DataFlow01Sink01",
+					"description": "提供ファイル(new)を出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTSUP0136Pipeline02DataFlow01SurrogateKey01",
+					"description": "フィルタ用カラムを作成"
+				},
+				{
+					"name": "SBTSUP0136Pipeline02DataFlow01Aggregate01",
+					"description": "代理キーの最大値を取得"
+				},
+				{
+					"name": "SBTSUP0136Pipeline02DataFlow01Exists01",
+					"description": "最後の行を除外"
+				},
+				{
+					"name": "SBTSUP0136Pipeline02DataFlow01Select01",
+					"description": "代理キーのカラムを除外"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     sup_file_header as string,",
+				"     sup_new_file_name as string,",
+				"     sup_old_file_name as string",
+				"}",
+				"source(output(",
+				"          {レコード区分} as string,",
+				"          {データ区分} as string,",
+				"          {連結会社コード} as string,",
+				"          {ERP Companyコード} as string,",
+				"          {会計小単位コード} as string,",
+				"          {会計年度} as string,",
+				"          {会計月} as string,",
+				"          {グローバル標準勘定} as string,",
+				"          {LCフラグ} as string,",
+				"          {エージェンシーフラグ} as string,",
+				"          {取引先コード（SH株式）} as string,",
+				"          {取引先コード親番（SH株式）} as string,",
+				"          {取引先コード（PAパートナ）} as string,",
+				"          {取引先コード親番（PAパートナ）} as string,",
+				"          {国コード} as string,",
+				"          {商品コード} as string,",
+				"          {貿易区分ＴＫＹ} as string,",
+				"          {Revenue Code} as string,",
+				"          {転記日付} as string,",
+				"          {決済期日} as string,",
+				"          {伝票番号} as string,",
+				"          {リアライズ番号} as string,",
+				"          {請求書番号} as string,",
+				"          {通貨コード（現地通貨）} as string,",
+				"          {金額（現地通貨）} as string,",
+				"          {通貨コード（決算報告）} as string,",
+				"          {為替レート（決算報告現地通貨）} as string,",
+				"          {金額（決算報告通貨）} as string,",
+				"          {取引通貨コード} as string,",
+				"          {取引通貨額} as string,",
+				"          {会計処理年月} as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTSUP0136Pipeline02DataFlow01Source01",
+				"SBTSUP0136Pipeline02DataFlow01Source01 keyGenerate(output(data_row as long),",
+				"     startAt: 1L,",
+				"     stepValue: 1L) ~> SBTSUP0136Pipeline02DataFlow01SurrogateKey01",
+				"SBTSUP0136Pipeline02DataFlow01SurrogateKey01 aggregate(last_data_row = max(data_row)) ~> SBTSUP0136Pipeline02DataFlow01Aggregate01",
+				"SBTSUP0136Pipeline02DataFlow01SurrogateKey01, SBTSUP0136Pipeline02DataFlow01Aggregate01 exists(data_row == last_data_row,",
+				"     negate:true,",
+				"     broadcast: 'auto')~> SBTSUP0136Pipeline02DataFlow01Exists01",
+				"SBTSUP0136Pipeline02DataFlow01Exists01 select(mapColumn(",
+				"          {レコード区分},",
+				"          {データ区分},",
+				"          {連結会社コード},",
+				"          {ERP Companyコード},",
+				"          {会計小単位コード},",
+				"          {会計年度},",
+				"          {会計月},",
+				"          {グローバル標準勘定},",
+				"          {LCフラグ},",
+				"          {エージェンシーフラグ},",
+				"          {取引先コード（SH株式）},",
+				"          {取引先コード親番（SH株式）},",
+				"          {取引先コード（PAパートナ）},",
+				"          {取引先コード親番（PAパートナ）},",
+				"          {国コード},",
+				"          {商品コード},",
+				"          {貿易区分ＴＫＹ},",
+				"          {Revenue Code},",
+				"          {転記日付},",
+				"          {決済期日},",
+				"          {伝票番号},",
+				"          {リアライズ番号},",
+				"          {請求書番号},",
+				"          {通貨コード（現地通貨）},",
+				"          {金額（現地通貨）},",
+				"          {通貨コード（決算報告）},",
+				"          {為替レート（決算報告現地通貨）},",
+				"          {金額（決算報告通貨）},",
+				"          {取引通貨コード},",
+				"          {取引通貨額},",
+				"          {会計処理年月}",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SBTSUP0136Pipeline02DataFlow01Select01",
+				"SBTSUP0136Pipeline02DataFlow01Select01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($sup_file_header)),",
+				"     saveOrder: 2,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0136Pipeline02DataFlow01Sink02",
+				"SBTSUP0136Pipeline02DataFlow01Select01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($sup_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0136Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

@@ -1,0 +1,59 @@
+{
+	"name": "SBTSUP0023_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0023_pipeline02_dataFlow01_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0023Pipeline02DataFlow01Source01",
+					"description": "提供側基軸ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0023_pipeline02_dataFlow01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0023Pipeline02DataFlow01Sink01",
+					"description": "提供側提供ファイルを出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTSUP0023Pipeline02DataFlow01DerivedColumn01",
+					"description": "date型の項目のフォーマットは”yyyy-MM-dd”に変更する"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     sup_file_name as string",
+				"}",
+				"source(output(",
+				"          u_organization_id as string,",
+				"          u_apply_date as string,",
+				"          u_managing_company as string,",
+				"          u_main_department_idm_organization_code as string,",
+				"          u_corporate_planning_dept_a_category_affiliated_company as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SBTSUP0023Pipeline02DataFlow01Source01",
+				"SBTSUP0023Pipeline02DataFlow01Source01 derive(u_apply_date = toString(toTimestamp(u_apply_date), 'yyyy-MM-dd')) ~> SBTSUP0023Pipeline02DataFlow01DerivedColumn01",
+				"SBTSUP0023Pipeline02DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"u_organization_id\",\",u_apply_date\",\",u_managing_company\",\",u_main_department_idm_organization_code\",\",u_corporate_planning_dept_a_category_affiliated_company\"))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0023Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

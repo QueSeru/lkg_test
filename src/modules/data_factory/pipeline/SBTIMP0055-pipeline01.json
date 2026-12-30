@@ -1,0 +1,311 @@
+{
+	"name": "SBTIMP0055-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0055-pipeline01-copy01",
+				"description": "ServiceNowのでーたを一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "x_if_flag"
+								},
+								{
+									"type": "Constant",
+									"value": "1"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "x_transaction_review_management_number",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_transaction_review_management_number"
+								}
+							},
+							{
+								"source": {
+									"name": "x_approval_date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_approval_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_expiration_date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_expiration_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_purchaser_importer_flag",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_purchaser_importer_flag"
+								}
+							},
+							{
+								"source": {
+									"name": "x_purchaser_importer_number",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_purchaser_importer_number"
+								}
+							},
+							{
+								"source": {
+									"name": "x_purchaser_importer_name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_purchaser_importer_name"
+								}
+							},
+							{
+								"source": {
+									"name": "x_plot_country_name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_plot_country_name"
+								}
+							},
+							{
+								"source": {
+									"name": "x_waypoint_country_name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_waypoint_country_name"
+								}
+							},
+							{
+								"source": {
+									"name": "x_henceforth_country_name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_henceforth_country_name"
+								}
+							},
+							{
+								"source": {
+									"name": "x_transportation_time",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_transportation_time"
+								}
+							},
+							{
+								"source": {
+									"name": "x_profit_center",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_profit_center"
+								}
+							},
+							{
+								"source": {
+									"name": "x_country_type",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_country_type"
+								}
+							},
+							{
+								"source": {
+									"name": "x_fixed_term_expired_flag",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_fixed_term_expired_flag"
+								}
+							},
+							{
+								"source": {
+									"name": "x_catch_all_controls_check1"
+								},
+								"sink": {
+									"name": "x_catch_all_controls_check1"
+								}
+							},
+							{
+								"source": {
+									"name": "x_catch_all_controls_check2"
+								},
+								"sink": {
+									"name": "x_catch_all_controls_check2"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_1"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_1"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_6"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_6"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_5"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_5"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_7"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_7"
+								}
+							},
+							{
+								"source": {
+									"name": "x_presence_or_absence_of_pointed_out_item_2"
+								},
+								"sink": {
+									"name": "x_presence_or_absence_of_pointed_out_item_2"
+								}
+							},
+							{
+								"source": {
+									"name": "x_cargo_technology"
+								},
+								"sink": {
+									"name": "x_cargo_technology"
+								}
+							},
+							{
+								"source": {
+									"name": "x_delete_flag",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_delete_flag"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_created_on"
+								},
+								"sink": {
+									"name": "sys_created_on"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0055_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0055_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_anbo_tb_ifout_mirai_transaction_verification"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_anbo_tb_ifout_mirai_transaction_verification"
+			}
+		},
+		"folder": {
+			"name": "IMP/anbowf"
+		},
+		"annotations": []
+	}
+}

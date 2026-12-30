@@ -1,0 +1,96 @@
+{
+	"name": "SBTIMP0186_pipeline01_dataset02",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "mbkcorecontainer01"
+			},
+			"compressionCodec": "none"
+		},
+		"schema": [
+			{
+				"name": "active",
+				"type": "String"
+			},
+			{
+				"name": "analytics_consent_policy",
+				"type": "String"
+			},
+			{
+				"name": "iana",
+				"type": "String"
+			},
+			{
+				"name": "iso3166_2",
+				"type": "String"
+			},
+			{
+				"name": "iso3166_3",
+				"type": "String"
+			},
+			{
+				"name": "name",
+				"type": "String"
+			},
+			{
+				"name": "order",
+				"type": "String"
+			},
+			{
+				"name": "population",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_by",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_on",
+				"type": "String"
+			},
+			{
+				"name": "sys_id",
+				"type": "String"
+			},
+			{
+				"name": "sys_mod_count",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_by",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_on",
+				"type": "String"
+			},
+			{
+				"name": "un_numeric",
+				"type": "String"
+			}
+		]
+	}
+}

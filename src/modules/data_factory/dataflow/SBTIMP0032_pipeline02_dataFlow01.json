@@ -1,0 +1,59 @@
+{
+	"name": "SBTIMP0032_pipeline02_dataFlow01",
+	"properties": {
+		"description": "一時ファイルから基軸ファイルを作成し、取込側基軸ファイル領域に格納するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0032_pipeline02_dataFlow01_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0032Pipeline02DataFlow01Source01",
+					"description": "固定長WKファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0032_pipeline02_dataFlow01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0032Pipeline02DataFlow01Sink01",
+					"description": "基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(output(",
+				"          MSEH3 as string,",
+				"          MSEHI as string,",
+				"          MSEHT as string,",
+				"          MSEHL as string,",
+				"          ZAELABO as string,",
+				"          ERDATE as string,",
+				"          ERUSNM as string,",
+				"          LVORM as string,",
+				"          ZAEIFNW as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     purgeFiles: true) ~> SBTIMP0032Pipeline02DataFlow01Source01",
+				"SBTIMP0032Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"MSEH3\",\",MSEHI\",\",MSEHT\",\",MSEHL\",\",ZAELABO\",\",ERDATE\",\",ERUSNM\",\",LVORM\",\",ZAEIFNW\"))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0032Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

@@ -1,0 +1,598 @@
+{
+	"name": "SBTIMP0152_pipeline01_dataset02",
+	"properties": {
+		"description": "一時ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			},
+			"file_column_delimiter": {
+				"type": "string"
+			},
+			"file_encoding": {
+				"type": "string"
+			},
+			"file_first_row_header": {
+				"type": "bool"
+			},
+			"null_value": {
+				"type": "string"
+			},
+			"file_quote_char": {
+				"type": "string"
+			},
+			"file_escape_char": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "straviscontainer01"
+			},
+			"columnDelimiter": {
+				"value": "@dataset().file_column_delimiter",
+				"type": "Expression"
+			},
+			"encodingName": {
+				"value": "@dataset().file_encoding",
+				"type": "Expression"
+			},
+			"escapeChar": {
+				"value": "@dataset().file_escape_char",
+				"type": "Expression"
+			},
+			"firstRowAsHeader": {
+				"value": "@dataset().file_first_row_header",
+				"type": "Expression"
+			},
+			"nullValue": {
+				"value": "@dataset().null_value",
+				"type": "Expression"
+			},
+			"quoteChar": {
+				"value": "@dataset().file_quote_char",
+				"type": "Expression"
+			}
+		},
+		"schema": [
+			{
+				"name": "RENKESSANKI",
+				"type": "String"
+			},
+			{
+				"name": "RENKETSUKANJOKAMOKUCODE",
+				"type": "String"
+			},
+			{
+				"name": "ZAIMUSHOHYOKBN",
+				"type": "String"
+			},
+			{
+				"name": "TAISHAKUKBN",
+				"type": "String"
+			},
+			{
+				"name": "KANJOKAMOKUZOKUSEIKBN",
+				"type": "String"
+			},
+			{
+				"name": "SHOSUMARK",
+				"type": "String"
+			},
+			{
+				"name": "SHAGAIIDOKANJOMARK",
+				"type": "String"
+			},
+			{
+				"name": "CBPASSMARK",
+				"type": "String"
+			},
+			{
+				"name": "SHUYAKUSAKIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "SHUYAKUSAKIKANJOCD2",
+				"type": "String"
+			},
+			{
+				"name": "KANJOSHIKKOKESSANTSUKI",
+				"type": "String"
+			},
+			{
+				"name": "KANJOGKTAISHOKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENMEISAIGKKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENGKSAKIKANJOCD1",
+				"type": "String"
+			},
+			{
+				"name": "JISRENGKSAKIKANJOCD2",
+				"type": "String"
+			},
+			{
+				"name": "JISRENKURIKOSHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISRENKAISHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISRENTENKISAKIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISRENTOKUBETSUKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENSASHIKURIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENRUIKEIKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENNYURYOKUFORM",
+				"type": "String"
+			},
+			{
+				"name": "JISRENKANJOCDHYOJIJUN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENNYURYOKUYOHIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENNYURYOKUFUKAMARK",
+				"type": "String"
+			},
+			{
+				"name": "JISCUUKEIREKBN",
+				"type": "String"
+			},
+			{
+				"name": "TOTAKBNSHIWAKEKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "FROMTAKBNHENKANKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISRENSHOHINSHONAIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENSHOHINSHONAIFORM",
+				"type": "String"
+			},
+			{
+				"name": "JISRENSHOHINKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISRENSHOHINUCHIFORM",
+				"type": "String"
+			},
+			{
+				"name": "RENTAISHAKUYOFORM",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHIMEISAIGKKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHIGKSAKIKANJOCD1",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHIGKSAKIKANJOCD2",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHIKURIKOSHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHIKAISHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHITENKISAKIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHITOKUKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHISASHIKURIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHIRUIKEIKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHINYURYOKUFORM",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHIKANJOCDHYOJIJUN",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHINYURYOKUYOHIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHISHOHINSHONAIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHISHOHINSHONAIFORM",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHISHOHINKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISMOCHISHOHINUCHIFORM",
+				"type": "String"
+			},
+			{
+				"name": "JISGAIMEISAIGKKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISGAIGKSAKIKANJOCD1",
+				"type": "String"
+			},
+			{
+				"name": "JISGAIGKSAKIKANJOCD2",
+				"type": "String"
+			},
+			{
+				"name": "JISGAIKURIKOSHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISGAIKAISHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISGAITENKISAKIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "JISGAITOKUBETSUKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISGAISASHIKURIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISGAIRUIKEIKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISGAINYURYOKUFORM",
+				"type": "String"
+			},
+			{
+				"name": "JISGAIKANJOCDHYOJIJUN",
+				"type": "String"
+			},
+			{
+				"name": "JISGAINYURYOKUYOHIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISGAISHOHINSHONAIKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISGAISHOHINSHONAIFORM",
+				"type": "String"
+			},
+			{
+				"name": "JISGAISHOHINKBN",
+				"type": "String"
+			},
+			{
+				"name": "JISGAISHOHINUCHIFORM",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENMEISAIGKKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENGKSAKIKANJOCD1",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENGKSAKIKANJOCD2",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENKURIKOSHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENKAISHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENTENKISAKIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENTOKUBETSUKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENSASHIKURIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENRUIKEIKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENKANJOCDHYOJIJUN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENNYURYOKUYOHIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENNYURYOKUFUKAMARK",
+				"type": "String"
+			},
+			{
+				"name": "KEICUUKEIREKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENSHOHINSHONAIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENSHOHINSHONAIFORM",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENSHOHINKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIRENSHOHINUCHIFORM",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHIMEISAIGKKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHIGKSAKIKANJOCD1",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHIGKSAKIKANJOCD2",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHIKURIKOSHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHIKAISHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHITENKISAKIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHITOKUKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHISASHIKURIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHIRUIKEIKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHIKANJOCDHYOJIJUN",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHINYURYOKUYOHIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHISHOHINSHONAIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHISHOHINSHONAIFORM",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHISHOHINKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIMOCHISHOHINUCHIFORM",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAIMEISAIGKKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAIGKSAKIKANJOCD1",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAIGKSAKIKANJOCD2",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAIKURIKOSHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAIKAISHIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAITENKISAKIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAITOKUBETSUKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAISASHIKURIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAIRUIKEIKANJOKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAIKANJOCDHYOJIJUN",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAINYURYOKUYOHIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAISHOHINSHONAIKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAISHOHINSHONAIFORM",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAISHOHINKBN",
+				"type": "String"
+			},
+			{
+				"name": "KEIGAISHOHINUCHIFORM",
+				"type": "String"
+			},
+			{
+				"name": "KEINYURYOKUFORM",
+				"type": "String"
+			},
+			{
+				"name": "CHUKEINYURYOKUFORM",
+				"type": "String"
+			},
+			{
+				"name": "CHUKEISHOHINSHONAIKBN",
+				"type": "String"
+			},
+			{
+				"name": "CHUKEISHOHINSHONAIFORM",
+				"type": "String"
+			},
+			{
+				"name": "CHUKEISHOHINKBN",
+				"type": "String"
+			},
+			{
+				"name": "CHUKEISHOHINUCHIFORM",
+				"type": "String"
+			},
+			{
+				"name": "COKANJOKAMOKURYAKUSHO",
+				"type": "String"
+			},
+			{
+				"name": "COKANJOEIJIRYAKUSHO",
+				"type": "String"
+			},
+			{
+				"name": "COKANJOKAMOKUMEISHO",
+				"type": "String"
+			},
+			{
+				"name": "COKANJOEIJIMEISHO",
+				"type": "String"
+			},
+			{
+				"name": "SHIHONCOSTNYURYOKUFORM",
+				"type": "String"
+			},
+			{
+				"name": "SHIHONCOSTGKSAKIKANJOCD",
+				"type": "String"
+			},
+			{
+				"name": "SHIHONCOSTKANJOHYOJIJUN",
+				"type": "String"
+			},
+			{
+				"name": "ENTRYNICHIJI",
+				"type": "String"
+			},
+			{
+				"name": "KOSHINNICHIJI",
+				"type": "String"
+			},
+			{
+				"name": "KOSHINPROGRAMID",
+				"type": "String"
+			},
+			{
+				"name": "KOSHINMODE",
+				"type": "String"
+			},
+			{
+				"name": "USERID",
+				"type": "String"
+			}
+		]
+	}
+}

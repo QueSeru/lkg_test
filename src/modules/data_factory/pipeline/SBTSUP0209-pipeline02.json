@@ -1,0 +1,161 @@
+{
+	"name": "SBTSUP0209-pipeline02",
+	"properties": {
+		"description": "提供側変換パイプライン",
+		"activities": [
+			{
+				"name": "SBTSUP0209-pipeline02-web01",
+				"description": "削除情報ファイルに提供ファイルの情報を設定するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0209-pipeline02-callyDataFlow01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "PUT",
+					"headers": {
+						"x-ms-version": "2024-11-04",
+						"x-ms-blob-type": "BlockBlob",
+						"x-ms-meta-tmp": {
+							"value": "@pipeline().parameters.tmp_file_name",
+							"type": "Expression"
+						}
+					},
+					"url": {
+						"value": "@concat( 'https://',pipeline().parameters.blob_name,'.blob.core.windows.net/','ringicontainer01/tmp/x_mkilm_ringi_loans_template', '_DEL/DEL_INFO' )",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": {
+						"value": "@concat(\n'sup:dmpcontainer01/',pipeline().parameters.sup_dir,'/',\n variables('sup_old_file_name'),\ndecodeUriComponent('%0D%0A'),\n'sup:dmpcontainer01/',pipeline().parameters.sup_new_dir,'/',\npipeline().parameters.sup_file_name\n\n)",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTSUP0209-pipeline02-callyDataFlow01",
+				"description": "提供側基軸テーブル結合処理して、new/oldファイル出力アクティビティ",
+				"type": "ExecuteDataFlow",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataflow": {
+						"referenceName": "SBTSUP0209_pipeline02_dataFlow01",
+						"type": "DataFlowReference",
+						"parameters": {
+							"sql_query": "\"SELECT xmrlt.number       ,xmrlt.u_mbk_rating_of_borrower       ,xmrlt.u_loan_amount_jpy_mil       ,xmrlt.u_loan_period_from       ,xmrlt.u_loan_period_to_or_years_of_loan_period       ,xmrlt.u_use_of_funds_loan_method       ,xmrlt.u_repayment_profile       ,xmrlt.u_loan_interest_rate_percent       ,xmrlt.u_security_measures_for_loan       ,xmrlt.u_supplemental_info       ,xmrlt.u_ringi_item_not_needed       ,xmrlt.u_gcms       ,xmrlt.u_project_irr       ,xmrlt.u_mitsuis_consolidated_irr       ,xmrlt.u_mitsuis_consolidated_rate_of_return_on_ilg       ,xmrlt.u_risk_return       ,xmrlt.u_long_term_interest_rate       ,xmrlt.u_payback_period_years       ,xmrlt.u_amount_of_guaranteed_liabilities_at_peak_jpy_mil       ,xmrlt.u_year_at_peak_of_guaranteed_liabilities       ,xmrlt.u_mitsuis_consolidated_pat_accumulated_amount_jpy_mil       ,xmrlt.u_project_period_years       ,xmrlt.u_terminal_value_amount_jpy_mil       ,xmrlt.u_terminal_value_ratio       ,xmrlt.u_calculation_method_of_terminal_value       ,xmrlt.u_premium_amount_jpy_mil       ,xmrlt.u_premium_ratio       ,xmrlt.u_roic       ,xmrlt.u_fiscal_year_of_roic       ,xmrlt.u_cost_of_equity       ,xmrlt.u_wacc       ,xmrlt.u_market_assumptions       ,xmrlt.u_basis_of_calculation_on_investment_amount       ,xmrlt.u_accessory_conditions_related_to_investments       ,xmrlt.u_fvtpl_or_fvto_ci       ,xmrlt.u_reason_for_fvtpl_or_fvto_ci       ,xmrlt.u_major_assumptions_pessimistic       ,xmrlt.u_project_irr_pessimistic       ,xmrlt.u_mitsuis_consolidated_irr_pessimistic       ,xmrlt.u_mitsuis_consolidated_rate_of_return_on_ilg_pessimistic       ,xmrlt.u_risk_return_pessimistic       ,xmrlt.u_mitsuis_consolidated_pat_pessimistic_jpy_mil       ,xmrlt.u_major_assumptions_optimistic       ,xmrlt.u_project_irr_optimistic       ,xmrlt.u_mitsuis_consolidated_irr_optimistic       ,xmrlt.u_mitsuis_consolidated_rate_of_return_on_ilg_optimistic       ,xmrlt.u_risk_return_optimistic       ,xmrlt.u_mitsuis_consolidated_pat_optimistic_jpy_mil       ,xmrlt.u_business_policy_and_strategy       ,xmrlt.u_feasibility       ,xmrlt.u_exit_path       ,xmrlt.u_triggering_events_for_exit       ,xmrlt.sys_updated_on       ,xmrlt.sys_id        FROM dbo.sup_x_mkilm_ringi_loans_template xmrlt INNER JOIN dbo.copy_x_mkilm_ringi_ringi_items_template cxrrit      ON cxrrit.number = xmrlt.number;\"",
+							"sup_file_name": {
+								"value": "'@{variables('sup_old_file_name')}'",
+								"type": "Expression"
+							},
+							"sup_new_file_name": {
+								"value": "'@{pipeline().parameters.sup_file_name}'",
+								"type": "Expression"
+							}
+						},
+						"datasetParameters": {
+							"SBTSUP0209Pipeline02DataFlow01Source01": {
+								"table_schema": {
+									"value": "@pipeline().parameters.table_schema",
+									"type": "Expression"
+								},
+								"table_name": {
+									"value": "@pipeline().parameters.sup_table_name",
+									"type": "Expression"
+								}
+							},
+							"SBTSUP0209Pipeline02DataFlow01Sink01": {
+								"dir": {
+									"value": "@pipeline().parameters.sup_new_dir",
+									"type": "Expression"
+								}
+							},
+							"SBTSUP0209Pipeline02DataFlow01Sink02": {
+								"dir": {
+									"value": "@pipeline().parameters.sup_dir",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					"compute": {
+						"coreCount": 8,
+						"computeType": "General"
+					},
+					"traceLevel": "Fine"
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"sup_dir": {
+				"type": "string",
+				"defaultValue": "sup/x_mkilm_ringi_loans_template/old"
+			},
+			"blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev01"
+			},
+			"sup_new_dir": {
+				"type": "string",
+				"defaultValue": "sup/x_mkilm_ringi_loans_template/new"
+			},
+			"sup_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_loans_template.csv"
+			},
+			"table_schema": {
+				"type": "string",
+				"defaultValue": "dbo"
+			},
+			"sup_table_name": {
+				"type": "string",
+				"defaultValue": "sup_x_mkilm_ringi_loans_template"
+			},
+			"tmp_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_loans_template"
+			}
+		},
+		"variables": {
+			"sup_old_file_name": {
+				"type": "String",
+				"defaultValue": "@concat(if(equals(lastIndexOf(pipeline().parameters.sup_file_name, '.'), -1), pipeline().parameters.sup_file_name, substring(pipeline().parameters.sup_file_name, 0, lastIndexOf(pipeline().parameters.sup_file_name, '.'))), '_SC', formatDateTime(addhours(utcNow(), 9), 'yyyyMMdd-HHmmss'), '.csv')"
+			}
+		},
+		"folder": {
+			"name": "SUP/dmp"
+		},
+		"annotations": []
+	}
+}

@@ -1,0 +1,582 @@
+{
+	"name": "SBTSUP0165-pipeline02",
+	"properties": {
+		"description": "提供側変換パイプライン",
+		"activities": [
+			{
+				"name": "SBTSUP0165-pipeline02-web01",
+				"description": "削除情報ファイル内容を取得するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0165-pipeline02-copy02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"headers": {
+						"x-ms-version": "2024-11-04"
+					},
+					"url": {
+						"value": "@concat(\n'https://',pipeline().parameters.del_file_blob_name,'.blob.core.windows.net/',\nreplace(pipeline().parameters.core_dir,'intstgcontainer01/core','guardcontainer01/tmp'),\n'_DEL/DEL_INFO'\n)",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTSUP0165-pipeline02-web02",
+				"description": "削除情報ファイルに提供ファイルの情報を設定するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0165-pipeline02-web01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "PUT",
+					"headers": {
+						"x-ms-version": "2024-11-04",
+						"x-ms-blob-type": "BlockBlob",
+						"x-ms-meta-tmp": {
+							"value": "@activity('SBTSUP0165-pipeline02-web01').output.ADFWebActivityResponseHeaders['x-ms-meta-tmp']",
+							"type": "Expression"
+						}
+					},
+					"url": {
+						"value": "@concat(\n'https://',pipeline().parameters.del_file_blob_name,'.blob.core.windows.net/',\nreplace(pipeline().parameters.core_dir,'intstgcontainer01/core','guardcontainer01/tmp'),\n'_DEL/DEL_INFO'\n)",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": {
+						"value": "@concat(\nactivity('SBTSUP0165-pipeline02-web01').output.Response,\ndecodeUriComponent('%0D%0A'),\n'sup:',pipeline().parameters.core_dir,'/',pipeline().parameters.core_file_name,\ndecodeUriComponent('%0D%0A'),\n'sup:intstgcontainer01/',pipeline().parameters.sup_dir,'/',concat(substring(pipeline().parameters.sup_new_file_name,0,lastIndexOf(pipeline().parameters.sup_new_file_name,'.') ),\nsubstring(pipeline().parameters.core_file_name,sub(length(pipeline().parameters.core_file_name),22),18 ) ,\nsubstring(pipeline().parameters.sup_new_file_name,lastIndexOf(pipeline().parameters.sup_new_file_name,'.'),\nsub(length(pipeline().parameters.sup_new_file_name),lastIndexOf(pipeline().parameters.sup_new_file_name,'.')) )),\ndecodeUriComponent('%0D%0A'),\n'sup:intstgcontainer01/',pipeline().parameters.sup_new_dir,'/',pipeline().parameters.sup_new_file_name\n)",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTSUP0165-pipeline02-callDataFlow01",
+				"description": "提供側基軸ファイルを変換し提供ファイル領域に格納するアクティビティ",
+				"type": "ExecuteDataFlow",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataflow": {
+						"referenceName": "SBTSUP0165_pipeline02_dataFlow01",
+						"type": "DataFlowReference",
+						"parameters": {
+							"work_file_name": {
+								"value": "'@{pipeline().parameters.work_file_name}'",
+								"type": "Expression"
+							}
+						},
+						"datasetParameters": {
+							"SBTSUP0165Pipeline02DataFlow01Source01": {
+								"dir": {
+									"value": "@replace(pipeline().parameters.core_dir, 'intstgcontainer01/', '')",
+									"type": "Expression"
+								},
+								"file_name": "@pipeline().parameters.core_file_name",
+								"file_first_row_header": "@pipeline().parameters.sup_file_first_row_header"
+							},
+							"SBTSUP0165Pipeline02DataFlow01Sink01": {
+								"dir": {
+									"value": "@pipeline().parameters.work_file_dir",
+									"type": "Expression"
+								},
+								"file_first_row_header": "@pipeline().parameters.sup_file_first_row_header"
+							}
+						}
+					},
+					"compute": {
+						"coreCount": 8,
+						"computeType": "General"
+					},
+					"traceLevel": "Fine"
+				}
+			},
+			{
+				"name": "SBTSUP0165-pipeline02-copy01",
+				"description": "WKファイルを提供ファイル(old)領域に格納するアクティビティ",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0165-pipeline02-callDataFlow01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTSUP0165_pipeline02_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.work_file_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.work_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTSUP0165_pipeline02_dataset04",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.sup_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@concat(substring(pipeline().parameters.sup_new_file_name,0,lastIndexOf(pipeline().parameters.sup_new_file_name,'.') ),substring(pipeline().parameters.core_file_name,sub(length(pipeline().parameters.core_file_name),22),18 ) ,substring(pipeline().parameters.sup_new_file_name,lastIndexOf(pipeline().parameters.sup_new_file_name,'.'),sub(length(pipeline().parameters.sup_new_file_name),lastIndexOf(pipeline().parameters.sup_new_file_name,'.')) ))",
+								"type": "Expression"
+							},
+							"file_first_row_header": {
+								"value": "@pipeline().parameters.sup_file_first_row_header",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTSUP0165-pipeline02-copy02",
+				"description": "WKファイルを提供ファイル(new)領域に格納するアクティビティ",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0165-pipeline02-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTSUP0165_pipeline02_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.work_file_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.work_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTSUP0165_pipeline02_dataset04",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.sup_new_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sup_new_file_name",
+								"type": "Expression"
+							},
+							"file_first_row_header": {
+								"value": "@pipeline().parameters.sup_file_first_row_header",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTSUP0165-pipeline02-delete01",
+				"description": "固定長一時ファイルを削除するアクティビティ",
+				"type": "Delete",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0165-pipeline02-web02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "SBTSUP0165_pipeline02_dataset05",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.work_file_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.work_file_name",
+								"type": "Expression"
+							}
+						}
+					},
+					"enableLogging": false,
+					"storeSettings": {
+						"type": "AzureBlobStorageReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					}
+				}
+			},
+			{
+				"name": "SBTSUP0165-pipeline02-azureFunction01",
+				"description": "提供ファイル(new)を送信",
+				"type": "AzureFunctionActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0165-pipeline02-delete01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"functionName": "run_command_ssh_user_content",
+					"headers": {
+						"command": {
+							"value": "@concat(\n    'azcopy login --identity && azcopy copy \"https://'\n    ,pipeline().parameters.sup_blob_name\n    ,'.blob.core.windows.net/intstgcontainer01/'\n    ,pipeline().parameters.sup_new_dir\n    ,'/'\n    ,pipeline().parameters.sup_new_file_name\n    ,'\" \"/data/jp1_ftp/send01/'\n    ,pipeline().parameters.sup_new_file_name\n    ,'\"'\n)",
+							"type": "Expression"
+						},
+						"vm_ip": {
+							"value": "@pipeline().parameters.vm_ip",
+							"type": "Expression"
+						},
+						"vm_user": {
+							"value": "@pipeline().parameters.vm_user",
+							"type": "Expression"
+						},
+						"vm_ssh_key_vault_name": {
+							"value": "@pipeline().parameters.vm_ssh_key_vault_name",
+							"type": "Expression"
+						},
+						"vm_ssh_secret": {
+							"value": "@pipeline().parameters.vm_ssh_secret",
+							"type": "Expression"
+						},
+						"port": {
+							"value": "@pipeline().parameters.port",
+							"type": "Expression"
+						}
+					},
+					"method": "GET"
+				},
+				"linkedServiceName": {
+					"referenceName": "SCP_1_ADFLinkedServices_Functions001_Dev",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "SBTSUP0165-pipeline02-azureFunction02",
+				"description": "伝送コマンドを実行",
+				"type": "AzureFunctionActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0165-pipeline02-azureFunction01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"functionName": "run_command_ssh_user_content",
+					"headers": {
+						"command": {
+							"value": "@concat(\n    'sudo /opt/jp1/JP1FTP/if/DTSEND '\n    ,pipeline().parameters.interface_id\n)",
+							"type": "Expression"
+						},
+						"vm_ip": {
+							"value": "@pipeline().parameters.vm_ip",
+							"type": "Expression"
+						},
+						"vm_user": {
+							"value": "@pipeline().parameters.vm_user",
+							"type": "Expression"
+						},
+						"vm_ssh_key_vault_name": {
+							"value": "@pipeline().parameters.vm_ssh_key_vault_name",
+							"type": "Expression"
+						},
+						"vm_ssh_secret": {
+							"value": "@pipeline().parameters.vm_ssh_secret",
+							"type": "Expression"
+						},
+						"port": {
+							"value": "@pipeline().parameters.port",
+							"type": "Expression"
+						}
+					},
+					"method": "GET"
+				},
+				"linkedServiceName": {
+					"referenceName": "SCP_1_ADFLinkedServices_Functions001_Dev",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "SBTSUP0165-pipeline02-ifCondition01",
+				"description": "伝送コマンドを実行の判断",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0165-pipeline02-azureFunction02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@contains(activity('SBTSUP0165-pipeline02-azureFunction02').output.Response, '伝送が正常終了しました。')",
+						"type": "Expression"
+					},
+					"ifFalseActivities": [
+						{
+							"name": "SBTSUP0165-pipeline02-fail01",
+							"description": "伝送が異常終了の場合、パイプライン異常終了",
+							"type": "Fail",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "伝送が異常終了",
+								"errorCode": "500"
+							}
+						}
+					]
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"core_dir": {
+				"type": "string"
+			},
+			"core_file_name": {
+				"type": "string"
+			},
+			"sup_dir": {
+				"type": "string",
+				"defaultValue": "sup/QCXG0003.RR1/old"
+			},
+			"sup_new_file_name": {
+				"type": "string",
+				"defaultValue": "QCXG0003.RR1"
+			},
+			"sup_new_dir": {
+				"type": "string",
+				"defaultValue": "sup/QCXG0003.RR1/new"
+			},
+			"sup_file_first_row_header": {
+				"type": "bool",
+				"defaultValue": false
+			},
+			"del_file_blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev01"
+			},
+			"work_file_dir": {
+				"type": "string",
+				"defaultValue": "sup/QCXG0003.RR1"
+			},
+			"work_file_name": {
+				"type": "string",
+				"defaultValue": "QCXG0003_wk.RR1"
+			},
+			"port": {
+				"type": "string",
+				"defaultValue": "22"
+			},
+			"interface_id": {
+				"type": "string",
+				"defaultValue": "SXXG0001"
+			},
+			"vm_ip": {
+				"type": "string",
+				"defaultValue": "10.13.133.70"
+			},
+			"vm_user": {
+				"type": "string",
+				"defaultValue": "SCP-1-KeyVault-001-Dev-Secret-vmuser001"
+			},
+			"vm_ssh_key_vault_name": {
+				"type": "string",
+				"defaultValue": "SCP-1-KeyVault-001-Dev"
+			},
+			"vm_ssh_secret": {
+				"type": "string",
+				"defaultValue": "SCP-1-KeyVault-001-Dev-Secret-ftpajedve08001"
+			},
+			"sup_blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev02"
+			}
+		},
+		"folder": {
+			"name": "SUP/intstg"
+		},
+		"annotations": []
+	}
+}

@@ -1,0 +1,171 @@
+{
+	"name": "SBTSUP0170_pipeline02_dataFlow01",
+	"properties": {
+		"description": "提供ファイルを出力するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0170_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0170Pipeline02DataFlow01Source01",
+					"description": "提供側基軸ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0170_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0170Pipeline02DataFlow01Sink01",
+					"description": "提供ファイル(new)を出力する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0170_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0170Pipeline02DataFlow01Sink02",
+					"description": "提供ファイル(old)を出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTSUP0170Pipeline02DataFlow01SurrogateKey01",
+					"description": "フィルタ用カラムを作成"
+				},
+				{
+					"name": "SBTSUP0170Pipeline02DataFlow01Aggregate01",
+					"description": "代理キーの最大値を取得"
+				},
+				{
+					"name": "SBTSUP0170Pipeline02DataFlow01Exists01",
+					"description": "最後の行を除外"
+				},
+				{
+					"name": "SBTSUP0170Pipeline02DataFlow01Select01",
+					"description": "代理キーのカラムを除外"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     sup_file_header as string,",
+				"     sup_new_file_name as string,",
+				"     sup_old_file_name as string",
+				"}",
+				"source(output(",
+				"          ZAEIFDTY as string,",
+				"          ZAEIFDT as string,",
+				"          ZAECCCD as string,",
+				"          BUKRS as string,",
+				"          GSBER as string,",
+				"          GJAHR as string,",
+				"          MONAT as string,",
+				"          ZAESECUCT as string,",
+				"          REPKE_NEW as string,",
+				"          ZAESECIDS as string,",
+				"          ZAESECCLS as string,",
+				"          ZAEBIGECT as string,",
+				"          TB_RFHA as string,",
+				"          BELNR_D as string,",
+				"          BUZEI as string,",
+				"          ZAETRNIND as string,",
+				"          BUDAT_1 as string,",
+				"          HKONT as string,",
+				"          ZAECOTYPE as string,",
+				"          ZAECCTYP0 as string,",
+				"          ZAESTOCKC as string,",
+				"          ZAEVOTRIG as string,",
+				"          ZAELISTCT as string,",
+				"          BUDAT_2 as string,",
+				"          ZAEUNITSE as string,",
+				"          ZAELCUROP as string,",
+				"          ZAEAMOTLC as string,",
+				"          ZAECURRSA as string,",
+				"          ZAERATEOP as string,",
+				"          ZAEAMOTSA as string,",
+				"          ZAECURNOQ as string,",
+				"          ZAEAMOTQU as string,",
+				"          FBUPER as string,",
+				"          ZAEACQCST as string,",
+				"          ZAEACTVAL as string,",
+				"          ZAERDDATE as string,",
+				"          ZAECPDATE as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTSUP0170Pipeline02DataFlow01Source01",
+				"SBTSUP0170Pipeline02DataFlow01Source01 keyGenerate(output(data_row as long),",
+				"     startAt: 1L,",
+				"     stepValue: 1L) ~> SBTSUP0170Pipeline02DataFlow01SurrogateKey01",
+				"SBTSUP0170Pipeline02DataFlow01SurrogateKey01 aggregate(last_data_row = max(data_row)) ~> SBTSUP0170Pipeline02DataFlow01Aggregate01",
+				"SBTSUP0170Pipeline02DataFlow01SurrogateKey01, SBTSUP0170Pipeline02DataFlow01Aggregate01 exists(data_row == last_data_row,",
+				"     negate:true,",
+				"     broadcast: 'auto')~> SBTSUP0170Pipeline02DataFlow01Exists01",
+				"SBTSUP0170Pipeline02DataFlow01Exists01 select(mapColumn(",
+				"          ZAEIFDTY,",
+				"          ZAEIFDT,",
+				"          ZAECCCD,",
+				"          BUKRS,",
+				"          GSBER,",
+				"          GJAHR,",
+				"          MONAT,",
+				"          ZAESECUCT,",
+				"          REPKE_NEW,",
+				"          ZAESECIDS,",
+				"          ZAESECCLS,",
+				"          ZAEBIGECT,",
+				"          TB_RFHA,",
+				"          BELNR_D,",
+				"          BUZEI,",
+				"          ZAETRNIND,",
+				"          BUDAT_1,",
+				"          HKONT,",
+				"          ZAECOTYPE,",
+				"          ZAECCTYP0,",
+				"          ZAESTOCKC,",
+				"          ZAEVOTRIG,",
+				"          ZAELISTCT,",
+				"          BUDAT_2,",
+				"          ZAEUNITSE,",
+				"          ZAELCUROP,",
+				"          ZAEAMOTLC,",
+				"          ZAECURRSA,",
+				"          ZAERATEOP,",
+				"          ZAEAMOTSA,",
+				"          ZAECURNOQ,",
+				"          ZAEAMOTQU,",
+				"          FBUPER,",
+				"          ZAEACQCST,",
+				"          ZAEACTVAL,",
+				"          ZAERDDATE,",
+				"          ZAECPDATE",
+				"     ),",
+				"     skipDuplicateMapInputs: false,",
+				"     skipDuplicateMapOutputs: false) ~> SBTSUP0170Pipeline02DataFlow01Select01",
+				"SBTSUP0170Pipeline02DataFlow01Select01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($sup_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0170Pipeline02DataFlow01Sink01",
+				"SBTSUP0170Pipeline02DataFlow01Select01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($sup_file_header)),",
+				"     saveOrder: 2,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0170Pipeline02DataFlow01Sink02"
+			]
+		}
+	}
+}

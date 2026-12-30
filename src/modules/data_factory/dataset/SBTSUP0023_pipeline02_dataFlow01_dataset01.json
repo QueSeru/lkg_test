@@ -1,0 +1,62 @@
+{
+	"name": "SBTSUP0023_pipeline02_dataFlow01_dataset01",
+	"properties": {
+		"description": "基軸ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob002_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "bloomcontainer01"
+			},
+			"columnDelimiter": ",",
+			"encodingName": "UTF-8",
+			"escapeChar": "\"",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "u_organization_id",
+				"type": "String"
+			},
+			{
+				"name": "u_apply_date",
+				"type": "String"
+			},
+			{
+				"name": "u_managing_company",
+				"type": "String"
+			},
+			{
+				"name": "u_main_department_idm_organization_code",
+				"type": "String"
+			},
+			{
+				"name": "u_corporate_planning_dept_a_category_affiliated_company",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
