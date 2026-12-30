@@ -1,0 +1,325 @@
+{
+	"name": "SBTIMP0148-pipeline02",
+	"properties": {
+		"description": "取込側変換パイプライン（可変長変換）",
+		"activities": [
+			{
+				"name": "SBTIMP0148-pipeline02-azureFunction01",
+				"description": "データ交換基盤上の固定長一時ファイルを可変長ファイルに変換するためのアクティビティ",
+				"type": "AzureFunctionActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"functionName": "convert_fixed_length_to_csv",
+					"body": {
+						"value": "@pipeline().parameters.column_widths",
+						"type": "Expression"
+					},
+					"headers": {
+						"account_name": {
+							"value": "@pipeline().parameters.blob_name",
+							"type": "Expression"
+						},
+						"source_file_dir": {
+							"value": "@pipeline().parameters.tmp_dir",
+							"type": "Expression"
+						},
+						"source_file_name": {
+							"value": "@pipeline().parameters.tmp_file_name",
+							"type": "Expression"
+						},
+						"work_file_dir": {
+							"value": "@pipeline().parameters.core_diff_dir",
+							"type": "Expression"
+						},
+						"work_file_name": {
+							"value": "@pipeline().parameters.work_file_name",
+							"type": "Expression"
+						}
+					},
+					"method": "POST"
+				},
+				"linkedServiceName": {
+					"referenceName": "SCP_1_ADFLinkedServices_Functions001_Dev",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "SBTIMP0148-pipeline02-callDataFlow01",
+				"description": "差分ファイルから「差分基軸ファイル」を出力するアクティビティ",
+				"type": "ExecuteDataFlow",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0148-pipeline02-azureFunction01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataflow": {
+						"referenceName": "SBTIMP0148_pipeline02_dataFlow01",
+						"type": "DataFlowReference",
+						"parameters": {
+							"core_diff_file_name": {
+								"value": "'@{variables('core_diff_file_name')}'",
+								"type": "Expression"
+							},
+							"core_all_file_name": {
+								"value": "'@{variables('core_all_file_name')}'",
+								"type": "Expression"
+							}
+						},
+						"datasetParameters": {
+							"SBTIMP0148Pipeline02DataFlow01Source01": {
+								"dir": "@pipeline().parameters.core_diff_dir",
+								"file_name": "@pipeline().parameters.work_file_name",
+								"file_column_delimiter": "@pipeline().parameters.tmp_file_column_delimiter",
+								"file_encoding": "@pipeline().parameters.tmp_file_encoding",
+								"file_quote_char": "@pipeline().parameters.tmp_file_quote_char",
+								"file_escape_char": "@pipeline().parameters.tmp_file_escape_char",
+								"file_first_row_header": "@pipeline().parameters.tmp_file_first_row_header",
+								"null_value": "@pipeline().parameters.tmp_null_value"
+							},
+							"SBTIMP0148Pipeline02DataFlow01Sink01": {
+								"dir": {
+									"value": "@pipeline().parameters.core_diff_dir",
+									"type": "Expression"
+								},
+								"file_name": "*"
+							}
+						}
+					},
+					"compute": {
+						"coreCount": 8,
+						"computeType": "General"
+					},
+					"traceLevel": "Fine"
+				}
+			},
+			{
+				"name": "SBTIMP0148-pipeline02-web01",
+				"description": "削除情報ファイルに一時ファイルと基軸ファイルの情報を設定するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0148-pipeline02-callDataFlow01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "PUT",
+					"headers": {
+						"x-ms-version": "2024-11-04",
+						"x-ms-blob-type": "BlockBlob",
+						"x-ms-meta-tmp": {
+							"value": "@pipeline().parameters.tmp_file_name",
+							"type": "Expression"
+						}
+					},
+					"url": {
+						"value": "@concat('https://',pipeline().parameters.blob_name,'.blob.core.windows.net/',pipeline().parameters.tmp_dir,'_DEL/DEL_INFO')",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": {
+						"value": "@concat('imp:miraicontainer01/',pipeline().parameters.core_diff_dir,'/',variables('core_diff_file_name')\n)",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTIMP0148-pipeline02-excutePipeline01",
+				"description": "MGM取引先送信ファイル（差分）提供側パイプラインを呼び出すアクティビティ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0148-pipeline02-web01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "SBTSUP0144-pipeline01",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"core_dir": {
+							"value": "@pipeline().parameters.core_diff_dir",
+							"type": "Expression"
+						},
+						"core_file_name": {
+							"value": "@variables('core_diff_file_name')",
+							"type": "Expression"
+						},
+						"del_info_file": {
+							"value": "@concat('https://',pipeline().parameters.blob_name,'.blob.core.windows.net/',pipeline().parameters.tmp_dir,'_DEL/DEL_INFO')",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string"
+			},
+			"tmp_file_name": {
+				"type": "string"
+			},
+			"tmp_file_column_delimiter": {
+				"type": "string",
+				"defaultValue": ","
+			},
+			"tmp_file_encoding": {
+				"type": "string",
+				"defaultValue": "SHIFT-JIS"
+			},
+			"tmp_file_quote_char": {
+				"type": "string",
+				"defaultValue": "\""
+			},
+			"tmp_file_escape_char": {
+				"type": "string",
+				"defaultValue": "\""
+			},
+			"tmp_file_first_row_header": {
+				"type": "string",
+				"defaultValue": "false"
+			},
+			"tmp_null_value": {
+				"type": "string"
+			},
+			"core_diff_dir": {
+				"type": "string",
+				"defaultValue": "core/CXFT00A301"
+			},
+			"core_all_dir": {
+				"type": "string",
+				"defaultValue": "unuse"
+			},
+			"core_all_file_name": {
+				"type": "string",
+				"defaultValue": "unuse"
+			},
+			"blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev01"
+			},
+			"work_file_name": {
+				"type": "string",
+				"defaultValue": "CXFT00A301_WK.csv"
+			},
+			"column_widths": {
+				"type": "string",
+				"defaultValue": {
+					"column_widths": [
+						10,
+						16,
+						15,
+						16,
+						35,
+						35,
+						35,
+						35,
+						60,
+						3,
+						35,
+						35,
+						35,
+						80,
+						35,
+						35,
+						35,
+						35,
+						10,
+						16,
+						16,
+						16,
+						3,
+						8,
+						8,
+						11,
+						132,
+						1,
+						1,
+						10,
+						1,
+						2,
+						8,
+						1,
+						1,
+						2,
+						8,
+						12,
+						8,
+						12,
+						1,
+						1
+					]
+				}
+			}
+		},
+		"variables": {
+			"last_file_name": {
+				"type": "String"
+			},
+			"core_diff_file_name": {
+				"type": "String",
+				"defaultValue": "@concat(if(equals(lastIndexOf(pipeline().parameters.tmp_file_name, '.'), -1), pipeline().parameters.tmp_file_name,substring(pipeline().parameters.tmp_file_name, 0, lastIndexOf(pipeline().parameters.tmp_file_name, '.'))), '_SC', formatDateTime(addhours(utcNow(),9),'yyyyMMdd-HHmmss'),'.csv')"
+			},
+			"core_all_file_name": {
+				"type": "String",
+				"defaultValue": "@concat(if(equals(lastIndexOf(pipeline().parameters.core_all_file_name, '.'), -1), pipeline().parameters.core_all_file_name,substring(pipeline().parameters.core_all_file_name, 0, lastIndexOf(pipeline().parameters.core_all_file_name, '.'))), '_SC', formatDateTime(addhours(utcNow(),9),'yyyyMMdd-HHmmss'),'.csv')"
+			}
+		},
+		"folder": {
+			"name": "IMP/mirai"
+		},
+		"annotations": []
+	}
+}

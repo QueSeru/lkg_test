@@ -1,0 +1,265 @@
+{
+	"name": "SBTIMP0164-pipeline01",
+	"properties": {
+		"description": "取込側変換パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0164-pipeline01-excutePipeline01",
+				"description": "BS·PL実績 制度版（MUGEN - STRAVIS）（欧州）提供側パイプラインを呼び出すアクティビティ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0164-pipeline01-web01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "SBTSUP0166-pipeline01",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"core_dir": {
+							"value": "@pipeline().parameters.core_dir",
+							"type": "Expression"
+						},
+						"core_file_name": {
+							"value": "@variables('core_file_name')",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			{
+				"name": "SBTIMP0164-pipeline01-callDataFlow01",
+				"description": "一時ファイルから基軸ファイルを作成し、取込側基軸ファイル領域に格納するアクティビティ",
+				"type": "ExecuteDataFlow",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0164-pipeline01-lookUp01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataflow": {
+						"referenceName": "SBTIMP0164_pipeline01_dataFlow01",
+						"type": "DataFlowReference",
+						"parameters": {
+							"core_file_name": {
+								"value": "'@{variables('core_file_name')}'",
+								"type": "Expression"
+							},
+							"core_file_header": {
+								"value": "'@{concat('\"',\n             replace(activity('SBTIMP0164-pipeline01-lookUp01').output.firstRow['Prop_0'],\n        decodeUriComponent('%09'),\n        '\",\"'),'\"'\n    )\n}'",
+								"type": "Expression"
+							}
+						},
+						"datasetParameters": {
+							"SBTIMP0164Pipeline01DataFlow01Source01": {
+								"dir": {
+									"value": "@replace(pipeline().parameters.tmp_dir, 'mugencontainer01/', '')",
+									"type": "Expression"
+								},
+								"file_name": {
+									"value": "@pipeline().parameters.tmp_file_name",
+									"type": "Expression"
+								},
+								"file_column_delimiter": {
+									"value": "@pipeline().parameters.tmp_file_column_delimiter.value",
+									"type": "Expression"
+								},
+								"file_encoding": {
+									"value": "@pipeline().parameters.tmp_file_encoding",
+									"type": "Expression"
+								},
+								"file_first_row_header": {
+									"value": "@pipeline().parameters.tmp_file_first_row_header",
+									"type": "Expression"
+								},
+								"null_value": {
+									"value": "@pipeline().parameters.tmp_null_value",
+									"type": "Expression"
+								}
+							},
+							"SBTIMP0164Pipeline01DataFlow01Sink01": {
+								"dir": {
+									"value": "@pipeline().parameters.core_dir",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					"compute": {
+						"coreCount": 8,
+						"computeType": "General"
+					},
+					"traceLevel": "Fine"
+				}
+			},
+			{
+				"name": "SBTIMP0164-pipeline01-web01",
+				"description": "削除情報ファイルに一時ファイルと基軸ファイルの情報を設定するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0164-pipeline01-callDataFlow01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "PUT",
+					"headers": {
+						"x-ms-version": "2024-11-04",
+						"x-ms-meta-tmp": {
+							"value": "@pipeline().parameters.tmp_file_name",
+							"type": "Expression"
+						},
+						"x-ms-blob-type": "BlockBlob"
+					},
+					"url": {
+						"value": "@concat('https://',pipeline().parameters.del_file_blob_name,'.blob.core.windows.net/',pipeline().parameters.tmp_dir,'_DEL/DEL_INFO_',pipeline().parameters.tmp_file_name)",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": {
+						"value": "@concat('imp:mugencontainer01/',pipeline().parameters.core_dir,'/',variables('core_file_name'))",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTIMP0164-pipeline01-lookUp01",
+				"description": "一時ファイルの先頭行を取得するアクティビティ",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"dataset": {
+						"referenceName": "SBTIMP0164_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@replace(pipeline().parameters.tmp_dir,'mugencontainer01/','')",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_file_name",
+								"type": "Expression"
+							},
+							"file_encoding": {
+								"value": "@pipeline().parameters.tmp_file_encoding",
+								"type": "Expression"
+							},
+							"null_value": {
+								"value": "@pipeline().parameters.tmp_null_value",
+								"type": "Expression"
+							}
+						}
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string"
+			},
+			"tmp_file_name": {
+				"type": "string"
+			},
+			"tmp_file_column_delimiter": {
+				"type": "object",
+				"defaultValue": {
+					"value": "\t"
+				}
+			},
+			"tmp_file_encoding": {
+				"type": "string",
+				"defaultValue": "UTF-8"
+			},
+			"tmp_file_first_row_header": {
+				"type": "bool",
+				"defaultValue": false
+			},
+			"tmp_null_value": {
+				"type": "string"
+			},
+			"del_file_blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev01"
+			},
+			"core_dir": {
+				"type": "string",
+				"defaultValue": "core/europe_BSPL"
+			}
+		},
+		"variables": {
+			"core_file_name": {
+				"type": "String",
+				"defaultValue": "@concat(if(equals(lastIndexOf(replace(pipeline().parameters.tmp_file_name, '.filepart', ''), '.'), -1) , replace(pipeline().parameters.tmp_file_name, '.filepart', ''),substring(replace(pipeline().parameters.tmp_file_name, '.filepart', ''), 0, lastIndexOf(replace(pipeline().parameters.tmp_file_name, '.filepart', ''), '.'))),'_SC',formatDateTime(addhours(utcNow(),9),'yyyyMMdd-HHmmss'),'.csv')"
+			}
+		},
+		"folder": {
+			"name": "IMP/mugen"
+		},
+		"annotations": [],
+		"lastPublishTime": "2025-03-28T03:08:15Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

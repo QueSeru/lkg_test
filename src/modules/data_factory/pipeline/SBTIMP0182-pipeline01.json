@@ -1,0 +1,839 @@
+{
+	"name": "SBTIMP0182-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0182-pipeline01-copy01",
+				"description": "ServiceNowのデータを一時ファイル(parquetファイル)として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "targeted"
+								},
+								{
+									"type": "Constant",
+									"value": "true"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_position"
+								},
+								"sink": {
+									"name": "u_position"
+								}
+							},
+							{
+								"source": {
+									"name": "u_company_code"
+								},
+								"sink": {
+									"name": "u_company_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_company_name_abbreviation"
+								},
+								"sink": {
+									"name": "u_jp_company_name_abbreviation"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_company_name_abbreviation"
+								},
+								"sink": {
+									"name": "u_en_company_name_abbreviation"
+								}
+							},
+							{
+								"source": {
+									"name": "u_prior_period_4q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_prior_period_4q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_1q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_current_period_1q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_2q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_current_period_2q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_3q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_current_period_3q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_4q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_current_period_4q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_1q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_next_period_1q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_2q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_next_period_2q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_3q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_next_period_3q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_4q_consolidated_profit_share"
+								},
+								"sink": {
+									"name": "u_next_period_4q_consolidated_profit_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_current_period_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_prior_period_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_prior_period_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_1q_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_current_period_1q_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_2q_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_current_period_2q_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_3q_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_current_period_3q_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_4q_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_current_period_4q_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_1q_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_next_period_1q_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_2q_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_next_period_2q_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_3q_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_next_period_3q_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_4q_consolidated_company_category"
+								},
+								"sink": {
+									"name": "u_next_period_4q_consolidated_company_category"
+								}
+							},
+							{
+								"source": {
+									"name": "u_global_currency_code_actuals"
+								},
+								"sink": {
+									"name": "u_global_currency_code_actuals"
+								}
+							},
+							{
+								"source": {
+									"name": "u_global_currency_code_plan"
+								},
+								"sink": {
+									"name": "u_global_currency_code_plan"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_company_name_invpr"
+								},
+								"sink": {
+									"name": "u_jp_company_name_invpr"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_company_name_invpr"
+								},
+								"sink": {
+									"name": "u_en_company_name_invpr"
+								}
+							},
+							{
+								"source": {
+									"name": "u_customer_code"
+								},
+								"sink": {
+									"name": "u_customer_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_prior_period_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_prior_period_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_1q_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_current_period_1q_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_2q_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_current_period_2q_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_3q_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_current_period_3q_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_period_4q_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_current_period_4q_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_1q_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_next_period_1q_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_2q_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_next_period_2q_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_3q_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_next_period_3q_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_next_period_4q_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_next_period_4q_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_operation_segment_code_actuals"
+								},
+								"sink": {
+									"name": "u_operation_segment_code_actuals"
+								}
+							},
+							{
+								"source": {
+									"name": "u_business_unit_code_actuals"
+								},
+								"sink": {
+									"name": "u_business_unit_code_actuals"
+								}
+							},
+							{
+								"source": {
+									"name": "u_business_unit_code_plan"
+								},
+								"sink": {
+									"name": "u_business_unit_code_plan"
+								}
+							},
+							{
+								"source": {
+									"name": "u_primary_responsible_department_code"
+								},
+								"sink": {
+									"name": "u_primary_responsible_department_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_primary_responsible_department_code_plan"
+								},
+								"sink": {
+									"name": "u_primary_responsible_department_code_plan"
+								}
+							},
+							{
+								"source": {
+									"name": "u_global_country_code"
+								},
+								"sink": {
+									"name": "u_global_country_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_eji_global_country_name"
+								},
+								"sink": {
+									"name": "u_eji_global_country_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_fiscal_closing_month"
+								},
+								"sink": {
+									"name": "u_fiscal_closing_month"
+								}
+							},
+							{
+								"source": {
+									"name": "u_j_sox_target"
+								},
+								"sink": {
+									"name": "u_j_sox_target"
+								}
+							},
+							{
+								"source": {
+									"name": "u_capital_currency_code"
+								},
+								"sink": {
+									"name": "u_capital_currency_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_company_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_company_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_vz_actuals_code_1"
+								},
+								"sink": {
+									"name": "u_vz_actuals_code_1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_11"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_11"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_11"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_11"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_12"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_12"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_12"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_12"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_13"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_13"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_13"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_13"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_14"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_14"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_14"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_14"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_15"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_15"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_15"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_15"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_16"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_16"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_16"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_16"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_17"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_17"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_17"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_17"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_18"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_18"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_18"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_18"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_19"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_19"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_19"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_19"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_110"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_110"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_110"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_110"
+								}
+							},
+							{
+								"source": {
+									"name": "u_vz_actuals_code_2"
+								},
+								"sink": {
+									"name": "u_vz_actuals_code_2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_21"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_21"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_21"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_21"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_22"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_22"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_22"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_22"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_23"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_23"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_23"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_23"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_24"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_24"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_24"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_24"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_25"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_25"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_25"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_25"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_26"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_26"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_26"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_26"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_27"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_27"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_27"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_27"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_28"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_28"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_28"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_28"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_29"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_29"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_29"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_29"
+								}
+							},
+							{
+								"source": {
+									"name": "u_profit_loss_sharing_department_code_210"
+								},
+								"sink": {
+									"name": "u_profit_loss_sharing_department_code_210"
+								}
+							},
+							{
+								"source": {
+									"name": "u_internal_profit_loss_sharing_ratio_210"
+								},
+								"sink": {
+									"name": "u_internal_profit_loss_sharing_ratio_210"
+								}
+							},
+							{
+								"source": {
+									"name": "u_last_updated_date_time"
+								},
+								"sink": {
+									"name": "u_last_updated_date_time"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0182_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0182_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_invpr_ifout_company_definition_other_system_no_control_last_month"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_invpr_ifout_company_definition_other_system_no_control_last_month"
+			}
+		},
+		"folder": {
+			"name": "IMP/invpr"
+		},
+		"annotations": []
+	}
+}

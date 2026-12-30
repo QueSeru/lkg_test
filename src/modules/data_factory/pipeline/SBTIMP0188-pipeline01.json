@@ -1,0 +1,1324 @@
+{
+	"name": "SBTIMP0188-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0188-pipeline01-copy01",
+				"description": "ServiceNowのデータを一時ファイル（parquet）として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								">"
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "sys_updated_on"
+								},
+								{
+									"type": "Constant",
+									"value": {
+										"value": "@formatDateTime(     addDays(         utcNow(),         sub(0, int(pipeline().parameters.day))     ),     'yyyy-MM-dd HH:mm:ss' )",
+										"type": "Expression"
+									}
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_shinseino"
+								},
+								"sink": {
+									"name": "u_shinseino"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ankenmei"
+								},
+								"sink": {
+									"name": "u_ankenmei"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hatsugi"
+								},
+								"sink": {
+									"name": "u_hatsugi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kessai"
+								},
+								"sink": {
+									"name": "u_kessai"
+								}
+							},
+							{
+								"source": {
+									"name": "u_followup"
+								},
+								"sink": {
+									"name": "u_followup"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kiankubun"
+								},
+								"sink": {
+									"name": "u_kiankubun"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kianjigyoryoiki"
+								},
+								"sink": {
+									"name": "u_kianjigyoryoiki"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kianjigyoryoikimeisai"
+								},
+								"sink": {
+									"name": "u_kianjigyoryoikimeisai"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kianbusho"
+								},
+								"sink": {
+									"name": "u_kianbusho"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kianbushoe"
+								},
+								"sink": {
+									"name": "u_kianbushoe"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hatsugijigyoryoiki"
+								},
+								"sink": {
+									"name": "u_hatsugijigyoryoiki"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hatsugijigyoryoikimeisai"
+								},
+								"sink": {
+									"name": "u_hatsugijigyoryoikimeisai"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hatsugibusho"
+								},
+								"sink": {
+									"name": "u_hatsugibusho"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hatsugibushoe"
+								},
+								"sink": {
+									"name": "u_hatsugibushoe"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukejigyoryoiki1"
+								},
+								"sink": {
+									"name": "u_uketsukejigyoryoiki1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukejigyoryoikimeisai1"
+								},
+								"sink": {
+									"name": "u_uketsukejigyoryoikimeisai1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukebusho1"
+								},
+								"sink": {
+									"name": "u_uketsukebusho1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukebusho1e"
+								},
+								"sink": {
+									"name": "u_uketsukebusho1e"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukejigyoryoiki2"
+								},
+								"sink": {
+									"name": "u_uketsukejigyoryoiki2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukejigyoryoikimeisai2"
+								},
+								"sink": {
+									"name": "u_uketsukejigyoryoikimeisai2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukebusho2"
+								},
+								"sink": {
+									"name": "u_uketsukebusho2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukebusho2e"
+								},
+								"sink": {
+									"name": "u_uketsukebusho2e"
+								}
+							},
+							{
+								"source": {
+									"name": "u_tantosyashimeino"
+								},
+								"sink": {
+									"name": "u_tantosyashimeino"
+								}
+							},
+							{
+								"source": {
+									"name": "u_tantosya"
+								},
+								"sink": {
+									"name": "u_tantosya"
+								}
+							},
+							{
+								"source": {
+									"name": "u_tantosyae"
+								},
+								"sink": {
+									"name": "u_tantosyae"
+								}
+							},
+							{
+								"source": {
+									"name": "u_naisenbango"
+								},
+								"sink": {
+									"name": "u_naisenbango"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokano1"
+								},
+								"sink": {
+									"name": "u_kyokano1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokano2"
+								},
+								"sink": {
+									"name": "u_kyokano2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokano3"
+								},
+								"sink": {
+									"name": "u_kyokano3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kianbi"
+								},
+								"sink": {
+									"name": "u_kianbi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hatsugibi"
+								},
+								"sink": {
+									"name": "u_hatsugibi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukebi1"
+								},
+								"sink": {
+									"name": "u_uketsukebi1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_uketsukebi2"
+								},
+								"sink": {
+									"name": "u_uketsukebi2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokabi"
+								},
+								"sink": {
+									"name": "u_kyokabi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hyojikigen"
+								},
+								"sink": {
+									"name": "u_hyojikigen"
+								}
+							},
+							{
+								"source": {
+									"name": "u_shorijokyo"
+								},
+								"sink": {
+									"name": "u_shorijokyo"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokajiko"
+								},
+								"sink": {
+									"name": "u_kyokajiko"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokajyoken"
+								},
+								"sink": {
+									"name": "u_kyokajyoken"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ryuijiko"
+								},
+								"sink": {
+									"name": "u_ryuijiko"
+								}
+							},
+							{
+								"source": {
+									"name": "u_sonota"
+								},
+								"sink": {
+									"name": "u_sonota"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jizenshingi"
+								},
+								"sink": {
+									"name": "u_jizenshingi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_toyushi"
+								},
+								"sink": {
+									"name": "u_toyushi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_keiei"
+								},
+								"sink": {
+									"name": "u_keiei"
+								}
+							},
+							{
+								"source": {
+									"name": "u_torishimari"
+								},
+								"sink": {
+									"name": "u_torishimari"
+								}
+							},
+							{
+								"source": {
+									"name": "u_shuseiriyu"
+								},
+								"sink": {
+									"name": "u_shuseiriyu"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kobetsushingi"
+								},
+								"sink": {
+									"name": "u_kobetsushingi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_portfolio"
+								},
+								"sink": {
+									"name": "u_portfolio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_dokkinho"
+								},
+								"sink": {
+									"name": "u_dokkinho"
+								}
+							},
+							{
+								"source": {
+									"name": "u_shotoriho"
+								},
+								"sink": {
+									"name": "u_shotoriho"
+								}
+							},
+							{
+								"source": {
+									"name": "u_houkokugimu"
+								},
+								"sink": {
+									"name": "u_houkokugimu"
+								}
+							},
+							{
+								"source": {
+									"name": "u_houkokuhantei"
+								},
+								"sink": {
+									"name": "u_houkokuhantei"
+								}
+							},
+							{
+								"source": {
+									"name": "u_houkokuhantei2"
+								},
+								"sink": {
+									"name": "u_houkokuhantei2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kankyoeikyo"
+								},
+								"sink": {
+									"name": "u_kankyoeikyo"
+								}
+							},
+							{
+								"source": {
+									"name": "u_taisaku"
+								},
+								"sink": {
+									"name": "u_taisaku"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hoshosaimu"
+								},
+								"sink": {
+									"name": "u_hoshosaimu"
+								}
+							},
+							{
+								"source": {
+									"name": "u_sashiiretanpo"
+								},
+								"sink": {
+									"name": "u_sashiiretanpo"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jyohokanri"
+								},
+								"sink": {
+									"name": "u_jyohokanri"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jyohokanrikaijonichiji"
+								},
+								"sink": {
+									"name": "u_jyohokanrikaijonichiji"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kaijyosha"
+								},
+								"sink": {
+									"name": "u_kaijyosha"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kaijyoshashimei"
+								},
+								"sink": {
+									"name": "u_kaijyoshashimei"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kaijyoshashimeie"
+								},
+								"sink": {
+									"name": "u_kaijyoshashimeie"
+								}
+							},
+							{
+								"source": {
+									"name": "u_shinkitorokunichiji"
+								},
+								"sink": {
+									"name": "u_shinkitorokunichiji"
+								}
+							},
+							{
+								"source": {
+									"name": "u_henkotorokunichiji"
+								},
+								"sink": {
+									"name": "u_henkotorokunichiji"
+								}
+							},
+							{
+								"source": {
+									"name": "u_nyuryokusha"
+								},
+								"sink": {
+									"name": "u_nyuryokusha"
+								}
+							},
+							{
+								"source": {
+									"name": "u_toyushishingisoudan"
+								},
+								"sink": {
+									"name": "u_toyushishingisoudan"
+								}
+							},
+							{
+								"source": {
+									"name": "u_toyushishingihoukoku"
+								},
+								"sink": {
+									"name": "u_toyushishingihoukoku"
+								}
+							},
+							{
+								"source": {
+									"name": "u_toyushishingiforum"
+								},
+								"sink": {
+									"name": "u_toyushishingiforum"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ringikyokakikankubun"
+								},
+								"sink": {
+									"name": "u_ringikyokakikankubun"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jidokoshinjokokubun"
+								},
+								"sink": {
+									"name": "u_jidokoshinjokokubun"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokakikankaishibi"
+								},
+								"sink": {
+									"name": "u_kyokakikankaishibi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokakikanshuryobi"
+								},
+								"sink": {
+									"name": "u_kyokakikanshuryobi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_tsuchikigen"
+								},
+								"sink": {
+									"name": "u_tsuchikigen"
+								}
+							},
+							{
+								"source": {
+									"name": "u_legacyitem"
+								},
+								"sink": {
+									"name": "u_legacyitem"
+								}
+							},
+							{
+								"source": {
+									"name": "u_materiality1"
+								},
+								"sink": {
+									"name": "u_materiality1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_materiality2"
+								},
+								"sink": {
+									"name": "u_materiality2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_materiality3"
+								},
+								"sink": {
+									"name": "u_materiality3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_materiality4"
+								},
+								"sink": {
+									"name": "u_materiality4"
+								}
+							},
+							{
+								"source": {
+									"name": "u_materiality5"
+								},
+								"sink": {
+									"name": "u_materiality5"
+								}
+							},
+							{
+								"source": {
+									"name": "u_materiality6"
+								},
+								"sink": {
+									"name": "u_materiality6"
+								}
+							},
+							{
+								"source": {
+									"name": "u_materiality7"
+								},
+								"sink": {
+									"name": "u_materiality7"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaikeishotanicode1"
+								},
+								"sink": {
+									"name": "u_kanjokaikeishotanicode1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaikeishotanicode2"
+								},
+								"sink": {
+									"name": "u_kanjokaikeishotanicode2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaikeishotanicode3"
+								},
+								"sink": {
+									"name": "u_kanjokaikeishotanicode3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaishacode1"
+								},
+								"sink": {
+									"name": "u_kanjokaishacode1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaishacode2"
+								},
+								"sink": {
+									"name": "u_kanjokaishacode2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaishacode3"
+								},
+								"sink": {
+									"name": "u_kanjokaishacode3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjotorihikisakicode1"
+								},
+								"sink": {
+									"name": "u_kanjotorihikisakicode1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjotorihikisakicode2"
+								},
+								"sink": {
+									"name": "u_kanjotorihikisakicode2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjotorihikisakicode3"
+								},
+								"sink": {
+									"name": "u_kanjotorihikisakicode3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaishameishou1"
+								},
+								"sink": {
+									"name": "u_kanjokaishameishou1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaishameishou2"
+								},
+								"sink": {
+									"name": "u_kanjokaishameishou2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kanjokaishameishou3"
+								},
+								"sink": {
+									"name": "u_kanjokaishameishou3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaikeishotanicode1"
+								},
+								"sink": {
+									"name": "u_aitekaikeishotanicode1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaikeishotanicode2"
+								},
+								"sink": {
+									"name": "u_aitekaikeishotanicode2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaikeishotanicode3"
+								},
+								"sink": {
+									"name": "u_aitekaikeishotanicode3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaishacode1"
+								},
+								"sink": {
+									"name": "u_aitekaishacode1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaishacode2"
+								},
+								"sink": {
+									"name": "u_aitekaishacode2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaishacode3"
+								},
+								"sink": {
+									"name": "u_aitekaishacode3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitetorihikisakicode1"
+								},
+								"sink": {
+									"name": "u_aitetorihikisakicode1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitetorihikisakicode2"
+								},
+								"sink": {
+									"name": "u_aitetorihikisakicode2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitetorihikisakicode3"
+								},
+								"sink": {
+									"name": "u_aitetorihikisakicode3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaishameishou1"
+								},
+								"sink": {
+									"name": "u_aitekaishameishou1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaishameishou2"
+								},
+								"sink": {
+									"name": "u_aitekaishameishou2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_aitekaishameishou3"
+								},
+								"sink": {
+									"name": "u_aitekaishameishou3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokano"
+								},
+								"sink": {
+									"name": "u_kyokano"
+								}
+							},
+							{
+								"source": {
+									"name": "u_hakkoshashimei"
+								},
+								"sink": {
+									"name": "u_hakkoshashimei"
+								}
+							},
+							{
+								"source": {
+									"name": "u_atesakishimei1"
+								},
+								"sink": {
+									"name": "u_atesakishimei1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_atesakishimei2"
+								},
+								"sink": {
+									"name": "u_atesakishimei2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_atesakishimei3"
+								},
+								"sink": {
+									"name": "u_atesakishimei3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_atesakishimei4"
+								},
+								"sink": {
+									"name": "u_atesakishimei4"
+								}
+							},
+							{
+								"source": {
+									"name": "u_atesakishimei5"
+								},
+								"sink": {
+									"name": "u_atesakishimei5"
+								}
+							},
+							{
+								"source": {
+									"name": "u_atesakishimei6"
+								},
+								"sink": {
+									"name": "u_atesakishimei6"
+								}
+							},
+							{
+								"source": {
+									"name": "u_atesakishimei7"
+								},
+								"sink": {
+									"name": "u_atesakishimei7"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokakyokajiko"
+								},
+								"sink": {
+									"name": "u_kyokakyokajiko"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokakyokajyoken"
+								},
+								"sink": {
+									"name": "u_kyokakyokajyoken"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokaryuijiko"
+								},
+								"sink": {
+									"name": "u_kyokaryuijiko"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokasonota"
+								},
+								"sink": {
+									"name": "u_kyokasonota"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokajyokenshinkitorokunichiji"
+								},
+								"sink": {
+									"name": "u_kyokajyokenshinkitorokunichiji"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokajyokenhenkotorokunichiji"
+								},
+								"sink": {
+									"name": "u_kyokajyokenhenkotorokunichiji"
+								}
+							},
+							{
+								"source": {
+									"name": "u_kyokajyokennyuryokusha"
+								},
+								"sink": {
+									"name": "u_kyokajyokennyuryokusha"
+								}
+							},
+							{
+								"source": {
+									"name": "u_migration_ringi_can_read_users"
+								},
+								"sink": {
+									"name": "u_migration_ringi_can_read_users"
+								}
+							},
+							{
+								"source": {
+									"name": "u_migration_ringi_can_write_users"
+								},
+								"sink": {
+									"name": "u_migration_ringi_can_write_users"
+								}
+							},
+							{
+								"source": {
+									"name": "u_migration_ringi_can_read_depatments"
+								},
+								"sink": {
+									"name": "u_migration_ringi_can_read_depatments"
+								}
+							},
+							{
+								"source": {
+									"name": "u_migration_ringi_can_write_depatments"
+								},
+								"sink": {
+									"name": "u_migration_ringi_can_write_depatments"
+								}
+							},
+							{
+								"source": {
+									"name": "u_csi_no"
+								},
+								"sink": {
+									"name": "u_csi_no"
+								}
+							},
+							{
+								"source": {
+									"name": "u_follow_up_continuation"
+								},
+								"sink": {
+									"name": "u_follow_up_continuation"
+								}
+							},
+							{
+								"source": {
+									"name": "u_pic_of_changing_type_of_disclosure"
+								},
+								"sink": {
+									"name": "u_pic_of_changing_type_of_disclosure"
+								}
+							},
+							{
+								"source": {
+									"name": "u_pic_of_disclosure_maintenance"
+								},
+								"sink": {
+									"name": "u_pic_of_disclosure_maintenance"
+								}
+							},
+							{
+								"source": {
+									"name": "watch_list"
+								},
+								"sink": {
+									"name": "watch_list"
+								}
+							},
+							{
+								"source": {
+									"name": "u_watch_list_dept"
+								},
+								"sink": {
+									"name": "u_watch_list_dept"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0188_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": "@pipeline().parameters.sn_table_name"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0188_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": "@pipeline().parameters.tmp_dir",
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_hyouji_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0188-pipeline01-copy02",
+				"description": "ServiceNowのデータを一時ファイル（parquet）として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								">"
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "sys_updated_on"
+								},
+								{
+									"type": "Constant",
+									"value": {
+										"value": "@formatDateTime(     addDays(         utcNow(),         sub(0, int(pipeline().parameters.day))     ),     'yyyy-MM-dd HH:mm:ss' )",
+										"type": "Expression"
+									}
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_type_of_disclosure"
+								},
+								"sink": {
+									"name": "u_type_of_disclosure"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_updated_on"
+								},
+								"sink": {
+									"name": "sys_updated_on",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0188_pipeline01_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0188_pipeline01_dataset04",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_jisoku_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0188-pipeline01-excutePipeline01",
+				"description": "取込パイプライン02を呼び出すアクティビティ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0188-pipeline01-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "SBTIMP0188-pipeline01-copy02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "SBTIMP0188-pipeline02",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"tmp_dir": {
+							"value": "@pipeline().parameters.tmp_dir",
+							"type": "Expression"
+						},
+						"tmp_jisoku_file_name": {
+							"value": "@pipeline().parameters.tmp_jisoku_file_name",
+							"type": "Expression"
+						},
+						"tmp_hyouji_file_name": {
+							"value": "@pipeline().parameters.tmp_hyouji_file_name",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_ringi_migration_shinseisho_and_kyokajoken"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_migration_shinseisho_and_kyokajoken"
+			},
+			"tmp_hyouji_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_migration_shinseisho_and_kyokajoken_hyouji"
+			},
+			"tmp_jisoku_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_migration_shinseisho_and_kyokajoken_jisoku"
+			},
+			"day": {
+				"type": "string",
+				"defaultValue": "30"
+			}
+		},
+		"folder": {
+			"name": "IMP/ringi"
+		},
+		"annotations": []
+	}
+}
