@@ -1,0 +1,41 @@
+{
+	"name": "SBTSUP0142_pipeline02_dataset02",
+	"properties": {
+		"description": "提供ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob002_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "miraicontainer01"
+			},
+			"columnDelimiter": "\u0001",
+			"encodingName": "SHIFT-JIS",
+			"escapeChar": "",
+			"firstRowAsHeader": false,
+			"nullValue": " ",
+			"quoteChar": ""
+		},
+		"schema": []
+	}
+}
