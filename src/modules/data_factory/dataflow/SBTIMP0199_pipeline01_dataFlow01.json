@@ -1,0 +1,45 @@
+{
+	"name": "SBTIMP0199_pipeline01_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0199_pipeline01_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0199Pipeline01DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0199_pipeline01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0199Pipeline01DataFlow01Sink01",
+					"description": "取込側基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SBTIMP0199Pipeline01DataFlow01Source01",
+				"SBTIMP0199Pipeline01DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0199Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}

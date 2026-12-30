@@ -1,0 +1,175 @@
+{
+	"name": "SBTIMP0103_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0103_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0103Pipeline02DataFlow01Source01",
+					"description": "表示値一時ファイルを読込む"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0103_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0103Pipeline02DataFlow01Source02",
+					"description": "実測値一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0103_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0103Pipeline02DataFlow01Sink01",
+					"description": "基軸テーブルに出力"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0103Pipeline02DataFlow01DerivedColumn01",
+					"description": "カラム中の改行コード変更"
+				},
+				{
+					"name": "SBTIMP0103Pipeline02DataFlow01DerivedColumn03",
+					"description": "カラム中の改行コード変更"
+				},
+				{
+					"name": "SBTIMP0103Pipeline02DataFlow01Join01",
+					"description": "表示値と実測値ファイル結合"
+				},
+				{
+					"name": "SBTIMP0103Pipeline02DataFlow01DerivedColumn02",
+					"description": "カラム中のデータタイプ変更"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     table_schema as string,",
+				"     imp_table_name as string",
+				"}",
+				"source(output(",
+				"          u_ringi_no as string,",
+				"          number as string,",
+				"          u_year as string,",
+				"          u_accounting_period as string,",
+				"          u_planned_revenue as string,",
+				"          u_actual_revenue as string,",
+				"          u_variance_revenue as string,",
+				"          u_planned_pat_of_investee as string,",
+				"          u_actual_pat_of_investee as string,",
+				"          u_variance_pat_of_investee as string,",
+				"          u_planned_mitsuis_consolidated_pat as string,",
+				"          u_actual_mitsuis_consolidated_pat as string,",
+				"          u_variance_mitsuis_consolidated_pat as string,",
+				"          u_planned_cocf as string,",
+				"          u_actual_cocf as string,",
+				"          u_variance_cocf as string,",
+				"          u_planned_cash_in as string,",
+				"          u_actual_cash_in as string,",
+				"          u_variance_cash_in as string,",
+				"          u_planned_cash_out as string,",
+				"          u_actual_cash_out as string,",
+				"          u_variance_cash_out as string,",
+				"          u_currency_exchanged_from as string,",
+				"          u_currency_exchanged_to as string,",
+				"          u_exchange_rate_for_ringi_business_plan as string,",
+				"          u_actual_exchange_rate as string,",
+				"          sys_id as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0103Pipeline02DataFlow01Source01",
+				"source(output(",
+				"          u_q_full_year as string,",
+				"          sys_updated_on as string,",
+				"          sys_id as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0103Pipeline02DataFlow01Source02",
+				"SBTIMP0103Pipeline02DataFlow01Source01 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n', '\\\\r\\\\n'), '\\n', '\\\\n'))) ~> SBTIMP0103Pipeline02DataFlow01DerivedColumn01",
+				"SBTIMP0103Pipeline02DataFlow01Source02 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n', '\\\\r\\\\n'), '\\n', '\\\\n'))) ~> SBTIMP0103Pipeline02DataFlow01DerivedColumn03",
+				"SBTIMP0103Pipeline02DataFlow01DerivedColumn02, SBTIMP0103Pipeline02DataFlow01DerivedColumn03 join(SBTIMP0103Pipeline02DataFlow01DerivedColumn01@sys_id == SBTIMP0103Pipeline02DataFlow01DerivedColumn03@sys_id,",
+				"     joinType:'inner',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     broadcast: 'auto')~> SBTIMP0103Pipeline02DataFlow01Join01",
+				"SBTIMP0103Pipeline02DataFlow01DerivedColumn01 derive(u_planned_revenue = toString(replace(u_planned_revenue, ',', '')),",
+				"          u_actual_revenue = toString(replace(u_actual_revenue, ',', '')),",
+				"          u_variance_revenue = toString(replace(u_variance_revenue, ',', '')),",
+				"          u_planned_pat_of_investee = toString(replace(u_planned_pat_of_investee, ',', '')),",
+				"          u_actual_pat_of_investee = toString(replace(u_actual_pat_of_investee, ',', '')),",
+				"          u_variance_pat_of_investee = toString(replace(u_variance_pat_of_investee, ',', '')),",
+				"          u_planned_mitsuis_consolidated_pat = toString(replace(u_planned_mitsuis_consolidated_pat, ',', '')),",
+				"          u_actual_mitsuis_consolidated_pat = toString(replace(u_actual_mitsuis_consolidated_pat, ',', '')),",
+				"          u_variance_mitsuis_consolidated_pat = toString(replace(u_variance_mitsuis_consolidated_pat, ',', '')),",
+				"          u_planned_cocf = toString(replace(u_planned_cocf, ',', '')),",
+				"          u_actual_cocf = toString(replace(u_actual_cocf, ',', '')),",
+				"          u_variance_cocf = toString(replace(u_variance_cocf, ',', '')),",
+				"          u_planned_cash_in = toString(replace(u_planned_cash_in, ',', '')),",
+				"          u_actual_cash_in = toString(replace(u_actual_cash_in, ',', '')),",
+				"          u_variance_cash_in = toString(replace(u_variance_cash_in, ',', '')),",
+				"          u_planned_cash_out = toString(replace(u_planned_cash_out, ',', '')),",
+				"          u_actual_cash_out = toString(replace(u_actual_cash_out, ',', '')),",
+				"          u_variance_cash_out = toString(replace(u_variance_cash_out, ',', '')),",
+				"          u_exchange_rate_for_ringi_business_plan = toString(replace(u_exchange_rate_for_ringi_business_plan, ',', '')),",
+				"          u_actual_exchange_rate = toString(replace(u_actual_exchange_rate, ',', ''))) ~> SBTIMP0103Pipeline02DataFlow01DerivedColumn02",
+				"SBTIMP0103Pipeline02DataFlow01Join01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     truncate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"u_ringi_no,\",\"number,\",\"u_year,\",\"u_q_full_year,\",\"u_accounting_period,\",\"u_planned_revenue,\",\"u_actual_revenue,\",\"u_variance_revenue,\",\"u_planned_pat_of_investee ,\",\"u_actual_pat_of_investee ,\",\"u_variance_pat_of_investee ,\",\"u_planned_mitsuis_consolidated_pat ,\",\"u_actual_mitsuis_consolidated_pat ,\",\"u_variance_mitsuis_consolidated_pat ,\",\"u_planned_cocf ,\",\"u_actual_cocf ,\",\"u_variance_cocf ,\",\"u_planned_cash_in ,\",\"u_actual_cash_in ,\",\"u_variance_cash_in ,\",\"u_planned_cash_out ,\",\"u_actual_cash_out ,\",\"u_variance_cash_out ,\",\"u_currency_exchanged_from ,\",\"u_currency_exchanged_to ,\",\"u_exchange_rate_for_ringi_business_plan ,\",\"u_actual_exchange_rate \"))),",
+				"     saveOrder: 1,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          u_ringi_no,",
+				"          number,",
+				"          u_year,",
+				"          u_accounting_period,",
+				"          u_planned_revenue,",
+				"          u_actual_revenue,",
+				"          u_variance_revenue,",
+				"          u_planned_pat_of_investee,",
+				"          u_actual_pat_of_investee,",
+				"          u_variance_pat_of_investee,",
+				"          u_planned_mitsuis_consolidated_pat,",
+				"          u_actual_mitsuis_consolidated_pat,",
+				"          u_variance_mitsuis_consolidated_pat,",
+				"          u_planned_cocf,",
+				"          u_actual_cocf,",
+				"          u_variance_cocf,",
+				"          u_planned_cash_in,",
+				"          u_actual_cash_in,",
+				"          u_variance_cash_in,",
+				"          u_planned_cash_out,",
+				"          u_actual_cash_out,",
+				"          u_variance_cash_out,",
+				"          u_currency_exchanged_from,",
+				"          u_currency_exchanged_to,",
+				"          u_exchange_rate_for_ringi_business_plan,",
+				"          u_actual_exchange_rate,",
+				"          sys_id = SBTIMP0103Pipeline02DataFlow01DerivedColumn01@sys_id,",
+				"          u_q_full_year,",
+				"          sys_updated_on",
+				"     ),",
+				"     partitionBy('hash', 1)) ~> SBTIMP0103Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

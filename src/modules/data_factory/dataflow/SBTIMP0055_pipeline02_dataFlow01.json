@@ -1,0 +1,107 @@
+{
+	"name": "SBTIMP0055_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0055_pipeline02_dataFlow01_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0055Pipeline02DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0055_pipeline02_dataFlow01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0055Pipeline02DataFlow01Sink01",
+					"description": "取込側の基軸ファイルを出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0055Pipeline02DataFlow01Sort01",
+					"description": "列 'sys_created_on' で行を並べ替えます"
+				},
+				{
+					"name": "SBTIMP0055Pipeline02DataFlow01Select01",
+					"description": "列'sys_created_on' 除外"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(output(",
+				"          x_transaction_review_management_number as string,",
+				"          x_approval_date as string,",
+				"          x_expiration_date as string,",
+				"          x_purchaser_importer_flag as string,",
+				"          x_purchaser_importer_number as string,",
+				"          x_purchaser_importer_name as string,",
+				"          x_plot_country_name as string,",
+				"          x_waypoint_country_name as string,",
+				"          x_henceforth_country_name as string,",
+				"          x_transportation_time as string,",
+				"          x_profit_center as string,",
+				"          x_country_type as string,",
+				"          x_fixed_term_expired_flag as string,",
+				"          x_catch_all_controls_check1 as string,",
+				"          x_catch_all_controls_check2 as string,",
+				"          x_presence_or_absence_of_pointed_out_item_1 as string,",
+				"          x_presence_or_absence_of_pointed_out_item_6 as string,",
+				"          x_presence_or_absence_of_pointed_out_item_5 as string,",
+				"          x_presence_or_absence_of_pointed_out_item_7 as string,",
+				"          x_presence_or_absence_of_pointed_out_item_2 as string,",
+				"          x_cargo_technology as string,",
+				"          x_delete_flag as string,",
+				"          sys_created_on as timestamp",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SBTIMP0055Pipeline02DataFlow01Source01",
+				"SBTIMP0055Pipeline02DataFlow01Source01 sort(asc(sys_created_on, true)) ~> SBTIMP0055Pipeline02DataFlow01Sort01",
+				"SBTIMP0055Pipeline02DataFlow01Sort01 select(mapColumn(",
+				"          x_transaction_review_management_number,",
+				"          x_approval_date,",
+				"          x_expiration_date,",
+				"          x_purchaser_importer_flag,",
+				"          x_purchaser_importer_number,",
+				"          x_purchaser_importer_name,",
+				"          x_plot_country_name,",
+				"          x_waypoint_country_name,",
+				"          x_henceforth_country_name,",
+				"          x_transportation_time,",
+				"          x_profit_center,",
+				"          x_country_type,",
+				"          x_fixed_term_expired_flag,",
+				"          x_catch_all_controls_check1,",
+				"          x_catch_all_controls_check2,",
+				"          x_presence_or_absence_of_pointed_out_item_1,",
+				"          x_presence_or_absence_of_pointed_out_item_6,",
+				"          x_presence_or_absence_of_pointed_out_item_5,",
+				"          x_presence_or_absence_of_pointed_out_item_7,",
+				"          x_presence_or_absence_of_pointed_out_item_2,",
+				"          x_cargo_technology,",
+				"          x_delete_flag",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SBTIMP0055Pipeline02DataFlow01Select01",
+				"SBTIMP0055Pipeline02DataFlow01Select01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"x_transaction_review_management_number\",\",x_approval_date\",\",x_expiration_date\",\",x_purchaser_importer_flag\",\",x_purchaser_importer_number\",\",x_purchaser_importer_name\",\",x_plot_country_name\",\",x_waypoint_country_name\",\",x_henceforth_country_name\",\",x_transportation_time\",\",x_profit_center\",\",x_country_type\",\",x_fixed_term_expired_flag\",\",x_catch_all_controls_check1\",\",x_catch_all_controls_check2\",\",x_presence_or_absence_of_pointed_out_item_1\",\",x_presence_or_absence_of_pointed_out_item_6\",\",x_presence_or_absence_of_pointed_out_item_5\",\",x_presence_or_absence_of_pointed_out_item_7\",\",x_presence_or_absence_of_pointed_out_item_2\",\",x_cargo_technology\",\",x_delete_flag\"))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0055Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

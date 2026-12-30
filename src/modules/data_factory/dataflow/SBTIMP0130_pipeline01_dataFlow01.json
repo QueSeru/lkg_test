@@ -1,0 +1,82 @@
+{
+	"name": "SBTIMP0130_pipeline01_dataFlow01",
+	"properties": {
+		"description": "一時ファイルから基軸ファイルを作成し、取込側基軸ファイル領域に格納するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0130_pipeline01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0130Pipeline01DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0130_pipeline01_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0130Pipeline01DataFlow01Sink01",
+					"description": "取込側基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string,",
+				"     core_file_header as string",
+				"}",
+				"source(output(",
+				"          ZAEIFDTY as string,",
+				"          ZAEIFDT as string,",
+				"          ZAECCCD as string,",
+				"          BUKRS as string,",
+				"          PRCTR as string,",
+				"          KALJAHR as string,",
+				"          KMONA_FI as string,",
+				"          HKONT as string,",
+				"          ZAELGFLG as string,",
+				"          ZAEAGFLG as string,",
+				"          ZAEPACD_SH as string,",
+				"          ZAECORPC_SH as string,",
+				"          ZAEPACD_PA as string,",
+				"          ZAECORPC_PA as string,",
+				"          ZAEOGCT as string,",
+				"          CHAR1 as string,",
+				"          ZAETRDTYT as string,",
+				"          ZAEREVECO as string,",
+				"          BUDAT as string,",
+				"          TB_DFAELL as string,",
+				"          BELNR_D as string,",
+				"          DZUONR as string,",
+				"          ZAERRIN as string,",
+				"          WAERS_1 as string,",
+				"          ZAEDLAMT_1 as string,",
+				"          WAERS_2 as string,",
+				"          ZAEIFRATE as string,",
+				"          ZAEDLAMT_2 as string,",
+				"          WAERS_3 as string,",
+				"          ZAEDLAMT_3 as string,",
+				"          ZAEACCONT_YM as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTIMP0130Pipeline01DataFlow01Source01",
+				"SBTIMP0130Pipeline01DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0130Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}

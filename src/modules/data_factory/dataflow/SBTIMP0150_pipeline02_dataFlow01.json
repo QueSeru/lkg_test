@@ -1,0 +1,64 @@
+{
+	"name": "SBTIMP0150_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0150_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0150Pipeline02DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0150_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0150Pipeline02DataFlow01Sink01",
+					"description": "取込側の基軸ファイルを出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0150Pipeline02DataFlow01DerivedColumn01",
+					"description": "カラム中の改行コード変更"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(output(",
+				"          u_version_code as string,",
+				"          u_report_category as string,",
+				"          u_position as string,",
+				"          u_investing_company_code as string,",
+				"          u_investee_company_code as string,",
+				"          u_previous_quarter_profit_loss_ratio as string,",
+				"          u_current_period_profit_loss_change_ratio as string,",
+				"          u_reason_for_change as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0150Pipeline02DataFlow01Source01",
+				"SBTIMP0150Pipeline02DataFlow01Source01 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n','\\\\r\\\\n'),'\\n','\\\\n'))) ~> SBTIMP0150Pipeline02DataFlow01DerivedColumn01",
+				"SBTIMP0150Pipeline02DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"u_version_code,\",\"u_report_category,\",\"u_position,\",\"u_investing_company_code,\",\"u_investee_company_code,\",\"u_previous_quarter_profit_loss_ratio,\",\"u_current_period_profit_loss_change_ratio,\",\"u_reason_for_change\"\r",
+				"))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0150Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}
