@@ -1,7 +1,7 @@
 {
 	"name": "SBTCOM0001-pipeline01-trigger009",
 	"properties": {
-		"description": "ファイル削除パイプライン起動のための削除トリガー",
+		"description": "ファイル削除パイプライン起動のための削除トリガー ",
 		"annotations": [],
 		"runtimeState": "Started",
 		"pipelines": [
