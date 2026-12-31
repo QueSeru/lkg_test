@@ -1,4 +1,4 @@
-/****** Object:  Table [dbo].[FilePathInfo]    Script Date: 2026/11/13 12:54:04  ******/
+/****** Object:  Table [dbo].[FilePathInfo]    Script Date: 2026/11/13 12:54:04 ******/
 IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[FilePathInfo]') AND type in (N'U'))
 DROP TABLE [dbo].[FilePathInfo]
 GO
