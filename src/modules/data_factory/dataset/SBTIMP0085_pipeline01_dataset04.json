@@ -1,0 +1,57 @@
+{
+	"name": "SBTIMP0085_pipeline01_dataset04",
+	"properties": {
+		"description": "一時ファイル（実測値）を定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "ringicontainer01"
+			},
+			"compressionCodec": "none"
+		},
+		"schema": [
+			{
+				"name": "u_classification_of_investee",
+				"type": "String"
+			},
+			{
+				"name": "u_fvtpl_or_fvto_ci",
+				"type": "String"
+			},
+			{
+				"name": "u_type_of_investment",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_on",
+				"type": "String"
+			},
+			{
+				"name": "sys_id",
+				"type": "String"
+			}
+		]
+	}
+}

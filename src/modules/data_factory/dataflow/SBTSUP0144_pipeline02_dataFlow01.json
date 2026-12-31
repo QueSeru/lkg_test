@@ -1,0 +1,107 @@
+{
+	"name": "SBTSUP0144_pipeline02_dataFlow01",
+	"properties": {
+		"description": "提供ファイルを出力するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0144_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0148Pipeline02DataFlow01Source01"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0144_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0148Pipeline02DataFlow01Sink01",
+					"description": "newの出力　データを SBTSUP0148_pipeline02_dataset02 にエクスポートします"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0144_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0148Pipeline02DataFlow01Sink02",
+					"description": "oldの出力　データを SBTSUP0148_pipeline02_dataset02 にエクスポートします"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     sup_file_name_new as string,",
+				"     sup_file_name_old as string",
+				"}",
+				"source(output(",
+				"          PARTNR as string,",
+				"          ZAEPAANA as string,",
+				"          ZAEPAAKNA as string,",
+				"          ZAEPAANA_EN as string,",
+				"          ZAEPANA1 as string,",
+				"          ZAEPANA2 as string,",
+				"          ZAEPANA1_EN as string,",
+				"          ZAEPANA2_EN as string,",
+				"          ZAEPAKNA as string,",
+				"          LAND1 as string,",
+				"          ZAEPAAD1 as string,",
+				"          ZAEPAAD2 as string,",
+				"          ZAEPAAD3 as string,",
+				"          ZAEPAKAD as string,",
+				"          ZAEPAAD1_EN as string,",
+				"          ZAEPAAD2_EN as string,",
+				"          ZAEPAAD3_EN as string,",
+				"          ZAEPAAD4 as string,",
+				"          PSTLZ as string,",
+				"          TELF1 as string,",
+				"          TELF2 as string,",
+				"          YAEFAX as string,",
+				"          BLAND as string,",
+				"          DATE_TO as string,",
+				"          ZAEKAIEND as string,",
+				"          ZAEPADB as string,",
+				"          URL as string,",
+				"          ZAEPAIE as string,",
+				"          ZAEPABRF as string,",
+				"          ZAEPAHEP as string,",
+				"          ZAEBAMS as string,",
+				"          YAEKIKB as string,",
+				"          YAEKICD as string,",
+				"          YAESHMK as string,",
+				"          YAEFYMK as string,",
+				"          YAEKDFG as string,",
+				"          ERDATE as string,",
+				"          ERUSNM as string,",
+				"          EDDATE as string,",
+				"          EDUSNM as string,",
+				"          LVORM as string,",
+				"          ZAEIFNW as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTSUP0148Pipeline02DataFlow01Source01",
+				"SBTSUP0148Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_file_name_new)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"PARTNR\",\",ZAEPAANA\",\",ZAEPAAKNA\",\",ZAEPAANA_EN\",\",ZAEPANA1\",\",ZAEPANA2\",\",ZAEPANA1_EN\",\",ZAEPANA2_EN\",\",ZAEPAKNA\",\",LAND1\",\",ZAEPAAD1\",\",ZAEPAAD2\",\",ZAEPAAD3\",\",ZAEPAKAD\",\",ZAEPAAD1_EN\",\",ZAEPAAD2_EN\",\",ZAEPAAD3_EN\",\",ZAEPAAD4\",\",PSTLZ\",\",TELF1\",\",TELF2\",\",YAEFAX\",\",BLAND\",\",DATE_TO\",\",ZAEKAIEND\",\",ZAEPADB\",\",URL\",\",ZAEPAIE\",\",ZAEPABRF\",\",ZAEPAHEP\",\",ZAEBAMS\",\",YAEKIKB\",\",YAEKICD\",\",YAESHMK\",\",YAEFYMK\",\",YAEKDFG\",\",ERDATE\",\",ERUSNM\",\",EDDATE\",\",EDUSNM\",\",LVORM\",\",ZAEIFNW\"))),",
+				"     partitionBy('hash', 1)) ~> SBTSUP0148Pipeline02DataFlow01Sink01",
+				"SBTSUP0148Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_file_name_old)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"PARTNR\",\",ZAEPAANA\",\",ZAEPAAKNA\",\",ZAEPAANA_EN\",\",ZAEPANA1\",\",ZAEPANA2\",\",ZAEPANA1_EN\",\",ZAEPANA2_EN\",\",ZAEPAKNA\",\",LAND1\",\",ZAEPAAD1\",\",ZAEPAAD2\",\",ZAEPAAD3\",\",ZAEPAKAD\",\",ZAEPAAD1_EN\",\",ZAEPAAD2_EN\",\",ZAEPAAD3_EN\",\",ZAEPAAD4\",\",PSTLZ\",\",TELF1\",\",TELF2\",\",YAEFAX\",\",BLAND\",\",DATE_TO\",\",ZAEKAIEND\",\",ZAEPADB\",\",URL\",\",ZAEPAIE\",\",ZAEPABRF\",\",ZAEPAHEP\",\",ZAEBAMS\",\",YAEKIKB\",\",YAEKICD\",\",YAESHMK\",\",YAEFYMK\",\",YAEKDFG\",\",ERDATE\",\",ERUSNM\",\",EDDATE\",\",EDUSNM\",\",LVORM\",\",ZAEIFNW\"))),",
+				"     partitionBy('hash', 1)) ~> SBTSUP0148Pipeline02DataFlow01Sink02"
+			]
+		}
+	}
+}

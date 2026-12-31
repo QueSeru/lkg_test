@@ -1,0 +1,184 @@
+{
+	"name": "SBTSUP0211_pipeline02_dataset01",
+	"properties": {
+		"description": "取込側基軸テーブルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_SQLDatabase001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"table_schema": {
+				"type": "string"
+			},
+			"table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "business_unit",
+				"type": "String"
+			},
+			{
+				"name": "company",
+				"type": "String"
+			},
+			{
+				"name": "cost_center",
+				"type": "String"
+			},
+			{
+				"name": "dept_head",
+				"type": "String"
+			},
+			{
+				"name": "description",
+				"type": "String"
+			},
+			{
+				"name": "head_count",
+				"type": "String"
+			},
+			{
+				"name": "id",
+				"type": "String"
+			},
+			{
+				"name": "name",
+				"type": "String"
+			},
+			{
+				"name": "parent",
+				"type": "String"
+			},
+			{
+				"name": "parent_hp1",
+				"type": "String"
+			},
+			{
+				"name": "primary_contact",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_by",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_on",
+				"type": "String"
+			},
+			{
+				"name": "sys_id",
+				"type": "String"
+			},
+			{
+				"name": "sys_mod_count",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_by",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_on",
+				"type": "String"
+			},
+			{
+				"name": "u_active",
+				"type": "String"
+			},
+			{
+				"name": "u_bloom_lv1_id",
+				"type": "String"
+			},
+			{
+				"name": "u_bloom_lv2_id",
+				"type": "String"
+			},
+			{
+				"name": "u_bloom_lv3_id",
+				"type": "String"
+			},
+			{
+				"name": "u_bloom_lv4_id",
+				"type": "String"
+			},
+			{
+				"name": "u_bloom_lv5_id",
+				"type": "String"
+			},
+			{
+				"name": "u_bloom_lv6_id",
+				"type": "String"
+			},
+			{
+				"name": "u_client_mst",
+				"type": "String"
+			},
+			{
+				"name": "u_combined_name",
+				"type": "String"
+			},
+			{
+				"name": "u_dept_code",
+				"type": "String"
+			},
+			{
+				"name": "u_fullname_en",
+				"type": "String"
+			},
+			{
+				"name": "u_fullname_ja",
+				"type": "String"
+			},
+			{
+				"name": "u_hr_code",
+				"type": "String"
+			},
+			{
+				"name": "u_members_group",
+				"type": "String"
+			},
+			{
+				"name": "u_name_en",
+				"type": "String"
+			},
+			{
+				"name": "u_organization_head",
+				"type": "String"
+			},
+			{
+				"name": "u_organization_hierarchy_code",
+				"type": "String"
+			},
+			{
+				"name": "u_organization_name",
+				"type": "String"
+			},
+			{
+				"name": "u_short_org_code",
+				"type": "String"
+			},
+			{
+				"name": "u_unit_type",
+				"type": "String"
+			},
+			{
+				"name": "u_workplace_city_code",
+				"type": "String"
+			}
+		],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().table_schema",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().table_name",
+				"type": "Expression"
+			}
+		}
+	}
+}

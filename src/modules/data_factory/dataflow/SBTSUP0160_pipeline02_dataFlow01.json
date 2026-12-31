@@ -1,0 +1,136 @@
+{
+	"name": "SBTSUP0160_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0160_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0160Pipeline02DataFlow01Source01",
+					"description": "提供側基軸ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0160_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0160Pipeline02DataFlow01Sink01",
+					"description": "提供側提供ファイルを出力する(old)"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0160_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0160Pipeline02DataFlow01Sink02",
+					"description": "提供側提供ファイルを出力する(new)"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTSUP0160Pipeline02DataFlow01DerivedColumn01",
+					"description": "出力項目修正"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     sup_file_name_old as string,",
+				"     sup_file_name_new as string",
+				"}",
+				"source(output(",
+				"          x_nm_no as string,",
+				"          x_dobl_post_clf as string,",
+				"          x_perf_mng_layer_cd as string,",
+				"          x_dept_cd_k as string,",
+				"          x_age_cd as string,",
+				"          x_consol_comp_cd as string,",
+				"          x_addr_cd as string,",
+				"          x_chf_dobl_post_clf as string,",
+				"          x_employee_yn_div as string,",
+				"          x_announcement_ymd as string,",
+				"          x_sex_clf as string,",
+				"          x_join_co_ymd as string,",
+				"          x_retirement_ymd as string,",
+				"          x_p_d_family_nm_en as string,",
+				"          x_p_d_nm_en as string,",
+				"          x_p_d_last_nm_kanji as string,",
+				"          x_p_d_nm_kanji as string,",
+				"          x_ac_last_nm_kanji as string,",
+				"          x_ac_nm_kanji as string,",
+				"          x_ac_family_nm_en as string,",
+				"          x_ac_nm_en as string,",
+				"          x_job_cd as string,",
+				"          x_level_cd as string,",
+				"          x_bsnss_plc_cd as string,",
+				"          x_ext_assig_flg as string,",
+				"          x_suspe_work_flg as string,",
+				"          x_acc_flg_yn as string,",
+				"          x_mailbox_yn as string,",
+				"          x_mail_addr as string,",
+				"          x_user_phone_no as string,",
+				"          x_officer_title_cd as string,",
+				"          x_officer_title_nm as string,",
+				"          x_job_name as string,",
+				"          x_branch_nm as string,",
+				"          x_bizu_nm as string,",
+				"          x_dept_name as string,",
+				"          x_section_nm as string,",
+				"          x_room_nm as string,",
+				"          x_group_nm as string,",
+				"          x_co_officer_cd as string,",
+				"          x_co_officer_nm as string,",
+				"          x_gbr3_cmpny_cd as string,",
+				"          x_gb_inhouse_cust_cd as string,",
+				"          x_cust_cd_nm_en as string,",
+				"          x_p_gb_r_hrrchy_cd as string,",
+				"          x_r_hrrchy_cd_nm_en as string,",
+				"          x_gb_job_cd as string,",
+				"          x_gb_job_nm as string,",
+				"          x_gb_level_cd as string,",
+				"          x_lcl_emply_clf as string,",
+				"          x_gb_auth_dvd_dts_cd as string,",
+				"          x_gb_auth_dvd_dts_nm as string,",
+				"          x_gb_bus_dvd_dts_cd as string,",
+				"          x_gb_bus_dvd_dts_nm as string,",
+				"          x_gb_wide_area_clf as string,",
+				"          x_gb_rflctn_hp_ymd as string,",
+				"          x_gb_data_source_clf as string,",
+				"          x_offcl_ttl_nm_cd as string,",
+				"          x_offcl_ttl_nm_nm as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SBTSUP0160Pipeline02DataFlow01Source01",
+				"SBTSUP0160Pipeline02DataFlow01Source01 derive(x_announcement_ymd = toString(toDate(x_announcement_ymd, 'yyyyMMdd'), 'yyyy-MM-dd'),",
+				"          x_sex_clf = iif(x_sex_clf == '10','1',iif(x_sex_clf == '20', '2', x_sex_clf)),",
+				"          x_join_co_ymd = toString(toDate(x_join_co_ymd, 'yyyyMMdd'), 'yyyy-MM-dd'),",
+				"          x_retirement_ymd = toString(toDate(x_retirement_ymd, 'yyyyMMdd'), 'yyyy-MM-dd'),",
+				"          x_ext_assig_flg = iif(x_ext_assig_flg == '1', \"True\", iif(x_ext_assig_flg == '0', \"False\", x_ext_assig_flg)),",
+				"          x_suspe_work_flg = iif(x_suspe_work_flg == '1', \"True\", iif(x_suspe_work_flg == '0', \"False\", x_suspe_work_flg)),",
+				"          x_acc_flg_yn = iif(x_acc_flg_yn == '1', \"True\", iif(x_acc_flg_yn == '0', \"False\", x_acc_flg_yn)),",
+				"          x_mailbox_yn = iif(x_mailbox_yn == '1', \"True\", iif(x_mailbox_yn == '0', \"False\", x_mailbox_yn)),",
+				"          x_gb_rflctn_hp_ymd = toString(toDate(x_gb_rflctn_hp_ymd, 'yyyyMMdd'), 'yyyy-MM-dd')) ~> SBTSUP0160Pipeline02DataFlow01DerivedColumn01",
+				"SBTSUP0160Pipeline02DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_file_name_old)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0160Pipeline02DataFlow01Sink01",
+				"SBTSUP0160Pipeline02DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_file_name_new)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0160Pipeline02DataFlow01Sink02"
+			]
+		}
+	}
+}

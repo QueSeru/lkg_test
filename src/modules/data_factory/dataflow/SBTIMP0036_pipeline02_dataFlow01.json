@@ -1,0 +1,58 @@
+{
+	"name": "SBTIMP0036_pipeline02_dataFlow01",
+	"properties": {
+		"description": "一時ファイルから基軸ファイルを作成し、取込側基軸ファイル領域に格納するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0036_pipeline02_dataFlow01_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0036Pipeline02DataFlow01Source01",
+					"description": "固定長WKファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0036_pipeline02_dataFlow01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0036Pipeline02DataFlow01Sink01",
+					"description": "基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(output(",
+				"          DATA_KBN as string,",
+				"          SYORIBI as string,",
+				"          SEQ_NO as string,",
+				"          MATNR as string,",
+				"          MAKTX as string,",
+				"          MATKL as string,",
+				"          MEINS as string,",
+				"          FILLER as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     purgeFiles: true) ~> SBTIMP0036Pipeline02DataFlow01Source01",
+				"SBTIMP0036Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"DATA_KBN\",\",SYORIBI\",\",SEQ_NO\",\",MATNR\",\",MAKTX\",\",MATKL\",\",MEINS\",\",FILLER\"))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0036Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

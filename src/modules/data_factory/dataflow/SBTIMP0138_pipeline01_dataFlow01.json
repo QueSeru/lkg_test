@@ -1,0 +1,140 @@
+{
+	"name": "SBTIMP0138_pipeline01_dataFlow01",
+	"properties": {
+		"description": "一時ファイルから基軸ファイルを作成し、取込側基軸ファイル領域に格納するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0138_pipeline01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0138Pipeline01DataFlow01Source01",
+					"description": "固定長WKファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0138_pipeline01_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0138Pipeline01DataFlow01Sink01",
+					"description": "基軸ファイルを出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01SurrogateKey01",
+					"description": "フィルタ用カラムを作成"
+				},
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01Aggregate01",
+					"description": "代理キーの最大値を取得"
+				},
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01DerivedColumn01",
+					"description": "固定長一時ファイルを分割するアクティビティ"
+				},
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01Select01",
+					"description": "オリジナルデータを除外"
+				},
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01Exists02",
+					"description": "最後の行を取得"
+				},
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01DerivedColumn02",
+					"description": "固定長一時ファイルのフッターを分割するアクティビティ"
+				},
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01Select02",
+					"description": "オリジナルデータを除外"
+				},
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01Union01",
+					"description": "一時ファイルの明細データとフッターを結合"
+				},
+				{
+					"name": "SBTIMP0138Pipeline01DataFlow01Exists01",
+					"description": "最後の行を除外"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string,",
+				"     core_file_header as string",
+				"}",
+				"source(output(",
+				"          Data as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTIMP0138Pipeline01DataFlow01Source01",
+				"SBTIMP0138Pipeline01DataFlow01Source01 keyGenerate(output(data_row as long),",
+				"     startAt: 1L,",
+				"     stepValue: 1L) ~> SBTIMP0138Pipeline01DataFlow01SurrogateKey01",
+				"SBTIMP0138Pipeline01DataFlow01SurrogateKey01 aggregate(last_data_row = max(data_row)) ~> SBTIMP0138Pipeline01DataFlow01Aggregate01",
+				"SBTIMP0138Pipeline01DataFlow01Exists01 derive({レコード区分} = rtrim(substring(Data,1,2)),",
+				"          {データ区分} = rtrim(substring(Data,3,2)),",
+				"          {計画区分} = rtrim(substring(Data,5,2)),",
+				"          {会計小単位コード} = rtrim(substring(Data,7,4)),",
+				"          {勘定コード} = rtrim(substring(Data,11,7)),",
+				"          {勘定サブコード} = rtrim(substring(Data,18,2)),",
+				"          {レホード区分} = rtrim(substring(Data,20,1)),",
+				"          {通貨コード} = rtrim(substring(Data,21,3)),",
+				"          {1Q 金額} = rtrim(substring(Data,24,16)),",
+				"          {2Q 金額} = rtrim(substring(Data,40,16)),",
+				"          {3Q 金額} = rtrim(substring(Data,56,16)),",
+				"          {4Q 金額} = rtrim(substring(Data,72,16))) ~> SBTIMP0138Pipeline01DataFlow01DerivedColumn01",
+				"SBTIMP0138Pipeline01DataFlow01DerivedColumn01 select(mapColumn(",
+				"          {レコード区分},",
+				"          {データ区分},",
+				"          {計画区分},",
+				"          {会計小単位コード},",
+				"          {勘定コード},",
+				"          {勘定サブコード},",
+				"          {レホード区分},",
+				"          {通貨コード},",
+				"          {1Q 金額},",
+				"          {2Q 金額},",
+				"          {3Q 金額},",
+				"          {4Q 金額}",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SBTIMP0138Pipeline01DataFlow01Select01",
+				"SBTIMP0138Pipeline01DataFlow01SurrogateKey01, SBTIMP0138Pipeline01DataFlow01Aggregate01 exists(data_row == last_data_row,",
+				"     negate:false,",
+				"     broadcast: 'auto')~> SBTIMP0138Pipeline01DataFlow01Exists02",
+				"SBTIMP0138Pipeline01DataFlow01Exists02 derive({レコード区分} = rtrim(substring(Data,1,2)),",
+				"          {データ区分} = rtrim(substring(Data,3,2)),",
+				"          {計画区分} = rtrim(substring(Data,5,10)),",
+				"          {会計小単位コード} = substring(Data,15,49)) ~> SBTIMP0138Pipeline01DataFlow01DerivedColumn02",
+				"SBTIMP0138Pipeline01DataFlow01DerivedColumn02 select(mapColumn(",
+				"          {レコード区分},",
+				"          {データ区分},",
+				"          {計画区分},",
+				"          {会計小単位コード}",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SBTIMP0138Pipeline01DataFlow01Select02",
+				"SBTIMP0138Pipeline01DataFlow01Select01, SBTIMP0138Pipeline01DataFlow01Select02 union(byName: true)~> SBTIMP0138Pipeline01DataFlow01Union01",
+				"SBTIMP0138Pipeline01DataFlow01SurrogateKey01, SBTIMP0138Pipeline01DataFlow01Aggregate01 exists(data_row == last_data_row,",
+				"     negate:true,",
+				"     broadcast: 'auto')~> SBTIMP0138Pipeline01DataFlow01Exists01",
+				"SBTIMP0138Pipeline01DataFlow01Union01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0138Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}

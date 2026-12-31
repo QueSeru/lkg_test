@@ -1,0 +1,824 @@
+{
+	"name": "SBTIMP0082-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0082-pipeline01-copy01",
+				"description": "ServiceNowのデータ(表示値)を一時ファイル（parquet）として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "state"
+								},
+								{
+									"type": "Constant",
+									"value": "430"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "number"
+								},
+								"sink": {
+									"name": "number"
+								}
+							},
+							{
+								"source": {
+									"name": "u_csi_no"
+								},
+								"sink": {
+									"name": "u_csi_no"
+								}
+							},
+							{
+								"source": {
+									"name": "u_after_fact_ringi"
+								},
+								"sink": {
+									"name": "u_after_fact_ringi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_project_name"
+								},
+								"sink": {
+									"name": "u_project_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_reason_for_non_disclosure"
+								},
+								"sink": {
+									"name": "u_reason_for_non_disclosure"
+								}
+							},
+							{
+								"source": {
+									"name": "u_co_editior_dept"
+								},
+								"sink": {
+									"name": "u_co_editior_dept"
+								}
+							},
+							{
+								"source": {
+									"name": "u_project_outline"
+								},
+								"sink": {
+									"name": "u_project_outline"
+								}
+							},
+							{
+								"source": {
+									"name": "u_reason_for_application"
+								},
+								"sink": {
+									"name": "u_reason_for_application"
+								}
+							},
+							{
+								"source": {
+									"name": "u_fulfillment_conditions_remarks_related_approved_ringi"
+								},
+								"sink": {
+									"name": "u_fulfillment_conditions_remarks_related_approved_ringi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsui_materiality"
+								},
+								"sink": {
+									"name": "u_mitsui_materiality"
+								}
+							},
+							{
+								"source": {
+									"name": "u_relevance_mitsui_materiality"
+								},
+								"sink": {
+									"name": "u_relevance_mitsui_materiality"
+								}
+							},
+							{
+								"source": {
+									"name": "u_comment_for_approver"
+								},
+								"sink": {
+									"name": "u_comment_for_approver"
+								}
+							},
+							{
+								"source": {
+									"name": "u_comment_council_investment_proposals"
+								},
+								"sink": {
+									"name": "u_comment_council_investment_proposals"
+								}
+							},
+							{
+								"source": {
+									"name": "u_comment_of_executive_committee"
+								},
+								"sink": {
+									"name": "u_comment_of_executive_committee"
+								}
+							},
+							{
+								"source": {
+									"name": "u_comment_from_approver"
+								},
+								"sink": {
+									"name": "u_comment_from_approver"
+								}
+							},
+							{
+								"source": {
+									"name": "u_comment_of_bod"
+								},
+								"sink": {
+									"name": "u_comment_of_bod"
+								}
+							},
+							{
+								"source": {
+									"name": "u_agree"
+								},
+								"sink": {
+									"name": "u_agree"
+								}
+							},
+							{
+								"source": {
+									"name": "u_disagree"
+								},
+								"sink": {
+									"name": "u_disagree"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ho_comment_of_circulating_division"
+								},
+								"sink": {
+									"name": "u_ho_comment_of_circulating_division"
+								}
+							},
+							{
+								"source": {
+									"name": "u_comment_circulating_division"
+								},
+								"sink": {
+									"name": "u_comment_circulating_division"
+								}
+							},
+							{
+								"source": {
+									"name": "u_fu_required"
+								},
+								"sink": {
+									"name": "u_fu_required"
+								}
+							},
+							{
+								"source": {
+									"name": "u_pull_back_flg"
+								},
+								"sink": {
+									"name": "u_pull_back_flg"
+								}
+							},
+							{
+								"source": {
+									"name": "u_migration_flg"
+								},
+								"sink": {
+									"name": "u_migration_flg"
+								}
+							},
+							{
+								"source": {
+									"name": "u_tax_check_sheets"
+								},
+								"sink": {
+									"name": "u_tax_check_sheets"
+								}
+							},
+							{
+								"source": {
+									"name": "u_confirmed_internal_regulations_on_matters_to_be_resolved_or_reported_at_bod"
+								},
+								"sink": {
+									"name": "u_confirmed_internal_regulations_on_matters_to_be_resolved_or_reported_at_bod"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0082_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0082_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_hyouji_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0082-pipeline01-excutePipeline01",
+				"description": "取込パイプライン02を呼び出すアクティビティ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0082-pipeline01-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "SBTIMP0082-pipeline01-copy02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "SBTIMP0082-pipeline02",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"tmp_dir": {
+							"value": "@pipeline().parameters.tmp_dir",
+							"type": "Expression"
+						},
+						"tmp_jissoku_file_name": {
+							"value": "@pipeline().parameters.tmp_jissoku_file_name",
+							"type": "Expression"
+						},
+						"tmp_hyoujii_file_name": {
+							"value": "@pipeline().parameters.tmp_hyouji_file_name",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			{
+				"name": "SBTIMP0082-pipeline01-copy02",
+				"description": "ServiceNowのデータ(実測値)を一時ファイル（parquet）として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "state"
+								},
+								{
+									"type": "Constant",
+									"value": "430"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_origination_date"
+								},
+								"sink": {
+									"name": "u_origination_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_application_date"
+								},
+								"sink": {
+									"name": "u_application_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_application_date_of_joint_applicant"
+								},
+								"sink": {
+									"name": "u_application_date_of_joint_applicant"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ringi_reception_date"
+								},
+								"sink": {
+									"name": "u_ringi_reception_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_reception_date_of_joint_applicant"
+								},
+								"sink": {
+									"name": "u_reception_date_of_joint_applicant"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ho_application_date"
+								},
+								"sink": {
+									"name": "u_ho_application_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ho_application_date_of_joint_applicant"
+								},
+								"sink": {
+									"name": "u_ho_application_date_of_joint_applicant"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ho_reception_date"
+								},
+								"sink": {
+									"name": "u_ho_reception_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_verification_date"
+								},
+								"sink": {
+									"name": "u_verification_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_final_verification_date"
+								},
+								"sink": {
+									"name": "u_final_verification_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_approval_date"
+								},
+								"sink": {
+									"name": "u_approval_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_pic_of_condition_confirmation_date"
+								},
+								"sink": {
+									"name": "u_pic_of_condition_confirmation_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_delegation_of_authority"
+								},
+								"sink": {
+									"name": "u_delegation_of_authority"
+								}
+							},
+							{
+								"source": {
+									"name": "state"
+								},
+								"sink": {
+									"name": "state",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "u_dept_name_of_originator"
+								},
+								"sink": {
+									"name": "u_dept_name_of_originator"
+								}
+							},
+							{
+								"source": {
+									"name": "u_flow_stage"
+								},
+								"sink": {
+									"name": "u_flow_stage"
+								}
+							},
+							{
+								"source": {
+									"name": "u_originator"
+								},
+								"sink": {
+									"name": "u_originator"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supervisory_division"
+								},
+								"sink": {
+									"name": "u_supervisory_division"
+								}
+							},
+							{
+								"source": {
+									"name": "u_pic_of_supervisory_division"
+								},
+								"sink": {
+									"name": "u_pic_of_supervisory_division"
+								}
+							},
+							{
+								"source": {
+									"name": "u_select_ringi_items"
+								},
+								"sink": {
+									"name": "u_select_ringi_items"
+								}
+							},
+							{
+								"source": {
+									"name": "u_applying_ringi_items"
+								},
+								"sink": {
+									"name": "u_applying_ringi_items"
+								}
+							},
+							{
+								"source": {
+									"name": "u_type_of_disclosure"
+								},
+								"sink": {
+									"name": "u_type_of_disclosure"
+								}
+							},
+							{
+								"source": {
+									"name": "u_co_editor"
+								},
+								"sink": {
+									"name": "u_co_editor"
+								}
+							},
+							{
+								"source": {
+									"name": "u_joint_application_same_bu"
+								},
+								"sink": {
+									"name": "u_joint_application_same_bu"
+								}
+							},
+							{
+								"source": {
+									"name": "u_joint_application_other_bu"
+								},
+								"sink": {
+									"name": "u_joint_application_other_bu"
+								}
+							},
+							{
+								"source": {
+									"name": "u_pic_of_changing_type_of_disclosure"
+								},
+								"sink": {
+									"name": "u_pic_of_changing_type_of_disclosure"
+								}
+							},
+							{
+								"source": {
+									"name": "u_pic_of_disclosure_maintenance"
+								},
+								"sink": {
+									"name": "u_pic_of_disclosure_maintenance"
+								}
+							},
+							{
+								"source": {
+									"name": "u_effective_ringi_approval_period"
+								},
+								"sink": {
+									"name": "u_effective_ringi_approval_period"
+								}
+							},
+							{
+								"source": {
+									"name": "u_effective_ringi_approval_period_from"
+								},
+								"sink": {
+									"name": "u_effective_ringi_approval_period_from"
+								}
+							},
+							{
+								"source": {
+									"name": "u_effective_ringi_approval_period_to"
+								},
+								"sink": {
+									"name": "u_effective_ringi_approval_period_to"
+								}
+							},
+							{
+								"source": {
+									"name": "u_evergreen_clause"
+								},
+								"sink": {
+									"name": "u_evergreen_clause"
+								}
+							},
+							{
+								"source": {
+									"name": "u_notification_deadline"
+								},
+								"sink": {
+									"name": "u_notification_deadline"
+								}
+							},
+							{
+								"source": {
+									"name": "u_deliberation_council_investment_proposals"
+								},
+								"sink": {
+									"name": "u_deliberation_council_investment_proposals"
+								}
+							},
+							{
+								"source": {
+									"name": "u_executive_committee"
+								},
+								"sink": {
+									"name": "u_executive_committee"
+								}
+							},
+							{
+								"source": {
+									"name": "u_board_of_directors"
+								},
+								"sink": {
+									"name": "u_board_of_directors"
+								}
+							},
+							{
+								"source": {
+									"name": "u_merger_filing"
+								},
+								"sink": {
+									"name": "u_merger_filing"
+								}
+							},
+							{
+								"source": {
+									"name": "u_large_shareholding_reporting_system"
+								},
+								"sink": {
+									"name": "u_large_shareholding_reporting_system"
+								}
+							},
+							{
+								"source": {
+									"name": "u_legacy_project"
+								},
+								"sink": {
+									"name": "u_legacy_project"
+								}
+							},
+							{
+								"source": {
+									"name": "u_condition_and_remark"
+								},
+								"sink": {
+									"name": "u_condition_and_remark"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_modifier"
+								},
+								"sink": {
+									"name": "u_current_modifier"
+								}
+							},
+							{
+								"source": {
+									"name": "u_approval_rejection_date"
+								},
+								"sink": {
+									"name": "u_approval_rejection_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_executive_committee_approval_date"
+								},
+								"sink": {
+									"name": "u_executive_committee_approval_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_board_of_directors_approval_date"
+								},
+								"sink": {
+									"name": "u_board_of_directors_approval_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jointapplication"
+								},
+								"sink": {
+									"name": "u_jointapplication"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_updated_on"
+								},
+								"sink": {
+									"name": "sys_updated_on"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0082_pipeline01_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0082_pipeline01_dataset04",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_jissoku_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_ringi_ringi_main"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_ringi_main"
+			},
+			"tmp_hyouji_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_ringi_main_hyouji"
+			},
+			"tmp_jissoku_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_ringi_main_jissoku"
+			}
+		},
+		"folder": {
+			"name": "IMP/ringi"
+		},
+		"annotations": []
+	}
+}

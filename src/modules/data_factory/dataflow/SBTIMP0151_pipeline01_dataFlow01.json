@@ -1,0 +1,77 @@
+{
+	"name": "SBTIMP0151_pipeline01_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0151_pipeline01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0151Pipeline01DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0151_pipeline01_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0151Pipeline01DataFlow01Sink01",
+					"description": "取込側基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string,",
+				"     core_file_header as string",
+				"}",
+				"source(output(",
+				"          GITAISHOKI as string,",
+				"          GIKAISHACD as string,",
+				"          GIDATAKBN as string,",
+				"          GIDANKAIPTN as string,",
+				"          GIHOKOKUDATAKICD as string,",
+				"          GIRENKETSUFORM as string,",
+				"          GIRENKETSUKANJOKAMOKUCODE as string,",
+				"          GIKANJOSUBCD as string,",
+				"          COGLOBALTSUKACD as string,",
+				"          COENKAGAIKAKUBUN as string,",
+				"          COKESSANHOKOKUGAKU as string,",
+				"          COGKSAKIKANJOCD1 as string,",
+				"          COGKSAKIKANJOSUBCD1 as string,",
+				"          COGKSAKIKANJOCD2 as string,",
+				"          COGKSAKIKANJOSUBCD2 as string,",
+				"          COMEISAIGKKBN as string,",
+				"          COSHOSUMARK as string,",
+				"          COTAISHAKUKBN as string,",
+				"          COKESSANDATAUKEIREMARK as string,",
+				"          COHOKOKUERRORMARK as string,",
+				"          COKANJOKAMOKUZOKUSEIKBN as string,",
+				"          CONYURYOKUFUKAMARK as string,",
+				"          ENTRYNICHIJI as string,",
+				"          KOSHINNICHIJI as string,",
+				"          KOSHINPROGRAMID as string,",
+				"          KOSHINMODE as string,",
+				"          USERID as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTIMP0151Pipeline01DataFlow01Source01",
+				"SBTIMP0151Pipeline01DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0151Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}

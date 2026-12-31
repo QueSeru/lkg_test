@@ -279,7 +279,7 @@ jobs:
           done
 
       - name: Run Azure CLI to update Event Subscriptions
-        if: steps.detect_changes.outputs.added != '' || steps.detect_changes.outputs.modified != '' || steps.pipeline_reference_trigger.outputs.modified_triggers != ''
+        if: steps.detect_changes.outputs.added != '' || steps.detect_changes.outputs.modified != '' || steps.detect_changes.outputs.modified_triggers != ''
         run: |
           # リソースグループとシステムトピック名
           RESOURCE_GROUP=${{ env.AZURE_RESOURCE_GROUP_STAGE }}
@@ -291,7 +291,7 @@ jobs:
           customerTenant=${{ env.AZURE_TENANT_ID_STAGE }}
       
           # トリガーリストを処理
-          for trigger in ${{ steps.detect_changes.outputs.added }} ${{ steps.detect_changes.outputs.modified }} ${{ steps.pipeline_reference_trigger.outputs.modified_triggers }}; do
+          for trigger in ${{ steps.detect_changes.outputs.added }} ${{ steps.detect_changes.outputs.modified }} ${{ steps.detect_changes.outputs.modified_triggers }}; do
             echo "Processing trigger: $trigger"
       
             # 現在のイベントサブスクリプションの詳細情報を取得

@@ -1,0 +1,166 @@
+{
+	"name": "SBTSUP0136_pipeline02_dataset02",
+	"properties": {
+		"description": "基軸ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob002_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "straviscontainer01"
+			},
+			"columnDelimiter": ",",
+			"rowDelimiter": "\n",
+			"encodingName": "UTF-8",
+			"escapeChar": "\"",
+			"firstRowAsHeader": false,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "レコード区分",
+				"type": "String"
+			},
+			{
+				"name": "データ区分",
+				"type": "String"
+			},
+			{
+				"name": "連結会社コード",
+				"type": "String"
+			},
+			{
+				"name": "ERP Companyコード",
+				"type": "String"
+			},
+			{
+				"name": "会計小単位コード",
+				"type": "String"
+			},
+			{
+				"name": "会計年度",
+				"type": "String"
+			},
+			{
+				"name": "会計月",
+				"type": "String"
+			},
+			{
+				"name": "グローバル標準勘定",
+				"type": "String"
+			},
+			{
+				"name": "LCフラグ",
+				"type": "String"
+			},
+			{
+				"name": "エージェンシーフラグ",
+				"type": "String"
+			},
+			{
+				"name": "取引先コード（SH株式）",
+				"type": "String"
+			},
+			{
+				"name": "取引先コード親番（SH株式）",
+				"type": "String"
+			},
+			{
+				"name": "取引先コード（PAパートナ）",
+				"type": "String"
+			},
+			{
+				"name": "取引先コード親番（PAパートナ）",
+				"type": "String"
+			},
+			{
+				"name": "国コード",
+				"type": "String"
+			},
+			{
+				"name": "商品コード",
+				"type": "String"
+			},
+			{
+				"name": "貿易区分ＴＫＹ",
+				"type": "String"
+			},
+			{
+				"name": "Revenue Code",
+				"type": "String"
+			},
+			{
+				"name": "転記日付",
+				"type": "String"
+			},
+			{
+				"name": "決済期日",
+				"type": "String"
+			},
+			{
+				"name": "伝票番号",
+				"type": "String"
+			},
+			{
+				"name": "リアライズ番号",
+				"type": "String"
+			},
+			{
+				"name": "請求書番号",
+				"type": "String"
+			},
+			{
+				"name": "通貨コード（現地通貨）",
+				"type": "String"
+			},
+			{
+				"name": "金額（現地通貨）",
+				"type": "String"
+			},
+			{
+				"name": "通貨コード（決算報告）",
+				"type": "String"
+			},
+			{
+				"name": "為替レート（決算報告現地通貨）",
+				"type": "String"
+			},
+			{
+				"name": "金額（決算報告通貨）",
+				"type": "String"
+			},
+			{
+				"name": "取引通貨コード",
+				"type": "String"
+			},
+			{
+				"name": "取引通貨額",
+				"type": "String"
+			},
+			{
+				"name": "会計処理年月",
+				"type": "String"
+			}
+		]
+	}
+}

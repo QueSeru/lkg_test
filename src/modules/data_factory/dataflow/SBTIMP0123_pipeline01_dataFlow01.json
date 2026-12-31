@@ -1,0 +1,58 @@
+{
+	"name": "SBTIMP0123_pipeline01_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0123_pipeline01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0123Pipeline01DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0123_pipeline01_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0123Pipeline01DataFlow01Sink01",
+					"description": "取込側基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string,",
+				"     core_file_header as string",
+				"}",
+				"source(output(",
+				"          SYSTEM_ID as string,",
+				"          COMPANY_CD as string,",
+				"          COMPANY_RM as string,",
+				"          COMPANY_EN_RM as string,",
+				"          MAIN_DEPT_CD as string,",
+				"          MAIN_DEPT_CD_RM as string,",
+				"          MAIN_DEPT_CD_EN_RM as string,",
+				"          PARENT_PERFMNG_LAYER_CD as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTIMP0123Pipeline01DataFlow01Source01",
+				"SBTIMP0123Pipeline01DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0123Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}

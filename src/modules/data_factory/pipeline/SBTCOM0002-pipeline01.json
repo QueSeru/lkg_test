@@ -1,0 +1,569 @@
+{
+	"name": "SBTCOM0002-pipeline01",
+	"properties": {
+		"description": "ストレージ　アカウントバックアップパイプライン",
+		"activities": [
+			{
+				"name": "SBTCOM0002-pipeline01-web01",
+				"description": "取込のストレージアカウントのコンテナー名の一覧取得する_運用テスト",
+				"type": "WebActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"headers": {
+						"x-ms-version": "2024-11-04"
+					},
+					"url": {
+						"value": "@concat('https://',pipeline().parameters.imp_blob_name,'.blob.core.windows.net?comp=list')",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTCOM0002-pipeline01-forEach01",
+				"description": "アイテムNo2で取得した取込コンテナー名一覧もとにループする",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "SBTCOM0002-pipeline01-web01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@xpath(xml(activity('SBTCOM0002-pipeline01-web01').output.Response),'//Containers/Container/Name' )",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "SBTCOM0002-pipeline01-copy01",
+							"description": "取込側のコンテナーをバックアップ(work)するアクティビティ",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 1,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "BinarySource",
+									"storeSettings": {
+										"type": "AzureBlobStorageReadSettings",
+										"recursive": true
+									},
+									"formatSettings": {
+										"type": "BinaryReadSettings"
+									}
+								},
+								"sink": {
+									"type": "BinarySink",
+									"storeSettings": {
+										"type": "AzureBlobStorageWriteSettings"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "SBTCOM0002_pipeline01_dataset01",
+									"type": "DatasetReference",
+									"parameters": {
+										"container": {
+											"value": "@replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', '')",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "SBTCOM0002_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.imp_blob_name,'_work/',replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', ''))",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "SBTCOM0002-pipeline01-getMetadata01",
+							"description": "取込側バックアップの一時ファイルの存在を取得するアクティビティ",
+							"type": "GetMetadata",
+							"dependsOn": [
+								{
+									"activity": "SBTCOM0002-pipeline01-copy01",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 1,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"dataset": {
+									"referenceName": "SBTCOM0002_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.imp_blob_name,'_work/',replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', ''))",
+											"type": "Expression"
+										}
+									}
+								},
+								"fieldList": [
+									"exists"
+								],
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "BinaryReadSettings"
+								}
+							}
+						},
+						{
+							"name": "SBTCOM0002-pipeline01-ifCondition01",
+							"description": "取込側バックアップの一時ファイルの存在を判断するアクティビティ",
+							"type": "IfCondition",
+							"dependsOn": [
+								{
+									"activity": "SBTCOM0002-pipeline01-getMetadata01",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"expression": {
+									"value": "@activity('SBTCOM0002-pipeline01-getMetadata01').output.exists",
+									"type": "Expression"
+								},
+								"ifTrueActivities": [
+									{
+										"name": "SBTCOM0002-pipeline01-copy03",
+										"description": "取込側のコンテナを圧縮して、バックアップするアクティビティ",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.12:00:00",
+											"retry": 1,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "BinarySource",
+												"storeSettings": {
+													"type": "AzureBlobStorageReadSettings",
+													"recursive": true
+												},
+												"formatSettings": {
+													"type": "BinaryReadSettings"
+												}
+											},
+											"sink": {
+												"type": "BinarySink",
+												"storeSettings": {
+													"type": "AzureBlobStorageWriteSettings"
+												}
+											},
+											"enableStaging": false
+										},
+										"inputs": [
+											{
+												"referenceName": "SBTCOM0002_pipeline01_dataset02",
+												"type": "DatasetReference",
+												"parameters": {
+													"dir": {
+														"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.imp_blob_name,'_work/',replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', ''))",
+														"type": "Expression"
+													}
+												}
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "SBTCOM0002_pipeline01_dataset04",
+												"type": "DatasetReference",
+												"parameters": {
+													"dir": {
+														"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.imp_blob_name,'/',replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', ''))",
+														"type": "Expression"
+													}
+												}
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"name": "SBTCOM0002-pipeline01-web02",
+				"description": "提供のストレージアカウントのコンテナー名の一覧取得",
+				"type": "WebActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"headers": {
+						"x-ms-version": "2024-11-04"
+					},
+					"url": {
+						"value": "@concat('https://',pipeline().parameters.sup_blob_name,'.blob.core.windows.net?comp=list')",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTCOM0002-pipeline01-forEach02",
+				"description": "アイテムNo5で取得した提供コンテナー名一覧もとにループする",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "SBTCOM0002-pipeline01-web02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@xpath(xml(activity('SBTCOM0002-pipeline01-web02').output.Response),'//Containers/Container/Name' )",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "SBTCOM0002-pipeline01-copy02",
+							"description": "提供側のコンテナーをバックアップ(work)するアクティビティ",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 1,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "BinarySource",
+									"storeSettings": {
+										"type": "AzureBlobStorageReadSettings",
+										"recursive": true
+									},
+									"formatSettings": {
+										"type": "BinaryReadSettings"
+									}
+								},
+								"sink": {
+									"type": "BinarySink",
+									"storeSettings": {
+										"type": "AzureBlobStorageWriteSettings"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "SBTCOM0002_pipeline01_dataset03",
+									"type": "DatasetReference",
+									"parameters": {
+										"container": "@replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', '')"
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "SBTCOM0002_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.sup_blob_name,'_work/',replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', ''))",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "SBTCOM0002-pipeline01-getMetadata02",
+							"description": "提供側バックアップの一時ファイルの存在を取得するアクティビティ",
+							"type": "GetMetadata",
+							"dependsOn": [
+								{
+									"activity": "SBTCOM0002-pipeline01-copy02",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 1,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"dataset": {
+									"referenceName": "SBTCOM0002_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.sup_blob_name,'_work/',replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', ''))",
+											"type": "Expression"
+										}
+									}
+								},
+								"fieldList": [
+									"exists"
+								],
+								"storeSettings": {
+									"type": "AzureBlobStorageReadSettings",
+									"recursive": true,
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "BinaryReadSettings"
+								}
+							}
+						},
+						{
+							"name": "SBTCOM0002-pipeline01-ifCondition02",
+							"description": "提供側バックアップの一時ファイルの存在を判断するアクティビティ",
+							"type": "IfCondition",
+							"dependsOn": [
+								{
+									"activity": "SBTCOM0002-pipeline01-getMetadata02",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"expression": {
+									"value": "@activity('SBTCOM0002-pipeline01-getMetadata02').output.exists",
+									"type": "Expression"
+								},
+								"ifTrueActivities": [
+									{
+										"name": "SBTCOM0002-pipeline01-copy04",
+										"description": "提供側のコンテナを圧縮して、バックアップするアクティビティ",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.12:00:00",
+											"retry": 1,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "BinarySource",
+												"storeSettings": {
+													"type": "AzureBlobStorageReadSettings",
+													"recursive": true
+												},
+												"formatSettings": {
+													"type": "BinaryReadSettings"
+												}
+											},
+											"sink": {
+												"type": "BinarySink",
+												"storeSettings": {
+													"type": "AzureBlobStorageWriteSettings"
+												}
+											},
+											"enableStaging": false
+										},
+										"inputs": [
+											{
+												"referenceName": "SBTCOM0002_pipeline01_dataset02",
+												"type": "DatasetReference",
+												"parameters": {
+													"dir": {
+														"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.sup_blob_name,'_work/',replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', ''))",
+														"type": "Expression"
+													}
+												}
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "SBTCOM0002_pipeline01_dataset04",
+												"type": "DatasetReference",
+												"parameters": {
+													"dir": {
+														"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.sup_blob_name,'/',replace(replace(base64ToString(item()['$content']) ,'<Name>' ,''), '</Name>', ''))",
+														"type": "Expression"
+													}
+												}
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"name": "SBTCOM0002-pipeline01-delete01",
+				"description": "取込workフォルダを削除するアクティビティ",
+				"type": "Delete",
+				"dependsOn": [
+					{
+						"activity": "SBTCOM0002-pipeline01-forEach01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "SBTCOM0002_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.imp_blob_name,'_work')",
+								"type": "Expression"
+							}
+						}
+					},
+					"enableLogging": false,
+					"storeSettings": {
+						"type": "AzureBlobStorageReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					}
+				}
+			},
+			{
+				"name": "SBTCOM0002-pipeline01-delete02",
+				"description": "提供workフォルダを削除するアクティビティ",
+				"type": "Delete",
+				"dependsOn": [
+					{
+						"activity": "SBTCOM0002-pipeline01-forEach02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "SBTCOM0002_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@concat(formatDateTime(utcNow(),'yyyyMMdd'),'/',pipeline().parameters.sup_blob_name,'_work')",
+								"type": "Expression"
+							}
+						}
+					},
+					"enableLogging": false,
+					"storeSettings": {
+						"type": "AzureBlobStorageReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.05:00:00"
+			}
+		},
+		"parameters": {
+			"imp_blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev01"
+			},
+			"sup_blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev02"
+			}
+		},
+		"annotations": []
+	}
+}

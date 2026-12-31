@@ -1,0 +1,25 @@
+{
+	"name": "SBTIMP0204-pipeline01-trigger01",
+	"properties": {
+		"description": "データ交換基盤取込パイプラインを起動するためのスケジュールトリガー",
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "SBTIMP0204-pipeline01",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Day",
+				"interval": 1,
+				"startTime": "2026-08-21T19:00:00",
+				"timeZone": "Tokyo Standard Time"
+			}
+		}
+	}
+}

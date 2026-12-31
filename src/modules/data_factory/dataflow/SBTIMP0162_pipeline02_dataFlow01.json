@@ -1,0 +1,62 @@
+{
+	"name": "SBTIMP0162_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0162_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0162Pipeline02DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0162_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0162Pipeline02DataFlow01Sink01",
+					"description": "取込側基軸ファイルを出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0162Pipeline02DataFlow01DerivedColumn01",
+					"description": "カラム中の改行コード変更"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(output(",
+				"          u_grouping_name as string,",
+				"          u_representative_company_name as string,",
+				"          u_representative_company_customer_cd as string,",
+				"          u_supervising_bu_name as string,",
+				"          u_management_unit_cd_supervising_bu as string,",
+				"          u_supervising_division_name as string,",
+				"          u_grouping_cd as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0162Pipeline02DataFlow01Source01",
+				"SBTIMP0162Pipeline02DataFlow01Source01 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n', '\\\\r\\\\n'), '\\n', '\\\\n'))) ~> SBTIMP0162Pipeline02DataFlow01DerivedColumn01",
+				"SBTIMP0162Pipeline02DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"u_grouping_name\",\",u_representative_company_name\",\",u_representative_company_customer_cd\",\",u_supervising_bu_name\",\",u_management_unit_cd_supervising_bu\",\",u_supervising_division_name\",\",u_grouping_cd\"))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0162Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

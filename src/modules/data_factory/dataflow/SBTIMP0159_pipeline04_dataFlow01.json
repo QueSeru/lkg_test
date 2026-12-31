@@ -1,0 +1,81 @@
+{
+	"name": "SBTIMP0159_pipeline04_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0159_pipeline04_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0159Pipeline04DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0159_pipeline04_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0159Pipeline04DataFlow01Sink01",
+					"description": "取込側の基軸ファイルを出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0159Pipeline04DataFlow01DerivedColumn01",
+					"description": "クラム中の改行コード変更"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(output(",
+				"          x_config_yymm as string,",
+				"          x_form_stat as string,",
+				"          x_form_no as string,",
+				"          x_path_dept_cd as string,",
+				"          x_guar_prty_cd as string,",
+				"          x_grntr_cd as string,",
+				"          x_guar_crncy as string,",
+				"          x_l_mn_es_gr_amt_s_y as string,",
+				"          x_l_mn_es_gr_amt_s_f as string,",
+				"          x_ots_amt_cnf_crn_ym as string,",
+				"          x_l_mn_conf_amt_s_y as string,",
+				"          x_l_mn_conf_amt_s_f as string,",
+				"          x_rollover_clause as string,",
+				"          x_valid_date as string,",
+				"          x_expiration_date as string,",
+				"          x_max_guar_amt as string,",
+				"          x_max_guar_amt_y as string,",
+				"          x_guar_clf as string,",
+				"          x_guar_debt as string,",
+				"          x_differ_calc_subjct as string,",
+				"          x_ext_risk_share as string,",
+				"          x_cr_emergency_risk as string,",
+				"          x_int_risk_share_per as string,",
+				"          x_risk_no as string,",
+				"          x_path_dept_cd_sh as string,",
+				"          x_ext_risk_share_per as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0159Pipeline04DataFlow01Source01",
+				"SBTIMP0159Pipeline04DataFlow01Source01 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n','\\\\r\\\\n'),'\\r','\\\\r'))) ~> SBTIMP0159Pipeline04DataFlow01DerivedColumn01",
+				"SBTIMP0159Pipeline04DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"x_config_yymm,\",\"x_form_stat,\",\"x_form_no,\",\"x_path_dept_cd,\",\"x_guar_prty_cd,\",\"x_grntr_cd,\",\"x_guar_crncy,\",\"x_l_mn_es_gr_amt_s_y,\",\"x_l_mn_es_gr_amt_s_f,\",\"x_ots_amt_cnf_crn_ym,\",\"x_l_mn_conf_amt_s_y,\",\"x_l_mn_conf_amt_s_f,\",\"x_rollover_clause,\",\"x_valid_date,\",\"x_expiration_date,\",\"x_max_guar_amt,\",\"x_max_guar_amt_y,\",\"x_guar_clf,\",\"x_guar_debt,\",\"x_differ_calc_subjct,\",\"x_ext_risk_share,\",\"x_cr_emergency_risk,\",\"x_int_risk_share_per,\",\"x_risk_no,\",\"x_path_dept_cd_sh,\",\"x_ext_risk_share_per\"))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0159Pipeline04DataFlow01Sink01"
+			]
+		}
+	}
+}

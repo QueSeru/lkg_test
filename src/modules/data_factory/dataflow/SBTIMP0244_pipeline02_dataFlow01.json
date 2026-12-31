@@ -1,0 +1,53 @@
+{
+	"name": "SBTIMP0244_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0244_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0244Pipeline02DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0244_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0244Pipeline02DataFlow01Sink01",
+					"description": "取込側の基軸ファイルを出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0244Pipeline02DataFlow01DerivedColumn01",
+					"description": "カラム中の改行コード変更"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0244Pipeline02DataFlow01Source01",
+				"SBTIMP0244Pipeline02DataFlow01Source01 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n','\\\\r\\\\n'),'\\n','\\\\n'))) ~> SBTIMP0244Pipeline02DataFlow01DerivedColumn01",
+				"SBTIMP0244Pipeline02DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat('\"u_company_name\"',',\"u_update_date_year_month_date\"',',\"u_company_cd\"',',\"u_customer_cd\"',',\"u_jp_company_abbreviation \"',',\"u_ja_abbreviation_of_business_partner\"',',\"u_en_company_abbreviation\"',',\"u_en_abbreviation_of_business_partner\"',',\"u_country\"',',\"u_postal_cd\"',',\"u_en_head_office_address\"',',\"u_jp_head_office_address\"',',\"u_jp_business_contents\"',',\"u_en_business_contents\"',',\"u_business_transactions_for_disclosure\"',',\"u_established_date\"',',\"u_mbk_investment_date\"',',\"u_currency_of_capital\"',',\"u_currency\"',',\"u_jp_ceo_president_name\"',',\"u_en_ceo_president_name\"',',\"u_joint_investment_bu\"',',\"u_joint_investment_bu_address_cd\"',',\"u_no_joint_investment_bu\"',',\"u_supervising_bu\"',',\"u_supervising_bu_address_cd\"',',\"u_supervising_division\"',',\"u_supervising_division_address_cd\"',',\"u_supervising_department\"',',\"u_supervising_department_address_cd\"',',\"u_no_supervising_department\"',',\"u_investment_status\"',',\"u_investment_status_cd\"',',\"u_deemed_subsidiary_deemed_associated_company\"',',\"u_npo_flg\"',',\"u_reasons_for_designating_deemed_affiliated_companies\"',',\"u_deemed_affiliated_company_notes\"',',\"u_company_type\"',',\"u_company_type_cd\"',',\"u_account_closing_period_month\"',',\"u_company_url\"',',\"u_jp_company_url\"',',\"u_jp_company_url_for_disclosure\"',',\"u_en_company_url_for_disclosure\"',',\"u_investment_book_value\"',',\"u_telephone_no\"',',\"u_jp_main_bank\"',',\"u_en_main_bank\"',',\"u_jp_main_supplier\"',',\"u_en_main_supplier\"',',\"u_jp_main_customer\"',',\"u_en_main_customer\"',',\"u_auditor_classification\"',',\"u_auditor_classification_cd\"',',\"u_jp_auditor_name\"',',\"u_en_auditor_name\"',',\"u_type_of_industry_cd_sub\"',',\"u_type_of_industry_cd_major\"',',\"u_jp_cfo_chief_accountant_name\"',',\"u_en_cfo_chief_accountant_name\"',',\"u_country_of_risk_management  \"',',\"u_important_investment_destination\"',',\"u_competitor_and_similar_company_1\"',',\"u_competitor_and_similar_company_2\"',',\"u_competitor_and_similar_company_3\"',',\"u_competitor_and_similar_company_4\"',',\"u_competitor_and_similar_company_5\"',',\"u_ringi_approval_number_1\"',',\"u_ringi_approval_number_2\"',',\"u_ringi_approval_number_3\"',',\"u_purpose_target_at_the_investment\"',',\"u_comparison_with_business_plan_in_ringi\"',',\"u_long_term_strategy_hypothesis_competency\"',',\"u_spc\"',',\"u_mbk_rating\"',',\"u_current_company_type_adjustment_mark\"',',\"u_management_unit_cd\"',',\"u_consolidated_voting_right_share\"',',\"u_en_company_name\"',',\"u_jp_company_name\"',',\"u_actual_liquidation_approval_no\"',',\"u_forecast_liquidation_approval_no\"',',\"u_plan_liquidation_approval_no\"',',\"u_overseas_trading_subsidiary\"',',\"u_supervisory_division_authority_group\"',',\"u_our_consolidated_voting_rights_ratio\"',',\"u_unaffiliated_company\"',',\"u_listed_mark\"',',\"u_performance_info_csi_flg\"',',\"u_inflation_country_location_classification\"',',\"u_csi_flg\"'))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0244Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

@@ -1,0 +1,423 @@
+{
+	"name": "SBTSUP0059-pipeline02",
+	"properties": {
+		"description": "提供側変換パイプライン",
+		"activities": [
+			{
+				"name": "SBTSUP0059-pipeline02-web01",
+				"description": "削除情報ファイル内容を取得するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0059-pipeline02-copy02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"headers": {
+						"x-ms-version": "2024-11-04"
+					},
+					"url": {
+						"value": "@concat(\n'https://',pipeline().parameters.del_file_blob_name,'.blob.core.windows.net/',\nreplace(pipeline().parameters.core_dir,'mitscontainer01/core','anbowfcontainer01/tmp'),\n'_DEL/DEL_INFO'\n)",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTSUP0059-pipeline02-web02",
+				"description": "削除情報ファイルに提供ファイルの情報を設定するアクティビティ",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0059-pipeline02-web01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "PUT",
+					"headers": {
+						"x-ms-version": "2024-11-04",
+						"x-ms-blob-type": "BlockBlob",
+						"x-ms-meta-tmp": {
+							"value": "@activity('SBTSUP0059-pipeline02-web01').output.ADFWebActivityResponseHeaders['x-ms-meta-tmp']",
+							"type": "Expression"
+						}
+					},
+					"url": {
+						"value": "@concat(\n'https://',pipeline().parameters.del_file_blob_name,'.blob.core.windows.net/',\nreplace(pipeline().parameters.core_dir,'mitscontainer01/core','anbowfcontainer01/tmp'),\n'_DEL/DEL_INFO'\n)",
+						"type": "Expression"
+					},
+					"connectVia": {
+						"referenceName": "AutoResolveIntegrationRuntime",
+						"type": "IntegrationRuntimeReference"
+					},
+					"body": {
+						"value": "@concat(\nactivity('SBTSUP0059-pipeline02-web01').output.Response,\ndecodeUriComponent('%0D%0A'),\n'sup:',pipeline().parameters.core_dir,'/',pipeline().parameters.core_file_name,\ndecodeUriComponent('%0D%0A'),\n'sup:mitscontainer01/',pipeline().parameters.sup_dir,'/',concat(substring(pipeline().parameters.sup_new_file_name,0,lastIndexOf(pipeline().parameters.sup_new_file_name,'.') ),substring(pipeline().parameters.core_file_name,sub(length(pipeline().parameters.core_file_name),22),18 ) ,substring(pipeline().parameters.sup_new_file_name,lastIndexOf(pipeline().parameters.sup_new_file_name,'.'),sub(length(pipeline().parameters.sup_new_file_name),lastIndexOf(pipeline().parameters.sup_new_file_name,'.')) )),\ndecodeUriComponent('%0D%0A'),\n'sup:mitscontainer01/',pipeline().parameters.sup_new_dir,'/',pipeline().parameters.sup_new_file_name\n)",
+						"type": "Expression"
+					},
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://storage.azure.com/"
+					}
+				}
+			},
+			{
+				"name": "SBTSUP0059-pipeline02-azureFunction01",
+				"description": "データ交換基盤上の可変長ファイルを固定長ファイルに変換するためのアクティビティ",
+				"type": "AzureFunctionActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"functionName": "convert_csv_to_fixed_length",
+					"body": {
+						"value": "@pipeline().parameters.column_widths",
+						"type": "Expression"
+					},
+					"headers": {
+						"account_name": {
+							"value": "@pipeline().parameters.blob_name",
+							"type": "Expression"
+						},
+						"source_file_dir": {
+							"value": "@pipeline().parameters.core_dir",
+							"type": "Expression"
+						},
+						"source_file_name": {
+							"value": "@pipeline().parameters.core_file_name",
+							"type": "Expression"
+						},
+						"work_file_dir": {
+							"value": "@pipeline().parameters.work_file_dir",
+							"type": "Expression"
+						},
+						"work_file_name": {
+							"value": "@pipeline().parameters.work_file_name",
+							"type": "Expression"
+						},
+						"work_file_encoding": {
+							"value": "@pipeline().parameters.sup_file_encoding",
+							"type": "Expression"
+						}
+					},
+					"method": "POST"
+				},
+				"linkedServiceName": {
+					"referenceName": "SCP_1_ADFLinkedServices_Functions001_Dev",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "SBTSUP0059-pipeline02-copy01",
+				"description": "固定長WKファイルを提供ファイル(old)領域に格納するアクティビティ",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0059-pipeline02-azureFunction01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTSUP0059_pipeline02_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": "@pipeline().parameters.work_file_dir",
+							"file_name": "@pipeline().parameters.work_file_name",
+							"file_encoding": "@pipeline().parameters.sup_file_encoding",
+							"file_first_row_header": "@pipeline().parameters.sup_file_first_row_header",
+							"file_column_delimiter": "@pipeline().parameters.file_column_delimiter"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTSUP0059_pipeline02_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": "@pipeline().parameters.sup_dir",
+							"file_name": {
+								"value": "@concat(substring(pipeline().parameters.sup_new_file_name,0,lastIndexOf(pipeline().parameters.sup_new_file_name,'.') ),substring(pipeline().parameters.core_file_name,sub(length(pipeline().parameters.core_file_name),22),18 ) ,substring(pipeline().parameters.sup_new_file_name,lastIndexOf(pipeline().parameters.sup_new_file_name,'.'),sub(length(pipeline().parameters.sup_new_file_name),lastIndexOf(pipeline().parameters.sup_new_file_name,'.')) ))",
+								"type": "Expression"
+							},
+							"file_encoding": "@pipeline().parameters.sup_file_encoding",
+							"file_first_row_header": "@pipeline().parameters.sup_file_first_row_header",
+							"file_column_delimiter": "@pipeline().parameters.file_column_delimiter"
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTSUP0059-pipeline02-copy02",
+				"description": "固定長WKファイルを提供ファイル(new)領域に格納するアクティビティ",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0059-pipeline02-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTSUP0059_pipeline02_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": "@pipeline().parameters.work_file_dir",
+							"file_name": "@pipeline().parameters.work_file_name",
+							"file_encoding": "@pipeline().parameters.sup_file_encoding",
+							"file_first_row_header": "@pipeline().parameters.sup_file_first_row_header",
+							"file_column_delimiter": "@pipeline().parameters.file_column_delimiter"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTSUP0059_pipeline02_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": "@pipeline().parameters.sup_new_dir",
+							"file_name": "@pipeline().parameters.sup_new_file_name",
+							"file_encoding": "@pipeline().parameters.sup_file_encoding",
+							"file_first_row_header": "@pipeline().parameters.sup_file_first_row_header",
+							"file_column_delimiter": "@pipeline().parameters.file_column_delimiter"
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTSUP0059-pipeline02-delete01",
+				"description": "固定長一時ファイルを削除するアクティビティ",
+				"type": "Delete",
+				"dependsOn": [
+					{
+						"activity": "SBTSUP0059-pipeline02-web02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "SBTSUP0059_pipeline02_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.work_file_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.work_file_name",
+								"type": "Expression"
+							}
+						}
+					},
+					"enableLogging": false,
+					"storeSettings": {
+						"type": "AzureBlobStorageReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"core_dir": {
+				"type": "string"
+			},
+			"core_file_name": {
+				"type": "string"
+			},
+			"sup_dir": {
+				"type": "string",
+				"defaultValue": "sup/x_mkilm_anbo_tb_ifout_mits_concerned_party_info/old"
+			},
+			"sup_file_name": {
+				"type": "string"
+			},
+			"sup_new_dir": {
+				"type": "string",
+				"defaultValue": "sup/x_mkilm_anbo_tb_ifout_mits_concerned_party_info/new"
+			},
+			"sup_new_file_name": {
+				"type": "string",
+				"defaultValue": "WFLM0004.PAS"
+			},
+			"sup_file_first_row_header": {
+				"type": "bool",
+				"defaultValue": false
+			},
+			"del_file_blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev01"
+			},
+			"blob_name": {
+				"type": "string",
+				"defaultValue": "scpblobdev02"
+			},
+			"column_widths": {
+				"type": "string",
+				"defaultValue": {
+					"column_widths": [
+						6,
+						100,
+						30,
+						100
+					]
+				}
+			},
+			"work_file_dir": {
+				"type": "string",
+				"defaultValue": "sup/x_mkilm_anbo_tb_ifout_mits_concerned_party_info"
+			},
+			"work_file_name": {
+				"type": "string",
+				"defaultValue": "WFLM0004_wk.PAS"
+			},
+			"sup_file_encoding": {
+				"type": "string",
+				"defaultValue": "SHIFT-JIS"
+			},
+			"file_column_delimiter": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "SUP/mits"
+		},
+		"annotations": []
+	}
+}

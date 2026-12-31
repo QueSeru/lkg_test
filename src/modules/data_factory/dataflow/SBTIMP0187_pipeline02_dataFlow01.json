@@ -1,0 +1,93 @@
+{
+	"name": "SBTIMP0187_pipeline02_dataFlow01",
+	"properties": {
+		"description": "SBTIMP00XXPipeline02DataFlow01Source01",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0187_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0187Pipeline02DataFlow01Source01",
+					"description": "表示値一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0187_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0187Pipeline02DataFlow01Sink01",
+					"description": "取込側の基軸テーブルを出力"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0187Pipeline02DataFlow01DerivedColumn01",
+					"description": "カラム中の改行コード変更"
+				},
+				{
+					"name": "SBTIMP0187Pipeline02DataFlow01DerivedColumn02",
+					"description": "カラム中のデータタイプ変更"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     table_schema as string,",
+				"     imp_table_name as string",
+				"}",
+				"source(output(",
+				"          number as string,",
+				"          u_ringi_item_code as string,",
+				"          categroy as string,",
+				"          u_contents as string,",
+				"          u_second_contents as string,",
+				"          u_name_of_ringi_item_jp as string,",
+				"          u_name_of_ringi_item_en as string,",
+				"          active as string,",
+				"          u_merger_filing as string,",
+				"          u_large_shareholding_reporting_system as string,",
+				"          u_effective_ringi_approval_period as string,",
+				"          u_effective_ringi_approval_period_from as string,",
+				"          u_effective_ringi_approval_period_to as string,",
+				"          u_evergreen_clause as string,",
+				"          u_notification_deadline as string,",
+				"          u_legacy_project as string,",
+				"          sys_id as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0187Pipeline02DataFlow01Source01",
+				"SBTIMP0187Pipeline02DataFlow01Source01 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n', '\\\\r\\\\n'), '\\n', '\\\\n'))) ~> SBTIMP0187Pipeline02DataFlow01DerivedColumn01",
+				"SBTIMP0187Pipeline02DataFlow01DerivedColumn01 derive(active = toBoolean(active),",
+				"          u_merger_filing = toBoolean(u_merger_filing),",
+				"          u_large_shareholding_reporting_system = toBoolean(u_large_shareholding_reporting_system),",
+				"          u_effective_ringi_approval_period = toBoolean(u_effective_ringi_approval_period),",
+				"          u_effective_ringi_approval_period_from = toBoolean(u_effective_ringi_approval_period_from),",
+				"          u_effective_ringi_approval_period_to = toBoolean(u_effective_ringi_approval_period_to),",
+				"          u_evergreen_clause = toBoolean(u_evergreen_clause),",
+				"          u_notification_deadline = toBoolean(u_notification_deadline),",
+				"          u_legacy_project = toBoolean(u_legacy_project)) ~> SBTIMP0187Pipeline02DataFlow01DerivedColumn02",
+				"SBTIMP0187Pipeline02DataFlow01DerivedColumn02 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     truncate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"number,\",\"u_contents,\",\"u_second_contents,\", \"u_name_of_ringi_item_jp,\",\"u_name_of_ringi_item_en,\",\"active,\",\"u_merger_filing,\",\"u_large_shareholding_reporting_system,\",\"u_effective_ringi_approval_period,\",\"u_effective_ringi_approval_period_from,\",\"u_effective_ringi_approval_period_to,\",\"u_evergreen_clause,\",\"u_notification_deadline,\",\"u_legacy_project\"))),",
+				"     saveOrder: 1,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     partitionBy('hash', 1)) ~> SBTIMP0187Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}
