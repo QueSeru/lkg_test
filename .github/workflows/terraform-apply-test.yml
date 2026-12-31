@@ -415,6 +415,7 @@ jobs:
                  -U "$ADMIN_NAME" \
                  -P "$ADMIN_PASSWORD" \
                  -i "src/modules/tables/${table}.sql" \
+                 -l 30 \
                  -C \
                  -b \
                  -r 1  
