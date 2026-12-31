@@ -1,4 +1,4 @@
-/****** Object:  Table [dbo].[imp_fx_currency]    Script Date: 2026/11/06 15:10:55 ******/
+/****** Object:  Table [dbo].[imp_fx_currency]    Script Date: 2026/11/06 15:10:55  ******/
 IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[imp_fx_currency]') AND type in (N'U'))
 DROP TABLE [dbo].[imp_fx_currency]
 GO
