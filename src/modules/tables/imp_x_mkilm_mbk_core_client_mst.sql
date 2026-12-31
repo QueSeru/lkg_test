@@ -1,4 +1,4 @@
-/****** Object:  Table [dbo].[imp_x_mkilm_mbk_core_client_mst]    Script Date: 2026/11/06 15:11:23 ******/
+/****** Object:  Table [dbo].[imp_x_mkilm_mbk_core_client_mst]    Script Date: 2026/11/06 15:11:23  ******/
 IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[imp_x_mkilm_mbk_core_client_mst]') AND type in (N'U'))
 DROP TABLE [dbo].[imp_x_mkilm_mbk_core_client_mst]
 GO
