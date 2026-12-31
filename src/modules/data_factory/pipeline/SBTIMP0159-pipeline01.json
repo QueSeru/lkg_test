@@ -1,0 +1,2213 @@
+{
+	"name": "SBTIMP0159-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0159-pipeline01-ifCondition01",
+				"description": "ServiceNowからテーブル件数確認",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0159-pipeline01-copy04",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@not(equals(activity('SBTIMP0159-pipeline01-copy04').output.rowsRead, 0))",
+						"type": "Expression"
+					},
+					"ifTrueActivities": [
+						{
+							"name": "SBTIMP0159-pipeline01-copy01",
+							"description": "ServiceNowのでーたを一時ファイルとして取込むアクティビティ",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 1,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "ParquetSource",
+									"storeSettings": {
+										"type": "AzureBlobStorageReadSettings",
+										"recursive": true,
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "ParquetReadSettings"
+									}
+								},
+								"sink": {
+									"type": "ParquetSink",
+									"storeSettings": {
+										"type": "AzureBlobStorageWriteSettings"
+									},
+									"formatSettings": {
+										"type": "ParquetWriteSettings"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "x_cust_idty_cd"
+											},
+											"sink": {
+												"name": "x_cust_idty_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_config_yymm"
+											},
+											"sink": {
+												"name": "x_config_yymm"
+											}
+										},
+										{
+											"source": {
+												"name": "x_form_no"
+											},
+											"sink": {
+												"name": "x_form_no"
+											}
+										},
+										{
+											"source": {
+												"name": "x_risk_no"
+											},
+											"sink": {
+												"name": "x_risk_no"
+											}
+										},
+										{
+											"source": {
+												"name": "x_fst_blnc_cnrl_flag"
+											},
+											"sink": {
+												"name": "x_fst_blnc_cnrl_flag"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_crncy"
+											},
+											"sink": {
+												"name": "x_guar_crncy"
+											}
+										},
+										{
+											"source": {
+												"name": "x_form_stat"
+											},
+											"sink": {
+												"name": "x_form_stat"
+											}
+										},
+										{
+											"source": {
+												"name": "x_issuer_dept_cd"
+											},
+											"sink": {
+												"name": "x_issuer_dept_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_prty_cd"
+											},
+											"sink": {
+												"name": "x_guar_prty_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_grntr_cd"
+											},
+											"sink": {
+												"name": "x_grntr_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mon_est_gr_amt_y"
+											},
+											"sink": {
+												"name": "x_l_mon_est_gr_amt_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mon_est_gr_amt_f"
+											},
+											"sink": {
+												"name": "x_l_mon_est_gr_amt_f"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ots_amt_cnf_crn_ym"
+											},
+											"sink": {
+												"name": "x_ots_amt_cnf_crn_ym"
+											}
+										},
+										{
+											"source": {
+												"name": "x_confed_amt_y"
+											},
+											"sink": {
+												"name": "x_confed_amt_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_confed_amt_f"
+											},
+											"sink": {
+												"name": "x_confed_amt_f"
+											}
+										},
+										{
+											"source": {
+												"name": "x_rollover_clause"
+											},
+											"sink": {
+												"name": "x_rollover_clause"
+											}
+										},
+										{
+											"source": {
+												"name": "x_valid_date"
+											},
+											"sink": {
+												"name": "x_valid_date"
+											}
+										},
+										{
+											"source": {
+												"name": "x_expiration_date",
+												"type": "String"
+											},
+											"sink": {
+												"name": "x_expiration_date"
+											}
+										},
+										{
+											"source": {
+												"name": "x_max_guar_amt"
+											},
+											"sink": {
+												"name": "x_max_guar_amt"
+											}
+										},
+										{
+											"source": {
+												"name": "x_max_guar_amt_y"
+											},
+											"sink": {
+												"name": "x_max_guar_amt_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_clf"
+											},
+											"sink": {
+												"name": "x_guar_clf"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_debt"
+											},
+											"sink": {
+												"name": "x_guar_debt"
+											}
+										},
+										{
+											"source": {
+												"name": "x_differ_calc_subjct"
+											},
+											"sink": {
+												"name": "x_differ_calc_subjct"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ext_risk_share"
+											},
+											"sink": {
+												"name": "x_ext_risk_share"
+											}
+										},
+										{
+											"source": {
+												"name": "x_cr_emergency_risk"
+											},
+											"sink": {
+												"name": "x_cr_emergency_risk"
+											}
+										},
+										{
+											"source": {
+												"name": "x_int_risk_share_per"
+											},
+											"sink": {
+												"name": "x_int_risk_share_per"
+											}
+										},
+										{
+											"source": {
+												"name": "x_shr_dept_cd"
+											},
+											"sink": {
+												"name": "x_shr_dept_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ext_risk_share_per"
+											},
+											"sink": {
+												"name": "x_ext_risk_share_per"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mn_es_gr_amt_s_y"
+											},
+											"sink": {
+												"name": "x_l_mn_es_gr_amt_s_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mn_es_gr_amt_s_f"
+											},
+											"sink": {
+												"name": "x_l_mn_es_gr_amt_s_f"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mn_conf_amt_s_y"
+											},
+											"sink": {
+												"name": "x_l_mn_conf_amt_s_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mn_conf_amt_s_f"
+											},
+											"sink": {
+												"name": "x_l_mn_conf_amt_s_f"
+											}
+										},
+										{
+											"source": {
+												"name": "x_cust_discriminant"
+											},
+											"sink": {
+												"name": "x_cust_discriminant"
+											}
+										},
+										{
+											"source": {
+												"name": "x_criterial_date"
+											},
+											"sink": {
+												"name": "x_criterial_date"
+											}
+										},
+										{
+											"source": {
+												"name": "x_prnt_guar_prty_cd"
+											},
+											"sink": {
+												"name": "x_prnt_guar_prty_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_prnt_guar_cd"
+											},
+											"sink": {
+												"name": "x_prnt_guar_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_path_dept_cd"
+											},
+											"sink": {
+												"name": "x_path_dept_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_switch_tran_clf"
+											},
+											"sink": {
+												"name": "x_switch_tran_clf"
+											}
+										},
+										{
+											"source": {
+												"name": "x_wide_area_clf"
+											},
+											"sink": {
+												"name": "x_wide_area_clf"
+											}
+										},
+										{
+											"source": {
+												"name": "x_path_dept_cd_sh"
+											},
+											"sink": {
+												"name": "x_path_dept_cd_sh"
+											}
+										},
+										{
+											"source": {
+												"name": "x_switch_tran_clf_sh"
+											},
+											"sink": {
+												"name": "x_switch_tran_clf_sh"
+											}
+										},
+										{
+											"source": {
+												"name": "x_wide_area_clf_sh"
+											},
+											"sink": {
+												"name": "x_wide_area_clf_sh"
+											}
+										},
+										{
+											"source": {
+												"name": "x_form_type"
+											},
+											"sink": {
+												"name": "x_form_type"
+											}
+										}
+									],
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "SBTIMP0159_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@concat(pipeline().parameters.tmp_dir_PRISM, '_WORK')",
+											"type": "Expression"
+										},
+										"file_name": {
+											"value": "@concat(pipeline().parameters.sn_table_name,'_PRISM')",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "SBTIMP0159_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@pipeline().parameters.tmp_dir_PRISM",
+											"type": "Expression"
+										},
+										"file_name": {
+											"value": "@pipeline().parameters.sn_table_name",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "SBTIMP0159-pipeline01-ifCondition02",
+				"description": "下記条件に満たす場合True,それ以外の場合False\n・ServiceNowからテーブル取得件数が0じゃないの場合",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0159-pipeline01-copy05",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@not(equals(activity('SBTIMP0159-pipeline01-copy05').output.rowsRead, 0))",
+						"type": "Expression"
+					},
+					"ifTrueActivities": [
+						{
+							"name": "SBTIMP0159-pipeline01-copy02",
+							"description": "ServiceNowのでーたを一時ファイルとして取込むアクティビティ",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 1,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "ParquetSource",
+									"storeSettings": {
+										"type": "AzureBlobStorageReadSettings",
+										"recursive": true,
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "ParquetReadSettings"
+									}
+								},
+								"sink": {
+									"type": "ParquetSink",
+									"storeSettings": {
+										"type": "AzureBlobStorageWriteSettings"
+									},
+									"formatSettings": {
+										"type": "ParquetWriteSettings"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "x_config_yymm"
+											},
+											"sink": {
+												"name": "x_config_yymm"
+											}
+										},
+										{
+											"source": {
+												"name": "x_form_stat"
+											},
+											"sink": {
+												"name": "x_form_stat"
+											}
+										},
+										{
+											"source": {
+												"name": "x_form_no"
+											},
+											"sink": {
+												"name": "x_form_no"
+											}
+										},
+										{
+											"source": {
+												"name": "x_path_dept_cd"
+											},
+											"sink": {
+												"name": "x_path_dept_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_prty_cd"
+											},
+											"sink": {
+												"name": "x_guar_prty_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_grntr_cd"
+											},
+											"sink": {
+												"name": "x_grntr_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_crncy"
+											},
+											"sink": {
+												"name": "x_guar_crncy"
+											}
+										},
+										{
+											"source": {
+												"name": "x_confed_amt_y"
+											},
+											"sink": {
+												"name": "x_confed_amt_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_confed_amt_f"
+											},
+											"sink": {
+												"name": "x_confed_amt_f"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ots_amt_cnf_crn_ym"
+											},
+											"sink": {
+												"name": "x_ots_amt_cnf_crn_ym"
+											}
+										},
+										{
+											"source": {
+												"name": "x_rollover_clause"
+											},
+											"sink": {
+												"name": "x_rollover_clause"
+											}
+										},
+										{
+											"source": {
+												"name": "x_valid_date"
+											},
+											"sink": {
+												"name": "x_valid_date"
+											}
+										},
+										{
+											"source": {
+												"name": "x_expiration_date",
+												"type": "String"
+											},
+											"sink": {
+												"name": "x_expiration_date"
+											}
+										},
+										{
+											"source": {
+												"name": "x_max_guar_amt"
+											},
+											"sink": {
+												"name": "x_max_guar_amt"
+											}
+										},
+										{
+											"source": {
+												"name": "x_max_guar_amt_y"
+											},
+											"sink": {
+												"name": "x_max_guar_amt_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_clf"
+											},
+											"sink": {
+												"name": "x_guar_clf"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_debt"
+											},
+											"sink": {
+												"name": "x_guar_debt"
+											}
+										},
+										{
+											"source": {
+												"name": "x_differ_calc_subjct"
+											},
+											"sink": {
+												"name": "x_differ_calc_subjct"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ext_risk_share"
+											},
+											"sink": {
+												"name": "x_ext_risk_share"
+											}
+										},
+										{
+											"source": {
+												"name": "x_cr_emergency_risk"
+											},
+											"sink": {
+												"name": "x_cr_emergency_risk"
+											}
+										},
+										{
+											"source": {
+												"name": "x_int_risk_share_per"
+											},
+											"sink": {
+												"name": "x_int_risk_share_per"
+											}
+										},
+										{
+											"source": {
+												"name": "x_risk_no"
+											},
+											"sink": {
+												"name": "x_risk_no"
+											}
+										},
+										{
+											"source": {
+												"name": "x_path_dept_cd_sh"
+											},
+											"sink": {
+												"name": "x_path_dept_cd_sh"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ext_risk_share_per"
+											},
+											"sink": {
+												"name": "x_ext_risk_share_per"
+											}
+										}
+									],
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "SBTIMP0159_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@concat(pipeline().parameters.tmp_dir_BRIDGE, '_WORK')",
+											"type": "Expression"
+										},
+										"file_name": {
+											"value": "@concat(pipeline().parameters.sn_table_name,'_BRIDGE')",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "SBTIMP0159_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@pipeline().parameters.tmp_dir_BRIDGE",
+											"type": "Expression"
+										},
+										"file_name": {
+											"value": "@pipeline().parameters.sn_table_name",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "SBTIMP0159-pipeline01-ifCondition03",
+				"description": "下記条件に満たす場合True,それ以外の場合False\n・ServiceNowからテーブル取得件数が0じゃないの場合",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0159-pipeline01-copy06",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@not(equals(activity('SBTIMP0159-pipeline01-copy06').output.rowsRead, 0))",
+						"type": "Expression"
+					},
+					"ifTrueActivities": [
+						{
+							"name": "SBTIMP0159-pipeline01-copy03",
+							"description": "ServiceNowのデータを一時ファイルとして取込むアクティビティ",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 1,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "ParquetSource",
+									"storeSettings": {
+										"type": "AzureBlobStorageReadSettings",
+										"recursive": true,
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "ParquetReadSettings"
+									}
+								},
+								"sink": {
+									"type": "ParquetSink",
+									"storeSettings": {
+										"type": "AzureBlobStorageWriteSettings"
+									},
+									"formatSettings": {
+										"type": "ParquetWriteSettings"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "x_config_yymm"
+											},
+											"sink": {
+												"name": "x_config_yymm"
+											}
+										},
+										{
+											"source": {
+												"name": "x_form_stat"
+											},
+											"sink": {
+												"name": "x_form_stat"
+											}
+										},
+										{
+											"source": {
+												"name": "x_form_no"
+											},
+											"sink": {
+												"name": "x_form_no"
+											}
+										},
+										{
+											"source": {
+												"name": "x_path_dept_cd"
+											},
+											"sink": {
+												"name": "x_path_dept_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_prty_cd"
+											},
+											"sink": {
+												"name": "x_guar_prty_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_grntr_cd"
+											},
+											"sink": {
+												"name": "x_grntr_cd"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_crncy"
+											},
+											"sink": {
+												"name": "x_guar_crncy"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mn_es_gr_amt_s_y"
+											},
+											"sink": {
+												"name": "x_l_mn_es_gr_amt_s_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mn_es_gr_amt_s_f"
+											},
+											"sink": {
+												"name": "x_l_mn_es_gr_amt_s_f"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ots_amt_cnf_crn_ym"
+											},
+											"sink": {
+												"name": "x_ots_amt_cnf_crn_ym"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mn_conf_amt_s_y"
+											},
+											"sink": {
+												"name": "x_l_mn_conf_amt_s_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_l_mn_conf_amt_s_f"
+											},
+											"sink": {
+												"name": "x_l_mn_conf_amt_s_f"
+											}
+										},
+										{
+											"source": {
+												"name": "x_rollover_clause"
+											},
+											"sink": {
+												"name": "x_rollover_clause"
+											}
+										},
+										{
+											"source": {
+												"name": "x_valid_date"
+											},
+											"sink": {
+												"name": "x_valid_date"
+											}
+										},
+										{
+											"source": {
+												"name": "x_expiration_date",
+												"type": "String"
+											},
+											"sink": {
+												"name": "x_expiration_date"
+											}
+										},
+										{
+											"source": {
+												"name": "x_max_guar_amt"
+											},
+											"sink": {
+												"name": "x_max_guar_amt"
+											}
+										},
+										{
+											"source": {
+												"name": "x_max_guar_amt_y"
+											},
+											"sink": {
+												"name": "x_max_guar_amt_y"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_clf"
+											},
+											"sink": {
+												"name": "x_guar_clf"
+											}
+										},
+										{
+											"source": {
+												"name": "x_guar_debt"
+											},
+											"sink": {
+												"name": "x_guar_debt"
+											}
+										},
+										{
+											"source": {
+												"name": "x_differ_calc_subjct"
+											},
+											"sink": {
+												"name": "x_differ_calc_subjct"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ext_risk_share"
+											},
+											"sink": {
+												"name": "x_ext_risk_share"
+											}
+										},
+										{
+											"source": {
+												"name": "x_cr_emergency_risk"
+											},
+											"sink": {
+												"name": "x_cr_emergency_risk"
+											}
+										},
+										{
+											"source": {
+												"name": "x_int_risk_share_per"
+											},
+											"sink": {
+												"name": "x_int_risk_share_per"
+											}
+										},
+										{
+											"source": {
+												"name": "x_risk_no"
+											},
+											"sink": {
+												"name": "x_risk_no"
+											}
+										},
+										{
+											"source": {
+												"name": "x_path_dept_cd_sh"
+											},
+											"sink": {
+												"name": "x_path_dept_cd_sh"
+											}
+										},
+										{
+											"source": {
+												"name": "x_ext_risk_share_per"
+											},
+											"sink": {
+												"name": "x_ext_risk_share_per"
+											}
+										}
+									],
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "SBTIMP0159_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@concat(pipeline().parameters.tmp_dir_INTSTG, '_WORK')",
+											"type": "Expression"
+										},
+										"file_name": {
+											"value": "@concat(pipeline().parameters.sn_table_name,'_INTSTG')",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "SBTIMP0159_pipeline01_dataset02",
+									"type": "DatasetReference",
+									"parameters": {
+										"dir": {
+											"value": "@pipeline().parameters.tmp_dir_INTSTG",
+											"type": "Expression"
+										},
+										"file_name": {
+											"value": "@pipeline().parameters.sn_table_name",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "SBTIMP0159-pipeline01-copy04",
+				"description": "ServiceNowのでーたを一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "x_if_destination_clf"
+								},
+								{
+									"type": "Constant",
+									"value": "3"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "x_cust_idty_cd"
+								},
+								"sink": {
+									"name": "x_cust_idty_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_config_yymm"
+								},
+								"sink": {
+									"name": "x_config_yymm"
+								}
+							},
+							{
+								"source": {
+									"name": "x_form_no"
+								},
+								"sink": {
+									"name": "x_form_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_risk_no"
+								},
+								"sink": {
+									"name": "x_risk_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_fst_blnc_cnrl_flag"
+								},
+								"sink": {
+									"name": "x_fst_blnc_cnrl_flag"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_crncy"
+								},
+								"sink": {
+									"name": "x_guar_crncy"
+								}
+							},
+							{
+								"source": {
+									"name": "x_form_stat"
+								},
+								"sink": {
+									"name": "x_form_stat"
+								}
+							},
+							{
+								"source": {
+									"name": "x_issuer_dept_cd"
+								},
+								"sink": {
+									"name": "x_issuer_dept_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_prty_cd"
+								},
+								"sink": {
+									"name": "x_guar_prty_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_grntr_cd"
+								},
+								"sink": {
+									"name": "x_grntr_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mon_est_gr_amt_y"
+								},
+								"sink": {
+									"name": "x_l_mon_est_gr_amt_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mon_est_gr_amt_f"
+								},
+								"sink": {
+									"name": "x_l_mon_est_gr_amt_f"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ots_amt_cnf_crn_ym"
+								},
+								"sink": {
+									"name": "x_ots_amt_cnf_crn_ym"
+								}
+							},
+							{
+								"source": {
+									"name": "x_confed_amt_y"
+								},
+								"sink": {
+									"name": "x_confed_amt_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_confed_amt_f"
+								},
+								"sink": {
+									"name": "x_confed_amt_f"
+								}
+							},
+							{
+								"source": {
+									"name": "x_rollover_clause"
+								},
+								"sink": {
+									"name": "x_rollover_clause"
+								}
+							},
+							{
+								"source": {
+									"name": "x_valid_date"
+								},
+								"sink": {
+									"name": "x_valid_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_expiration_date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_expiration_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_max_guar_amt"
+								},
+								"sink": {
+									"name": "x_max_guar_amt"
+								}
+							},
+							{
+								"source": {
+									"name": "x_max_guar_amt_y"
+								},
+								"sink": {
+									"name": "x_max_guar_amt_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_clf"
+								},
+								"sink": {
+									"name": "x_guar_clf"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_debt"
+								},
+								"sink": {
+									"name": "x_guar_debt"
+								}
+							},
+							{
+								"source": {
+									"name": "x_differ_calc_subjct"
+								},
+								"sink": {
+									"name": "x_differ_calc_subjct"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ext_risk_share"
+								},
+								"sink": {
+									"name": "x_ext_risk_share"
+								}
+							},
+							{
+								"source": {
+									"name": "x_cr_emergency_risk"
+								},
+								"sink": {
+									"name": "x_cr_emergency_risk"
+								}
+							},
+							{
+								"source": {
+									"name": "x_int_risk_share_per"
+								},
+								"sink": {
+									"name": "x_int_risk_share_per"
+								}
+							},
+							{
+								"source": {
+									"name": "x_shr_dept_cd"
+								},
+								"sink": {
+									"name": "x_shr_dept_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ext_risk_share_per"
+								},
+								"sink": {
+									"name": "x_ext_risk_share_per"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mn_es_gr_amt_s_y"
+								},
+								"sink": {
+									"name": "x_l_mn_es_gr_amt_s_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mn_es_gr_amt_s_f"
+								},
+								"sink": {
+									"name": "x_l_mn_es_gr_amt_s_f"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mn_conf_amt_s_y"
+								},
+								"sink": {
+									"name": "x_l_mn_conf_amt_s_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mn_conf_amt_s_f"
+								},
+								"sink": {
+									"name": "x_l_mn_conf_amt_s_f"
+								}
+							},
+							{
+								"source": {
+									"name": "x_cust_discriminant"
+								},
+								"sink": {
+									"name": "x_cust_discriminant"
+								}
+							},
+							{
+								"source": {
+									"name": "x_criterial_date"
+								},
+								"sink": {
+									"name": "x_criterial_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_prnt_guar_prty_cd"
+								},
+								"sink": {
+									"name": "x_prnt_guar_prty_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_prnt_guar_cd"
+								},
+								"sink": {
+									"name": "x_prnt_guar_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_path_dept_cd"
+								},
+								"sink": {
+									"name": "x_path_dept_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_switch_tran_clf"
+								},
+								"sink": {
+									"name": "x_switch_tran_clf"
+								}
+							},
+							{
+								"source": {
+									"name": "x_wide_area_clf"
+								},
+								"sink": {
+									"name": "x_wide_area_clf"
+								}
+							},
+							{
+								"source": {
+									"name": "x_path_dept_cd_sh"
+								},
+								"sink": {
+									"name": "x_path_dept_cd_sh"
+								}
+							},
+							{
+								"source": {
+									"name": "x_switch_tran_clf_sh"
+								},
+								"sink": {
+									"name": "x_switch_tran_clf_sh"
+								}
+							},
+							{
+								"source": {
+									"name": "x_wide_area_clf_sh"
+								},
+								"sink": {
+									"name": "x_wide_area_clf_sh"
+								}
+							},
+							{
+								"source": {
+									"name": "x_form_type"
+								},
+								"sink": {
+									"name": "x_form_type"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0159_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0159_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@concat(pipeline().parameters.tmp_dir_PRISM, '_WORK')",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@concat(pipeline().parameters.sn_table_name,'_PRISM')",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0159-pipeline01-copy05",
+				"description": "ServiceNowのでーたを一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "x_if_destination_clf"
+								},
+								{
+									"type": "Constant",
+									"value": "1"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "x_config_yymm"
+								},
+								"sink": {
+									"name": "x_config_yymm"
+								}
+							},
+							{
+								"source": {
+									"name": "x_form_stat"
+								},
+								"sink": {
+									"name": "x_form_stat"
+								}
+							},
+							{
+								"source": {
+									"name": "x_form_no"
+								},
+								"sink": {
+									"name": "x_form_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_path_dept_cd"
+								},
+								"sink": {
+									"name": "x_path_dept_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_prty_cd"
+								},
+								"sink": {
+									"name": "x_guar_prty_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_grntr_cd"
+								},
+								"sink": {
+									"name": "x_grntr_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_crncy"
+								},
+								"sink": {
+									"name": "x_guar_crncy"
+								}
+							},
+							{
+								"source": {
+									"name": "x_confed_amt_y"
+								},
+								"sink": {
+									"name": "x_confed_amt_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_confed_amt_f"
+								},
+								"sink": {
+									"name": "x_confed_amt_f"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ots_amt_cnf_crn_ym"
+								},
+								"sink": {
+									"name": "x_ots_amt_cnf_crn_ym"
+								}
+							},
+							{
+								"source": {
+									"name": "x_rollover_clause"
+								},
+								"sink": {
+									"name": "x_rollover_clause"
+								}
+							},
+							{
+								"source": {
+									"name": "x_valid_date"
+								},
+								"sink": {
+									"name": "x_valid_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_expiration_date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_expiration_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_max_guar_amt"
+								},
+								"sink": {
+									"name": "x_max_guar_amt"
+								}
+							},
+							{
+								"source": {
+									"name": "x_max_guar_amt_y"
+								},
+								"sink": {
+									"name": "x_max_guar_amt_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_clf"
+								},
+								"sink": {
+									"name": "x_guar_clf"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_debt"
+								},
+								"sink": {
+									"name": "x_guar_debt"
+								}
+							},
+							{
+								"source": {
+									"name": "x_differ_calc_subjct"
+								},
+								"sink": {
+									"name": "x_differ_calc_subjct"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ext_risk_share"
+								},
+								"sink": {
+									"name": "x_ext_risk_share"
+								}
+							},
+							{
+								"source": {
+									"name": "x_cr_emergency_risk"
+								},
+								"sink": {
+									"name": "x_cr_emergency_risk"
+								}
+							},
+							{
+								"source": {
+									"name": "x_int_risk_share_per"
+								},
+								"sink": {
+									"name": "x_int_risk_share_per"
+								}
+							},
+							{
+								"source": {
+									"name": "x_risk_no"
+								},
+								"sink": {
+									"name": "x_risk_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_path_dept_cd_sh"
+								},
+								"sink": {
+									"name": "x_path_dept_cd_sh"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ext_risk_share_per"
+								},
+								"sink": {
+									"name": "x_ext_risk_share_per"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0159_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0159_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@concat(pipeline().parameters.tmp_dir_BRIDGE, '_WORK')",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@concat(pipeline().parameters.sn_table_name,'_BRIDGE')",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0159-pipeline01-copy06",
+				"description": "ServiceNowのデータを一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "x_if_destination_clf"
+								},
+								{
+									"type": "Constant",
+									"value": "2"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "x_config_yymm"
+								},
+								"sink": {
+									"name": "x_config_yymm"
+								}
+							},
+							{
+								"source": {
+									"name": "x_form_stat"
+								},
+								"sink": {
+									"name": "x_form_stat"
+								}
+							},
+							{
+								"source": {
+									"name": "x_form_no"
+								},
+								"sink": {
+									"name": "x_form_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_path_dept_cd"
+								},
+								"sink": {
+									"name": "x_path_dept_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_prty_cd"
+								},
+								"sink": {
+									"name": "x_guar_prty_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_grntr_cd"
+								},
+								"sink": {
+									"name": "x_grntr_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_crncy"
+								},
+								"sink": {
+									"name": "x_guar_crncy"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mn_es_gr_amt_s_y"
+								},
+								"sink": {
+									"name": "x_l_mn_es_gr_amt_s_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mn_es_gr_amt_s_f"
+								},
+								"sink": {
+									"name": "x_l_mn_es_gr_amt_s_f"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ots_amt_cnf_crn_ym"
+								},
+								"sink": {
+									"name": "x_ots_amt_cnf_crn_ym"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mn_conf_amt_s_y"
+								},
+								"sink": {
+									"name": "x_l_mn_conf_amt_s_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_l_mn_conf_amt_s_f"
+								},
+								"sink": {
+									"name": "x_l_mn_conf_amt_s_f"
+								}
+							},
+							{
+								"source": {
+									"name": "x_rollover_clause"
+								},
+								"sink": {
+									"name": "x_rollover_clause"
+								}
+							},
+							{
+								"source": {
+									"name": "x_valid_date"
+								},
+								"sink": {
+									"name": "x_valid_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_expiration_date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "x_expiration_date"
+								}
+							},
+							{
+								"source": {
+									"name": "x_max_guar_amt"
+								},
+								"sink": {
+									"name": "x_max_guar_amt"
+								}
+							},
+							{
+								"source": {
+									"name": "x_max_guar_amt_y"
+								},
+								"sink": {
+									"name": "x_max_guar_amt_y"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_clf"
+								},
+								"sink": {
+									"name": "x_guar_clf"
+								}
+							},
+							{
+								"source": {
+									"name": "x_guar_debt"
+								},
+								"sink": {
+									"name": "x_guar_debt"
+								}
+							},
+							{
+								"source": {
+									"name": "x_differ_calc_subjct"
+								},
+								"sink": {
+									"name": "x_differ_calc_subjct"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ext_risk_share"
+								},
+								"sink": {
+									"name": "x_ext_risk_share"
+								}
+							},
+							{
+								"source": {
+									"name": "x_cr_emergency_risk"
+								},
+								"sink": {
+									"name": "x_cr_emergency_risk"
+								}
+							},
+							{
+								"source": {
+									"name": "x_int_risk_share_per"
+								},
+								"sink": {
+									"name": "x_int_risk_share_per"
+								}
+							},
+							{
+								"source": {
+									"name": "x_risk_no"
+								},
+								"sink": {
+									"name": "x_risk_no"
+								}
+							},
+							{
+								"source": {
+									"name": "x_path_dept_cd_sh"
+								},
+								"sink": {
+									"name": "x_path_dept_cd_sh"
+								}
+							},
+							{
+								"source": {
+									"name": "x_ext_risk_share_per"
+								},
+								"sink": {
+									"name": "x_ext_risk_share_per"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0159_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0159_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@concat(pipeline().parameters.tmp_dir_INTSTG, '_WORK')",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@concat(pipeline().parameters.sn_table_name,'_INTSTG')",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0159-pipeline01-delete01",
+				"description": "workファイル(PRISM)を削除するアクティビティ",
+				"type": "Delete",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0159-pipeline01-ifCondition01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "SBTIMP0159_pipeline01_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@concat(pipeline().parameters.tmp_dir_PRISM, '_WORK')",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@concat(pipeline().parameters.sn_table_name,'_PRISM')",
+								"type": "Expression"
+							}
+						}
+					},
+					"enableLogging": false,
+					"storeSettings": {
+						"type": "AzureBlobStorageReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					}
+				}
+			},
+			{
+				"name": "SBTIMP0159-pipeline01-delete02",
+				"description": "workファイル(BRIDGE)を削除するアクティビティ",
+				"type": "Delete",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0159-pipeline01-ifCondition02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "SBTIMP0159_pipeline01_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@concat(pipeline().parameters.tmp_dir_BRIDGE, '_WORK')",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@concat(pipeline().parameters.sn_table_name,'_BRIDGE')",
+								"type": "Expression"
+							}
+						}
+					},
+					"enableLogging": false,
+					"storeSettings": {
+						"type": "AzureBlobStorageReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					}
+				}
+			},
+			{
+				"name": "SBTIMP0159-pipeline01-delete03",
+				"description": "workファイル(INTSTG)を削除するアクティビティ",
+				"type": "Delete",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0159-pipeline01-ifCondition03",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "SBTIMP0159_pipeline01_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@concat(pipeline().parameters.tmp_dir_INTSTG, '_WORK')",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@concat(pipeline().parameters.sn_table_name,'_INTSTG')",
+								"type": "Expression"
+							}
+						}
+					},
+					"enableLogging": false,
+					"storeSettings": {
+						"type": "AzureBlobStorageReadSettings",
+						"recursive": true,
+						"enablePartitionDiscovery": false
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_guard_tb_gr_com_pass"
+			},
+			"tmp_dir_PRISM": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_guard_tb_gr_com_pass_PRISM"
+			},
+			"tmp_dir_BRIDGE": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_guard_tb_gr_com_pass_BRIDGE"
+			},
+			"tmp_dir_INTSTG": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_guard_tb_gr_com_pass_INTSTG"
+			}
+		},
+		"folder": {
+			"name": "IMP/guard"
+		},
+		"annotations": []
+	}
+}

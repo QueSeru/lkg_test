@@ -1,0 +1,270 @@
+{
+	"name": "SBTIMP0187-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0187-pipeline01-copy01",
+				"description": "ServiceNow表示値のデータを一時ファイル（parquet）として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "number"
+								},
+								"sink": {
+									"name": "number"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ringi_item_code"
+								},
+								"sink": {
+									"name": "u_ringi_item_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_category"
+								},
+								"sink": {
+									"name": "u_category",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "u_contents"
+								},
+								"sink": {
+									"name": "u_contents"
+								}
+							},
+							{
+								"source": {
+									"name": "u_second_contents"
+								},
+								"sink": {
+									"name": "u_second_contents"
+								}
+							},
+							{
+								"source": {
+									"name": "u_name_of_ringi_item_jp"
+								},
+								"sink": {
+									"name": "u_name_of_ringi_item_jp"
+								}
+							},
+							{
+								"source": {
+									"name": "u_name_of_ringi_item_en"
+								},
+								"sink": {
+									"name": "u_name_of_ringi_item_en"
+								}
+							},
+							{
+								"source": {
+									"name": "active"
+								},
+								"sink": {
+									"name": "active"
+								}
+							},
+							{
+								"source": {
+									"name": "u_merger_filing"
+								},
+								"sink": {
+									"name": "u_merger_filing"
+								}
+							},
+							{
+								"source": {
+									"name": "u_large_shareholding_reporting_system"
+								},
+								"sink": {
+									"name": "u_large_shareholding_reporting_system"
+								}
+							},
+							{
+								"source": {
+									"name": "u_effective_ringi_approval_period"
+								},
+								"sink": {
+									"name": "u_effective_ringi_approval_period"
+								}
+							},
+							{
+								"source": {
+									"name": "u_effective_ringi_approval_period_from"
+								},
+								"sink": {
+									"name": "u_effective_ringi_approval_period_from"
+								}
+							},
+							{
+								"source": {
+									"name": "u_effective_ringi_approval_period_to"
+								},
+								"sink": {
+									"name": "u_effective_ringi_approval_period_to"
+								}
+							},
+							{
+								"source": {
+									"name": "u_evergreen_clause"
+								},
+								"sink": {
+									"name": "u_evergreen_clause"
+								}
+							},
+							{
+								"source": {
+									"name": "u_notification_deadline"
+								},
+								"sink": {
+									"name": "u_notification_deadline"
+								}
+							},
+							{
+								"source": {
+									"name": "u_legacy_project"
+								},
+								"sink": {
+									"name": "u_legacy_project"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0187_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0187_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0187-pipeline01-excutePipeline01",
+				"description": "取込パイプライン02を呼び出すアクティビティ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0187-pipeline01-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "SBTIMP0187-pipeline02",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"tmp_dir": {
+							"value": "@pipeline().parameters.tmp_dir",
+							"type": "Expression"
+						},
+						"tmp_file_name": {
+							"value": "@pipeline().parameters.tmp_file_name",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_ringi_ringi_items_master"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_ringi_items_master"
+			},
+			"tmp_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_ringi_items_master"
+			}
+		},
+		"folder": {
+			"name": "IMP/ringi"
+		},
+		"annotations": []
+	}
+}

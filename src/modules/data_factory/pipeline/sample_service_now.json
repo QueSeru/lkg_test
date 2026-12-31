@@ -1,0 +1,114 @@
+{
+	"name": "sample_service_now",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0001-pipeline01-copy01",
+				"description": "ServiceNowのデータを一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Expression",
+							"value": "@pipeline().parameters.sn_query_condition"
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "sample_service_now_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_endpoint": {
+								"value": "@pipeline().parameters.sn_endpoint",
+								"type": "Expression"
+							},
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "sample_service_now_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/cmdb_ci_business_app"
+			},
+			"tmp_file_name": {
+				"type": "string",
+				"defaultValue": "cmdb_ci_business_app"
+			},
+			"sn_endpoint": {
+				"type": "string",
+				"defaultValue": "https://mitsuiqas2.service-now.com"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "cmdb_ci_business_app"
+			},
+			"sn_query_condition": {
+				"type": "object"
+			}
+		},
+		"folder": {
+			"name": "sample"
+		},
+		"annotations": []
+	}
+}

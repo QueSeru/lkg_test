@@ -1,0 +1,324 @@
+{
+	"name": "SBTSUP0205_pipeline01_dataset01",
+	"properties": {
+		"description": "取込側基軸テーブルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_SQLDatabase001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"table_schema": {
+				"type": "string"
+			},
+			"table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "number",
+				"type": "String"
+			},
+			{
+				"name": "u_origination_date",
+				"type": "String"
+			},
+			{
+				"name": "u_application_date",
+				"type": "String"
+			},
+			{
+				"name": "u_application_date_of_joint_applicant",
+				"type": "String"
+			},
+			{
+				"name": "u_ringi_reception_date",
+				"type": "String"
+			},
+			{
+				"name": "u_reception_date_of_joint_applicant",
+				"type": "String"
+			},
+			{
+				"name": "u_ho_application_date",
+				"type": "String"
+			},
+			{
+				"name": "u_ho_application_date_of_joint_applicant",
+				"type": "String"
+			},
+			{
+				"name": "u_ho_reception_date",
+				"type": "String"
+			},
+			{
+				"name": "u_verification_date",
+				"type": "String"
+			},
+			{
+				"name": "u_final_verification_date",
+				"type": "String"
+			},
+			{
+				"name": "u_approval_date",
+				"type": "String"
+			},
+			{
+				"name": "u_pic_of_condition_confirmation_date",
+				"type": "String"
+			},
+			{
+				"name": "u_csi_no",
+				"type": "String"
+			},
+			{
+				"name": "u_after_fact_ringi",
+				"type": "String"
+			},
+			{
+				"name": "u_project_name",
+				"type": "String"
+			},
+			{
+				"name": "u_delegation_of_authority",
+				"type": "String"
+			},
+			{
+				"name": "state",
+				"type": "String"
+			},
+			{
+				"name": "u_dept_name_of_originator",
+				"type": "String"
+			},
+			{
+				"name": "u_dept_name_of_originator_bloom_lv3_id",
+				"type": "String"
+			},
+			{
+				"name": "u_flow_stage",
+				"type": "String"
+			},
+			{
+				"name": "u_originator",
+				"type": "String"
+			},
+			{
+				"name": "u_supervisory_division",
+				"type": "String"
+			},
+			{
+				"name": "u_supervisory_division_bloom_lv3_id",
+				"type": "String"
+			},
+			{
+				"name": "u_pic_of_supervisory_division",
+				"type": "String"
+			},
+			{
+				"name": "u_select_ringi_items",
+				"type": "String"
+			},
+			{
+				"name": "u_applying_ringi_items",
+				"type": "String"
+			},
+			{
+				"name": "u_type_of_disclosure",
+				"type": "String"
+			},
+			{
+				"name": "u_reason_for_non_disclosure",
+				"type": "String"
+			},
+			{
+				"name": "u_co_editor",
+				"type": "String"
+			},
+			{
+				"name": "u_co_editior_dept",
+				"type": "String"
+			},
+			{
+				"name": "u_joint_application_same_bu",
+				"type": "String"
+			},
+			{
+				"name": "u_joint_application_other_bu",
+				"type": "String"
+			},
+			{
+				"name": "u_pic_of_changing_type_of_disclosure",
+				"type": "String"
+			},
+			{
+				"name": "u_pic_of_disclosure_maintenance",
+				"type": "String"
+			},
+			{
+				"name": "u_project_outline",
+				"type": "String"
+			},
+			{
+				"name": "u_reason_for_application",
+				"type": "String"
+			},
+			{
+				"name": "u_fulfillment_conditions_remarks_related_approved_ringi",
+				"type": "String"
+			},
+			{
+				"name": "u_effective_ringi_approval_period",
+				"type": "String"
+			},
+			{
+				"name": "u_effective_ringi_approval_period_from",
+				"type": "String"
+			},
+			{
+				"name": "u_effective_ringi_approval_period_to",
+				"type": "String"
+			},
+			{
+				"name": "u_evergreen_clause",
+				"type": "String"
+			},
+			{
+				"name": "u_notification_deadline",
+				"type": "String"
+			},
+			{
+				"name": "u_deliberation_council_investment_proposals",
+				"type": "String"
+			},
+			{
+				"name": "u_executive_committee",
+				"type": "String"
+			},
+			{
+				"name": "u_board_of_directors",
+				"type": "String"
+			},
+			{
+				"name": "u_merger_filing",
+				"type": "String"
+			},
+			{
+				"name": "u_large_shareholding_reporting_system",
+				"type": "String"
+			},
+			{
+				"name": "u_legacy_project",
+				"type": "String"
+			},
+			{
+				"name": "u_mitsui_materiality",
+				"type": "String"
+			},
+			{
+				"name": "u_relevance_mitsui_materiality",
+				"type": "String"
+			},
+			{
+				"name": "u_comment_for_approver",
+				"type": "String"
+			},
+			{
+				"name": "u_comment_council_investment_proposals",
+				"type": "String"
+			},
+			{
+				"name": "u_comment_of_executive_committee",
+				"type": "String"
+			},
+			{
+				"name": "u_comment_from_approver",
+				"type": "String"
+			},
+			{
+				"name": "u_comment_of_bod",
+				"type": "String"
+			},
+			{
+				"name": "u_condition_and_remark",
+				"type": "String"
+			},
+			{
+				"name": "u_agree",
+				"type": "String"
+			},
+			{
+				"name": "u_disagree",
+				"type": "String"
+			},
+			{
+				"name": "u_ho_comment_of_circulating_division",
+				"type": "String"
+			},
+			{
+				"name": "u_comment_circulating_division",
+				"type": "String"
+			},
+			{
+				"name": "u_fu_required",
+				"type": "String"
+			},
+			{
+				"name": "u_approval_rejection_date",
+				"type": "String"
+			},
+			{
+				"name": "u_current_modifier",
+				"type": "String"
+			},
+			{
+				"name": "u_pull_back_flg",
+				"type": "String"
+			},
+			{
+				"name": "u_migration_flg",
+				"type": "String"
+			},
+			{
+				"name": "u_tax_check_sheets",
+				"type": "String"
+			},
+			{
+				"name": "u_confirmed_internal_regulations_on_matters_to_be_resolved_or_reported_at_bod",
+				"type": "String"
+			},
+			{
+				"name": "u_executive_committee_approval_date",
+				"type": "String"
+			},
+			{
+				"name": "u_board_of_directors_approval_date",
+				"type": "String"
+			},
+			{
+				"name": "u_jointapplication",
+				"type": "String"
+			},
+			{
+				"name": "sys_updated_on",
+				"type": "String"
+			},
+			{
+				"name": "sys_id",
+				"type": "String"
+			}
+		],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().table_schema",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().table_name",
+				"type": "Expression"
+			}
+		}
+	}
+}

@@ -1,0 +1,132 @@
+{
+	"name": "SBTIMP0177_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0177_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0177Pipeline02DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0177_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0177Pipeline02DataFlow01Sink01",
+					"description": "取込側の基軸ファイルを出力する"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SBTIMP0177Pipeline02DataFlow01DerivedColumn01",
+					"description": "カラム中の改行コード変更"
+				}
+			],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(output(",
+				"          u_version_code as string,",
+				"          u_reporting_category as string,",
+				"          u_position as string,",
+				"          u_company_code as string,",
+				"          u_company_name_jp as string,",
+				"          u_company_name_en as string,",
+				"          u_company_name_abbreviation_jp as string,",
+				"          u_company_name_abbreviation_en as string,",
+				"          u_customer_code as string,",
+				"          u_company_aggregation_category_code as string,",
+				"          u_company_aggregation_category_name as string,",
+				"          u_company_aggregation_category_short_name as string,",
+				"          u_responsible_management_unit_global as string,",
+				"          u_responsible_business_unit_org as string,",
+				"          u_primary_responsible_business_dept_org as string,",
+				"          u_primary_responsible_accounting_dept_address_code as string,",
+				"          u_primary_responsible_accounting_dept_name_jp as string,",
+				"          u_primary_responsible_accounting_dept_name_en as string,",
+				"          u_person_in_charge_name_jp as string,",
+				"          u_person_in_charge_name_en as string,",
+				"          u_email_address as string,",
+				"          u_country_of_location as string,",
+				"          u_country_name_jp as string,",
+				"          u_country_name_en as string,",
+				"          u_main_revenue_base_country as string,",
+				"          u_main_revenue_base_country_name_jp as string,",
+				"          u_main_revenue_base_country_name_en as string,",
+				"          u_fiscal_reporting_month as string,",
+				"          u_fiscal_closing_month as string,",
+				"          u_period_shift_determination_mark as string,",
+				"          u_reporting_currency as string,",
+				"          u_company_classification as string,",
+				"          u_company_classification_2q as string,",
+				"          u_company_classification_3q as string,",
+				"          u_company_classification_4q as string,",
+				"          u_indirectly_held_subsidiary_b_classification as string,",
+				"          u_unincorporated_organization as string,",
+				"          u_joint_operation as string,",
+				"          u_joint_venture as string,",
+				"          u_consolidated_parent_code as string,",
+				"          u_financial_institution_adjustment_target_company_flag as string,",
+				"          u_fixed_assets_held_for_lease_for_sale_adjustment_company_flag as string,",
+				"          u_tax_effect_rate_for_undistributed_earnings as string,",
+				"          u_deemed_transfer_at_period_end as string,",
+				"          u_consolidated_profit_loss_ratio_invpf as string,",
+				"          u_total_direct_investment_ratio_invpf as string,",
+				"          u_internal_p_l_sharing_company_1 as string,",
+				"          u_internal_p_l_sharing_organization_global_1 as string,",
+				"          u_internal_p_l_sharing_ratio_1 as string,",
+				"          u_internal_p_l_sharing_company_2 as string,",
+				"          u_internal_p_l_sharing_organization_global_2 as string,",
+				"          u_internal_p_l_sharing_ratio_2 as string,",
+				"          u_internal_p_l_sharing_company_3 as string,",
+				"          u_internal_p_l_sharing_organization_global_3 as string,",
+				"          u_internal_p_l_sharing_ratio_3 as string,",
+				"          u_internal_p_l_sharing_company_4 as string,",
+				"          u_internal_p_l_sharing_organization_global_4 as string,",
+				"          u_internal_p_l_sharing_ratio_4 as string,",
+				"          u_internal_p_l_sharing_company_5 as string,",
+				"          u_internal_p_l_sharing_organization_global_5 as string,",
+				"          u_internal_p_l_sharing_ratio_5 as string,",
+				"          u_internal_p_l_sharing_company_6 as string,",
+				"          u_internal_p_l_sharing_organization_global_6 as string,",
+				"          u_internal_p_l_sharing_ratio_6 as string,",
+				"          u_internal_p_l_sharing_company_7 as string,",
+				"          u_internal_p_l_sharing_organization_global_7 as string,",
+				"          u_internal_p_l_sharing_ratio_7 as string,",
+				"          u_internal_p_l_sharing_company_8 as string,",
+				"          u_internal_p_l_sharing_organization_global_8 as string,",
+				"          u_internal_p_l_sharing_ratio_8 as string,",
+				"          u_internal_p_l_sharing_company_9 as string,",
+				"          u_internal_p_l_sharing_organization_global_9 as string,",
+				"          u_internal_p_l_sharing_ratio_9 as string,",
+				"          u_internal_p_l_sharing_company_10 as string,",
+				"          u_internal_p_l_sharing_organization_global_10 as string,",
+				"          u_internal_p_l_sharing_ratio_10 as string,",
+				"          u_single_consolidated_classification as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> SBTIMP0177Pipeline02DataFlow01Source01",
+				"SBTIMP0177Pipeline02DataFlow01Source01 derive(each(patternMatch(`^(.*)$` , type==\"string\"), $0 = replace(replace($$,'\\r\\n','\\\\r\\\\n'),'\\n','\\\\n'))) ~> SBTIMP0177Pipeline02DataFlow01DerivedColumn01",
+				"SBTIMP0177Pipeline02DataFlow01DerivedColumn01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"u_version_code,\",\"u_reporting_category,\",\"u_position,\",\"u_company_code,\",\"u_company_name_jp,\",\"u_company_name_en,\",\"u_company_name_abbreviation_jp,\",\"u_company_name_abbreviation_en,\",\"u_customer_code,\",\"u_company_aggregation_category_code,\",\"u_company_aggregation_category_name,\",\"u_company_aggregation_category_short_name,\",\"u_responsible_management_unit_global,\",\"u_responsible_business_unit_org,\",\"u_primary_responsible_business_dept_org,\",\"u_primary_responsible_accounting_dept_address_code,\",\"u_primary_responsible_accounting_dept_name_jp,\",\"u_primary_responsible_accounting_dept_name_en,\",\"u_person_in_charge_name_jp,\",\"u_person_in_charge_name_en,\",\"u_email_address,\",\"u_country_of_location,\",\"u_country_name_jp,\",\"u_country_name_en,\",\"u_main_revenue_base_country,\",\"u_main_revenue_base_country_name_jp,\",\"u_main_revenue_base_country_name_en,\",\"u_fiscal_reporting_month,\",\"u_fiscal_closing_month,\",\"u_period_shift_determination_mark,\",\"u_reporting_currency,\",\"u_company_classification,\",\"u_company_classification_2q,\",\"u_company_classification_3q,\",\"u_company_classification_4q,\",\"u_indirectly_held_subsidiary_b_classification,\",\"u_unincorporated_organization,\",\"u_joint_operation,\",\"u_joint_venture,\",\"u_consolidated_parent_code,\",\"u_financial_institution_adjustment_target_company_flag,\",\"u_fixed_assets_held_for_lease_for_sale_adjustment_company_flag,\",\"u_tax_effect_rate_for_undistributed_earnings,\",\"u_deemed_transfer_at_period_end,\",\"u_consolidated_profit_loss_ratio_invpf,\",\"u_total_direct_investment_ratio_invpf,\",\"u_internal_p_l_sharing_company_1,\",\"u_internal_p_l_sharing_organization_global_1,\",\"u_internal_p_l_sharing_ratio_1,\",\"u_internal_p_l_sharing_company_2,\",\"u_internal_p_l_sharing_organization_global_2,\",\"u_internal_p_l_sharing_ratio_2,\",\"u_internal_p_l_sharing_company_3,\",\"u_internal_p_l_sharing_organization_global_3,\",\"u_internal_p_l_sharing_ratio_3,\",\"u_internal_p_l_sharing_company_4,\",\"u_internal_p_l_sharing_organization_global_4,\",\"u_internal_p_l_sharing_ratio_4,\",\"u_internal_p_l_sharing_company_5,\",\"u_internal_p_l_sharing_organization_global_5,\",\"u_internal_p_l_sharing_ratio_5,\",\"u_internal_p_l_sharing_company_6,\",\"u_internal_p_l_sharing_organization_global_6,\",\"u_internal_p_l_sharing_ratio_6,\",\"u_internal_p_l_sharing_company_7,\",\"u_internal_p_l_sharing_organization_global_7,\",\"u_internal_p_l_sharing_ratio_7,\",\"u_internal_p_l_sharing_company_8,\",\"u_internal_p_l_sharing_organization_global_8,\",\"u_internal_p_l_sharing_ratio_8,\",\"u_internal_p_l_sharing_company_9,\",\"u_internal_p_l_sharing_organization_global_9,\",\"u_internal_p_l_sharing_ratio_9,\",\"u_internal_p_l_sharing_company_10,\",\"u_internal_p_l_sharing_organization_global_10,\",\"u_internal_p_l_sharing_ratio_10,\",\"u_single_consolidated_classification\"))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0177Pipeline02DataFlow01Sink01"
+			]
+		}
+	}
+}

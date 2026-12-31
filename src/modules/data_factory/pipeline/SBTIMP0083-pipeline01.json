@@ -1,0 +1,321 @@
+{
+	"name": "SBTIMP0083-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0083-pipeline01-copy01",
+				"description": "ServiceNowのデータ(表示値)を一時ファイル（parquet）として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								">"
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "sys_updated_on"
+								},
+								{
+									"type": "Constant",
+									"value": {
+										"value": "@formatDateTime(\n    addDays(\n        utcNow(),\n        sub(0, int(pipeline().parameters.day))\n    ),\n    'yyyy-MM-dd HH:mm:ss'\n)",
+										"type": "Expression"
+									}
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_ringi_no"
+								},
+								"sink": {
+									"name": "u_ringi_no"
+								}
+							},
+							{
+								"source": {
+									"name": "number"
+								},
+								"sink": {
+									"name": "number"
+								}
+							},
+							{
+								"source": {
+									"name": "u_approved_ringi_or_related_approved_ringi_no"
+								},
+								"sink": {
+									"name": "u_approved_ringi_or_related_approved_ringi_no"
+								}
+							},
+							{
+								"source": {
+									"name": "u_approved_ringi_or_related_approved_ringi_no_by_dec_2025_on_old_ringi_wf"
+								},
+								"sink": {
+									"name": "u_approved_ringi_or_related_approved_ringi_no_by_dec_2025_on_old_ringi_wf"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0083_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0083_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_hyouji_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0083-pipeline01-copy02",
+				"description": "ServiceNowのデータ（実測値）を一時ファイル（parquet）として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								">"
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "sys_updated_on"
+								},
+								{
+									"type": "Constant",
+									"value": {
+										"value": "@formatDateTime(     addDays(         utcNow(),         sub(0, int(pipeline().parameters.day))     ),     'yyyy-MM-dd HH:mm:ss' )",
+										"type": "Expression"
+									}
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_approved_ringi_or_related_approved_ringi"
+								},
+								"sink": {
+									"name": "u_approved_ringi_or_related_approved_ringi"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_updated_on"
+								},
+								"sink": {
+									"name": "sys_updated_on"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0083_pipeline01_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0083_pipeline01_dataset04",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_jissoku_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0083-pipeline01-excutePipeline01",
+				"description": "取込パイプライン02を呼び出すアクティビティ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0083-pipeline01-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "SBTIMP0083-pipeline01-copy02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "SBTIMP0083-pipeline02",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"tmp_dir": {
+							"value": "@pipeline().parameters.tmp_dir",
+							"type": "Expression"
+						},
+						"tmp_jissoku_file_name": {
+							"value": "@pipeline().parameters.tmp_jissoku_file_name",
+							"type": "Expression"
+						},
+						"tmp_hyouji_file_name": {
+							"value": "@pipeline().parameters.tmp_hyouji_file_name",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_ringi_related_approved_ringi"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_related_approved_ringi"
+			},
+			"day": {
+				"type": "string",
+				"defaultValue": "30"
+			},
+			"tmp_hyouji_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_related_approved_ringi_hyouji"
+			},
+			"tmp_jissoku_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_related_approved_ringi_jissoku"
+			}
+		},
+		"folder": {
+			"name": "IMP/ringi"
+		},
+		"annotations": []
+	}
+}

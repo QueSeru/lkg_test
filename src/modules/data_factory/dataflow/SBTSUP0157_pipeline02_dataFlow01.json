@@ -1,0 +1,209 @@
+{
+	"name": "SBTSUP0157_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Source01",
+					"description": "提供側基軸ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink01",
+					"description": "提供側基軸ファイルを変換しIIAS統合内部監査システム(new)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink02",
+					"description": "提供側基軸ファイルを変換しIIAS統合内部監査システム(old)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink03",
+					"description": "提供側基軸ファイルを変換しIDMシステム提供ファイル(new)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset03",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink04",
+					"description": "提供側基軸ファイルを変換しIDMシステム提供ファイル(old)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset04",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink05",
+					"description": "提供側基軸ファイルを変換しuCasシステム提供ファイル(new)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset04",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink06",
+					"description": "提供側基軸ファイルを変換しuCasシステム提供ファイル(old)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset05",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink07",
+					"description": "提供側基軸ファイルを変換しGRIDシステム提供ファイル(new)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset05",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink08",
+					"description": "提供側基軸ファイルを変換しGRIDシステム提供ファイル(old)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset06",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink09",
+					"description": "提供側基軸ファイルを変換し監査非監査WFシステム提供ファイル(new)領域に格納する"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0157_pipeline02_dataset06",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0157Pipeline02DataFlow01Sink10",
+					"description": "提供側基軸ファイルを変換し監査非監査WFシステム提供ファイル(old)領域に格納する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     header as string,",
+				"     sup_old_file_name_iias as string,",
+				"     sup_old_file_name_idm as string,",
+				"     sup_old_file_name_ucas as string,",
+				"     sup_old_file_name_grid as string,",
+				"     sup_old_file_name_wf as string,",
+				"     sup_new_file_name_iias as string,",
+				"     sup_new_file_name_idm as string,",
+				"     sup_new_file_name_ucas as string,",
+				"     sup_new_file_name_grid as string,",
+				"     sup_new_file_name_wf as string",
+				"}",
+				"source(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SBTSUP0157Pipeline02DataFlow01Source01",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name_iias)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink01",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name_iias)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 10,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink02",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name_idm)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 9,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink03",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name_idm)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 8,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink04",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name_ucas)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 7,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink05",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name_ucas)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 6,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink06",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name_grid)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 5,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink07",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name_grid)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 4,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink08",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_new_file_name_wf)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 3,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink09",
+				"SBTSUP0157Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name_wf)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 2,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0157Pipeline02DataFlow01Sink10"
+			]
+		}
+	}
+}

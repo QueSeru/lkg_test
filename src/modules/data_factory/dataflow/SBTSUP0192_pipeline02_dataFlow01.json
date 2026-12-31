@@ -1,0 +1,65 @@
+{
+	"name": "SBTSUP0192_pipeline02_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0192_pipeline02_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0192Pipeline02DataFlow01Source01",
+					"description": "基軸ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0192_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0192Pipeline02DataFlow01Sink01",
+					"description": "newファイルを出力"
+				},
+				{
+					"dataset": {
+						"referenceName": "SBTSUP0192_pipeline02_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTSUP0192Pipeline02DataFlow01Sink02",
+					"description": "oldファイルを出力"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     header as string,",
+				"     sup_file_name as string,",
+				"     sup_old_file_name as string",
+				"}",
+				"source(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> SBTSUP0192Pipeline02DataFlow01Source01",
+				"SBTSUP0192Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0192Pipeline02DataFlow01Sink01",
+				"SBTSUP0192Pipeline02DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($sup_old_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat(\"INVPRFile,\",$header))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTSUP0192Pipeline02DataFlow01Sink02"
+			]
+		}
+	}
+}

@@ -1,0 +1,658 @@
+{
+	"name": "SBTIMP0242-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0242-pipeline01-copy01",
+				"description": "ServiceNowのデータ（表示値）を一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": null,
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "number"
+								},
+								"sink": {
+									"name": "number"
+								}
+							},
+							{
+								"source": {
+									"name": "u_loan_amount_jpy_mil"
+								},
+								"sink": {
+									"name": "u_loan_amount_jpy_mil"
+								}
+							},
+							{
+								"source": {
+									"name": "u_loan_period_from"
+								},
+								"sink": {
+									"name": "u_loan_period_from"
+								}
+							},
+							{
+								"source": {
+									"name": "u_loan_period_to_or_years_of_loan_period"
+								},
+								"sink": {
+									"name": "u_loan_period_to_or_years_of_loan_period"
+								}
+							},
+							{
+								"source": {
+									"name": "u_use_of_funds_loan_method"
+								},
+								"sink": {
+									"name": "u_use_of_funds_loan_method"
+								}
+							},
+							{
+								"source": {
+									"name": "u_repayment_profile"
+								},
+								"sink": {
+									"name": "u_repayment_profile"
+								}
+							},
+							{
+								"source": {
+									"name": "u_loan_interest_rate_percent"
+								},
+								"sink": {
+									"name": "u_loan_interest_rate_percent"
+								}
+							},
+							{
+								"source": {
+									"name": "u_security_measures_for_loan"
+								},
+								"sink": {
+									"name": "u_security_measures_for_loan"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supplemental_info"
+								},
+								"sink": {
+									"name": "u_supplemental_info"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ringi_item_not_needed"
+								},
+								"sink": {
+									"name": "u_ringi_item_not_needed"
+								}
+							},
+							{
+								"source": {
+									"name": "u_gcms"
+								},
+								"sink": {
+									"name": "u_gcms"
+								}
+							},
+							{
+								"source": {
+									"name": "u_project_irr"
+								},
+								"sink": {
+									"name": "u_project_irr"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_irr"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_irr"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_rate_of_return_on_ilg"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_rate_of_return_on_ilg"
+								}
+							},
+							{
+								"source": {
+									"name": "u_risk_return"
+								},
+								"sink": {
+									"name": "u_risk_return"
+								}
+							},
+							{
+								"source": {
+									"name": "u_long_term_interest_rate"
+								},
+								"sink": {
+									"name": "u_long_term_interest_rate"
+								}
+							},
+							{
+								"source": {
+									"name": "u_payback_period_years"
+								},
+								"sink": {
+									"name": "u_payback_period_years"
+								}
+							},
+							{
+								"source": {
+									"name": "u_amount_of_guaranteed_liabilities_at_peak_jpy_mil"
+								},
+								"sink": {
+									"name": "u_amount_of_guaranteed_liabilities_at_peak_jpy_mil"
+								}
+							},
+							{
+								"source": {
+									"name": "u_year_at_peak_of_guaranteed_liabilities"
+								},
+								"sink": {
+									"name": "u_year_at_peak_of_guaranteed_liabilities"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_pat_accumulated_amount_jpy_mil"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_pat_accumulated_amount_jpy_mil"
+								}
+							},
+							{
+								"source": {
+									"name": "u_project_period_years"
+								},
+								"sink": {
+									"name": "u_project_period_years"
+								}
+							},
+							{
+								"source": {
+									"name": "u_terminal_value_amount_jpy_mil"
+								},
+								"sink": {
+									"name": "u_terminal_value_amount_jpy_mil"
+								}
+							},
+							{
+								"source": {
+									"name": "u_terminal_value_ratio"
+								},
+								"sink": {
+									"name": "u_terminal_value_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_calculation_method_of_terminal_value"
+								},
+								"sink": {
+									"name": "u_calculation_method_of_terminal_value"
+								}
+							},
+							{
+								"source": {
+									"name": "u_premium_amount_jpy_mil"
+								},
+								"sink": {
+									"name": "u_premium_amount_jpy_mil"
+								}
+							},
+							{
+								"source": {
+									"name": "u_premium_ratio"
+								},
+								"sink": {
+									"name": "u_premium_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_roic"
+								},
+								"sink": {
+									"name": "u_roic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_fiscal_year_of_roic"
+								},
+								"sink": {
+									"name": "u_fiscal_year_of_roic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_cost_of_equity"
+								},
+								"sink": {
+									"name": "u_cost_of_equity"
+								}
+							},
+							{
+								"source": {
+									"name": "u_wacc"
+								},
+								"sink": {
+									"name": "u_wacc"
+								}
+							},
+							{
+								"source": {
+									"name": "u_market_assumptions"
+								},
+								"sink": {
+									"name": "u_market_assumptions"
+								}
+							},
+							{
+								"source": {
+									"name": "u_basis_of_calculation_on_investment_amount"
+								},
+								"sink": {
+									"name": "u_basis_of_calculation_on_investment_amount"
+								}
+							},
+							{
+								"source": {
+									"name": "u_accessory_conditions_related_to_investments"
+								},
+								"sink": {
+									"name": "u_accessory_conditions_related_to_investments"
+								}
+							},
+							{
+								"source": {
+									"name": "u_reason_for_fvtpl_or_fvto_ci"
+								},
+								"sink": {
+									"name": "u_reason_for_fvtpl_or_fvto_ci"
+								}
+							},
+							{
+								"source": {
+									"name": "u_major_assumptions_pessimistic"
+								},
+								"sink": {
+									"name": "u_major_assumptions_pessimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_project_irr_pessimistic"
+								},
+								"sink": {
+									"name": "u_project_irr_pessimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_irr_pessimistic"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_irr_pessimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_rate_of_return_on_ilg_pessimistic"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_rate_of_return_on_ilg_pessimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_risk_return_pessimistic"
+								},
+								"sink": {
+									"name": "u_risk_return_pessimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_pat_pessimistic_jpy_mil"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_pat_pessimistic_jpy_mil"
+								}
+							},
+							{
+								"source": {
+									"name": "u_major_assumptions_optimistic"
+								},
+								"sink": {
+									"name": "u_major_assumptions_optimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_project_irr_optimistic"
+								},
+								"sink": {
+									"name": "u_project_irr_optimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_irr_optimistic"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_irr_optimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_rate_of_return_on_ilg_optimistic"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_rate_of_return_on_ilg_optimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_risk_return_optimistic"
+								},
+								"sink": {
+									"name": "u_risk_return_optimistic"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mitsuis_consolidated_pat_optimistic_jpy_mil"
+								},
+								"sink": {
+									"name": "u_mitsuis_consolidated_pat_optimistic_jpy_mil"
+								}
+							},
+							{
+								"source": {
+									"name": "u_business_policy_and_strategy"
+								},
+								"sink": {
+									"name": "u_business_policy_and_strategy"
+								}
+							},
+							{
+								"source": {
+									"name": "u_feasibility"
+								},
+								"sink": {
+									"name": "u_feasibility"
+								}
+							},
+							{
+								"source": {
+									"name": "u_exit_path"
+								},
+								"sink": {
+									"name": "u_exit_path"
+								}
+							},
+							{
+								"source": {
+									"name": "u_triggering_events_for_exit"
+								},
+								"sink": {
+									"name": "u_triggering_events_for_exit"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0086_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0086_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_hyouji_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0242-pipeline01-copy02",
+				"description": "ServiceNowのデータ（実測値）を一時ファイルとして取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": null,
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_mbk_rating_of_borrower"
+								},
+								"sink": {
+									"name": "u_mbk_rating_of_borrower"
+								}
+							},
+							{
+								"source": {
+									"name": "u_fvtpl_or_fvto_ci"
+								},
+								"sink": {
+									"name": "u_fvtpl_or_fvto_ci"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_updated_on"
+								},
+								"sink": {
+									"name": "sys_updated_on",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0086_pipeline01_dataset03",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0086_pipeline01_dataset04",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.tmp_jissoku_file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0242-pipeline01-excutePipeline01",
+				"description": "取込パイプライン02を呼び出すアクティビティ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0242-pipeline01-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "SBTIMP0242-pipeline01-copy02",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "SBTIMP0086-pipeline02",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"tmp_dir": {
+							"value": "@pipeline().parameters.tmp_dir",
+							"type": "Expression"
+						},
+						"tmp_hyouji_file_name": {
+							"value": "@pipeline().parameters.tmp_hyouji_file_name",
+							"type": "Expression"
+						},
+						"tmp_jissoku_file_name": {
+							"value": "@pipeline().parameters.tmp_jissoku_file_name",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_ringi_loans_template"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_loans_template"
+			},
+			"tmp_hyouji_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_loans_template_hyouji"
+			},
+			"tmp_jissoku_file_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_ringi_loans_template_jissoku"
+			}
+		},
+		"folder": {
+			"name": "IMP/ringi"
+		},
+		"annotations": []
+	}
+}

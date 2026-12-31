@@ -1,0 +1,81 @@
+{
+	"name": "SBTIMP0185-pipeline02",
+	"properties": {
+		"description": "取込側変換パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0185-pipeline02-callDataFlow01",
+				"description": "一時ファイルから基軸テーブルに格納するアクティビティ",
+				"type": "ExecuteDataFlow",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataflow": {
+						"referenceName": "SBTIMP0185_pipeline02_dataFlow01",
+						"type": "DataFlowReference",
+						"parameters": {
+							"table_schema": {
+								"value": "'@{pipeline().parameters.table_schema}'",
+								"type": "Expression"
+							},
+							"imp_table_name": {
+								"value": "'@{pipeline().parameters.imp_table_name}'",
+								"type": "Expression"
+							}
+						},
+						"datasetParameters": {
+							"SBTIMP0185Pipeline02DataFlow01Source01": {
+								"dir": {
+									"value": "@replace(pipeline().parameters.tmp_dir, 'mbkcorecontainer01/', '')",
+									"type": "Expression"
+								},
+								"file_name": "@pipeline().parameters.tmp_file_name"
+							},
+							"SBTIMP0185Pipeline02DataFlow01Sink01": {
+								"table_schema": "@pipeline().parameters.table_schema",
+								"table_name": "@pipeline().parameters.imp_table_name"
+							}
+						}
+					},
+					"compute": {
+						"coreCount": 8,
+						"computeType": "General"
+					},
+					"traceLevel": "Fine"
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string"
+			},
+			"tmp_file_name": {
+				"type": "string"
+			},
+			"table_schema": {
+				"type": "string",
+				"defaultValue": "dbo"
+			},
+			"imp_table_name": {
+				"type": "string",
+				"defaultValue": "imp_fx_currency"
+			}
+		},
+		"folder": {
+			"name": "IMP/ringi"
+		},
+		"annotations": []
+	}
+}

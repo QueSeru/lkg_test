@@ -1,0 +1,231 @@
+{
+	"name": "SBTIMP0146-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0146-pipeline01-copy01",
+				"description": "ServiceNowのデータを一時ファイル(parquetファイル)として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "targeted"
+								},
+								{
+									"type": "Constant",
+									"value": "true"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_customer_code"
+								},
+								"sink": {
+									"name": "u_customer_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_accounting_counterparty_classification_code"
+								},
+								"sink": {
+									"name": "u_accounting_counterparty_classification_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_company_classification_code"
+								},
+								"sink": {
+									"name": "u_company_classification_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_consolidated_company_code"
+								},
+								"sink": {
+									"name": "u_consolidated_company_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_create_date"
+								},
+								"sink": {
+									"name": "u_create_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_record_create_time"
+								},
+								"sink": {
+									"name": "u_record_create_time"
+								}
+							},
+							{
+								"source": {
+									"name": "u_create_person"
+								},
+								"sink": {
+									"name": "u_create_person"
+								}
+							},
+							{
+								"source": {
+									"name": "u_create_transaction_code"
+								},
+								"sink": {
+									"name": "u_create_transaction_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_create_program"
+								},
+								"sink": {
+									"name": "u_create_program"
+								}
+							},
+							{
+								"source": {
+									"name": "u_last_update_date"
+								},
+								"sink": {
+									"name": "u_last_update_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_update_time"
+								},
+								"sink": {
+									"name": "u_update_time"
+								}
+							},
+							{
+								"source": {
+									"name": "u_update_person"
+								},
+								"sink": {
+									"name": "u_update_person"
+								}
+							},
+							{
+								"source": {
+									"name": "u_update_transaction_code"
+								},
+								"sink": {
+									"name": "u_update_transaction_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_update_program"
+								},
+								"sink": {
+									"name": "u_update_program"
+								}
+							},
+							{
+								"source": {
+									"name": "u_delete_flag"
+								},
+								"sink": {
+									"name": "u_delete_flag"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0146_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0146_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_invpr_ifout_company_classification_code_change_info"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_invpr_ifout_company_classification_code_change_info"
+			}
+		},
+		"folder": {
+			"name": "IMP/invpr"
+		},
+		"annotations": []
+	}
+}

@@ -1,0 +1,75 @@
+{
+	"name": "SBTIMP0128_pipeline01_dataFlow01",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0128_pipeline01_dataset06",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0128Pipeline01DataFlow01Source01",
+					"description": "固定長WKファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0128_pipeline01_dataset07",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0128Pipeline01DataFlow01Sink01",
+					"description": "基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string",
+				"}",
+				"source(output(",
+				"          KanjoKamokuCode1 as string,",
+				"          KanjoRyakusho1 as string,",
+				"          KanjoKamokuMeisho1 as string,",
+				"          KanjoKamokuEijiMeisho1 as string,",
+				"          EntryNichiji1 as string,",
+				"          EntryUser1 as string,",
+				"          KoshinNichiJi1 as string,",
+				"          KoshinUser1 as string,",
+				"          RonriSakujoFlag1 as string,",
+				"          KanjoKamokuCode2 as string,",
+				"          KanjoRyakusho2 as string,",
+				"          KanjoKamokuMeisho2 as string,",
+				"          KanjoKamokuEijiMeisho2 as string,",
+				"          ZaimuShohyoKbn as string,",
+				"          TaishakuKbn as string,",
+				"          FugoHanntenKbn as string,",
+				"          MeisaiHojiKbn as string,",
+				"          SiyoGenteiFlag as string,",
+				"          ZogennMeisaiHojiFlag as string,",
+				"          KonsoripackSiyoKbn as string,",
+				"          EntryNichiji2 as string,",
+				"          EntryUser2 as string,",
+				"          KoshinNichiJi2 as string,",
+				"          KoshinUser2 as string,",
+				"          RonriSakujoFlag2 as string,",
+				"          KoshinFlag as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     purgeFiles: true) ~> SBTIMP0128Pipeline01DataFlow01Source01",
+				"SBTIMP0128Pipeline01DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array(concat('KanjoKamokuCode1',',KanjoRyakusho1',',KanjoKamokuMeisho1',',KanjoKamokuEijiMeisho1',',EntryNichiji1',',EntryUser1',',KoshinNichiJi1',',KoshinUser1',',RonriSakujoFlag1',',KanjoKamokuCode2',',KanjoRyakusho2',',KanjoKamokuMeisho2',',KanjoKamokuEijiMeisho2',',ZaimuShohyoKbn',',TaishakuKbn',',FugoHanntenKbn',',MeisaiHojiKbn',',SiyoGenteiFlag',',ZogennMeisaiHojiFlag',',KonsoripackSiyoKbn',',EntryNichiji2',',EntryUser2',',KoshinNichiJi2',',KoshinUser2',',RonriSakujoFlag2',',KoshinFlag'))),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0128Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}

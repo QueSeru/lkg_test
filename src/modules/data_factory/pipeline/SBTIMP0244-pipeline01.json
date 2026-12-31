@@ -1,0 +1,839 @@
+{
+	"name": "SBTIMP0244-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0244-pipeline01-copy01",
+				"description": "ServiceNowのデータを一時ファイル(parquetファイル)として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "targeted"
+								},
+								{
+									"type": "Constant",
+									"value": "true"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "u_company_name"
+								},
+								"sink": {
+									"name": "u_company_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_update_date_year_month_date"
+								},
+								"sink": {
+									"name": "u_update_date_year_month_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_company_cd"
+								},
+								"sink": {
+									"name": "u_company_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_customer_cd"
+								},
+								"sink": {
+									"name": "u_customer_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_company_abbreviation"
+								},
+								"sink": {
+									"name": "u_jp_company_abbreviation"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ja_abbreviation_of_business_partner"
+								},
+								"sink": {
+									"name": "u_ja_abbreviation_of_business_partner"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_company_abbreviation"
+								},
+								"sink": {
+									"name": "u_en_company_abbreviation"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_abbreviation_of_business_partner"
+								},
+								"sink": {
+									"name": "u_en_abbreviation_of_business_partner"
+								}
+							},
+							{
+								"source": {
+									"name": "u_country"
+								},
+								"sink": {
+									"name": "u_country"
+								}
+							},
+							{
+								"source": {
+									"name": "u_postal_cd"
+								},
+								"sink": {
+									"name": "u_postal_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_head_office_address"
+								},
+								"sink": {
+									"name": "u_en_head_office_address"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_head_office_address"
+								},
+								"sink": {
+									"name": "u_jp_head_office_address"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_business_contents"
+								},
+								"sink": {
+									"name": "u_jp_business_contents"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_business_contents"
+								},
+								"sink": {
+									"name": "u_en_business_contents"
+								}
+							},
+							{
+								"source": {
+									"name": "u_business_transactions_for_disclosure"
+								},
+								"sink": {
+									"name": "u_business_transactions_for_disclosure"
+								}
+							},
+							{
+								"source": {
+									"name": "u_established_date"
+								},
+								"sink": {
+									"name": "u_established_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mbk_investment_date"
+								},
+								"sink": {
+									"name": "u_mbk_investment_date"
+								}
+							},
+							{
+								"source": {
+									"name": "u_currency_of_capital"
+								},
+								"sink": {
+									"name": "u_currency_of_capital"
+								}
+							},
+							{
+								"source": {
+									"name": "u_currency"
+								},
+								"sink": {
+									"name": "u_currency"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_ceo_president_name"
+								},
+								"sink": {
+									"name": "u_jp_ceo_president_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_ceo_president_name"
+								},
+								"sink": {
+									"name": "u_en_ceo_president_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_joint_investment_bu"
+								},
+								"sink": {
+									"name": "u_joint_investment_bu"
+								}
+							},
+							{
+								"source": {
+									"name": "u_joint_investment_bu_address_cd"
+								},
+								"sink": {
+									"name": "u_joint_investment_bu_address_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_no_joint_investment_bu"
+								},
+								"sink": {
+									"name": "u_no_joint_investment_bu"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supervising_bu"
+								},
+								"sink": {
+									"name": "u_supervising_bu"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supervising_bu_address_cd"
+								},
+								"sink": {
+									"name": "u_supervising_bu_address_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supervising_division"
+								},
+								"sink": {
+									"name": "u_supervising_division"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supervising_division_address_cd"
+								},
+								"sink": {
+									"name": "u_supervising_division_address_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supervising_department"
+								},
+								"sink": {
+									"name": "u_supervising_department"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supervising_department_address_cd"
+								},
+								"sink": {
+									"name": "u_supervising_department_address_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_no_supervising_department"
+								},
+								"sink": {
+									"name": "u_no_supervising_department"
+								}
+							},
+							{
+								"source": {
+									"name": "u_investment_status"
+								},
+								"sink": {
+									"name": "u_investment_status"
+								}
+							},
+							{
+								"source": {
+									"name": "u_investment_status_cd"
+								},
+								"sink": {
+									"name": "u_investment_status_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_deemed_subsidiary_deemed_associated_company"
+								},
+								"sink": {
+									"name": "u_deemed_subsidiary_deemed_associated_company"
+								}
+							},
+							{
+								"source": {
+									"name": "u_npo_flg"
+								},
+								"sink": {
+									"name": "u_npo_flg"
+								}
+							},
+							{
+								"source": {
+									"name": "u_reasons_for_designating_deemed_affiliated_companies"
+								},
+								"sink": {
+									"name": "u_reasons_for_designating_deemed_affiliated_companies"
+								}
+							},
+							{
+								"source": {
+									"name": "u_deemed_affiliated_company_notes"
+								},
+								"sink": {
+									"name": "u_deemed_affiliated_company_notes"
+								}
+							},
+							{
+								"source": {
+									"name": "u_company_type"
+								},
+								"sink": {
+									"name": "u_company_type"
+								}
+							},
+							{
+								"source": {
+									"name": "u_company_type_cd"
+								},
+								"sink": {
+									"name": "u_company_type_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_account_closing_period_month"
+								},
+								"sink": {
+									"name": "u_account_closing_period_month"
+								}
+							},
+							{
+								"source": {
+									"name": "u_company_url"
+								},
+								"sink": {
+									"name": "u_company_url"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_company_url"
+								},
+								"sink": {
+									"name": "u_jp_company_url"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_company_url_for_disclosure"
+								},
+								"sink": {
+									"name": "u_jp_company_url_for_disclosure"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_company_url_for_disclosure"
+								},
+								"sink": {
+									"name": "u_en_company_url_for_disclosure"
+								}
+							},
+							{
+								"source": {
+									"name": "u_investment_book_value"
+								},
+								"sink": {
+									"name": "u_investment_book_value"
+								}
+							},
+							{
+								"source": {
+									"name": "u_telephone_no"
+								},
+								"sink": {
+									"name": "u_telephone_no"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_main_bank"
+								},
+								"sink": {
+									"name": "u_jp_main_bank"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_main_bank"
+								},
+								"sink": {
+									"name": "u_en_main_bank"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_main_supplier"
+								},
+								"sink": {
+									"name": "u_jp_main_supplier"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_main_supplier"
+								},
+								"sink": {
+									"name": "u_en_main_supplier"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_main_customer"
+								},
+								"sink": {
+									"name": "u_jp_main_customer"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_main_customer"
+								},
+								"sink": {
+									"name": "u_en_main_customer"
+								}
+							},
+							{
+								"source": {
+									"name": "u_auditor_classification"
+								},
+								"sink": {
+									"name": "u_auditor_classification"
+								}
+							},
+							{
+								"source": {
+									"name": "u_auditor_classification_cd"
+								},
+								"sink": {
+									"name": "u_auditor_classification_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_auditor_name"
+								},
+								"sink": {
+									"name": "u_jp_auditor_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_auditor_name"
+								},
+								"sink": {
+									"name": "u_en_auditor_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_type_of_industry_cd_sub"
+								},
+								"sink": {
+									"name": "u_type_of_industry_cd_sub"
+								}
+							},
+							{
+								"source": {
+									"name": "u_type_of_industry_cd_major"
+								},
+								"sink": {
+									"name": "u_type_of_industry_cd_major"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_cfo_chief_accountant_name"
+								},
+								"sink": {
+									"name": "u_jp_cfo_chief_accountant_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_cfo_chief_accountant_name"
+								},
+								"sink": {
+									"name": "u_en_cfo_chief_accountant_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_country_of_risk_management"
+								},
+								"sink": {
+									"name": "u_country_of_risk_management"
+								}
+							},
+							{
+								"source": {
+									"name": "u_important_investment_destination"
+								},
+								"sink": {
+									"name": "u_important_investment_destination"
+								}
+							},
+							{
+								"source": {
+									"name": "u_competitor_and_similar_company_1"
+								},
+								"sink": {
+									"name": "u_competitor_and_similar_company_1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_competitor_and_similar_company_2"
+								},
+								"sink": {
+									"name": "u_competitor_and_similar_company_2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_competitor_and_similar_company_3"
+								},
+								"sink": {
+									"name": "u_competitor_and_similar_company_3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_competitor_and_similar_company_4"
+								},
+								"sink": {
+									"name": "u_competitor_and_similar_company_4"
+								}
+							},
+							{
+								"source": {
+									"name": "u_competitor_and_similar_company_5"
+								},
+								"sink": {
+									"name": "u_competitor_and_similar_company_5"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ringi_approval_number_1"
+								},
+								"sink": {
+									"name": "u_ringi_approval_number_1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ringi_approval_number_2"
+								},
+								"sink": {
+									"name": "u_ringi_approval_number_2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_ringi_approval_number_3"
+								},
+								"sink": {
+									"name": "u_ringi_approval_number_3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_purpose_target_at_the_investment"
+								},
+								"sink": {
+									"name": "u_purpose_target_at_the_investment"
+								}
+							},
+							{
+								"source": {
+									"name": "u_comparison_with_business_plan_in_ringi"
+								},
+								"sink": {
+									"name": "u_comparison_with_business_plan_in_ringi"
+								}
+							},
+							{
+								"source": {
+									"name": "u_long_term_strategy_hypothesis_competency"
+								},
+								"sink": {
+									"name": "u_long_term_strategy_hypothesis_competency"
+								}
+							},
+							{
+								"source": {
+									"name": "u_spc"
+								},
+								"sink": {
+									"name": "u_spc"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mbk_rating"
+								},
+								"sink": {
+									"name": "u_mbk_rating"
+								}
+							},
+							{
+								"source": {
+									"name": "u_current_company_type_adjustment_mark"
+								},
+								"sink": {
+									"name": "u_current_company_type_adjustment_mark"
+								}
+							},
+							{
+								"source": {
+									"name": "u_management_unit_cd"
+								},
+								"sink": {
+									"name": "u_management_unit_cd"
+								}
+							},
+							{
+								"source": {
+									"name": "u_consolidated_voting_right_share"
+								},
+								"sink": {
+									"name": "u_consolidated_voting_right_share"
+								}
+							},
+							{
+								"source": {
+									"name": "u_en_company_name"
+								},
+								"sink": {
+									"name": "u_en_company_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_jp_company_name"
+								},
+								"sink": {
+									"name": "u_jp_company_name"
+								}
+							},
+							{
+								"source": {
+									"name": "u_actual_liquidation_approval_no"
+								},
+								"sink": {
+									"name": "u_actual_liquidation_approval_no"
+								}
+							},
+							{
+								"source": {
+									"name": "u_forecast_liquidation_approval_no"
+								},
+								"sink": {
+									"name": "u_forecast_liquidation_approval_no"
+								}
+							},
+							{
+								"source": {
+									"name": "u_plan_liquidation_approval_no"
+								},
+								"sink": {
+									"name": "u_plan_liquidation_approval_no"
+								}
+							},
+							{
+								"source": {
+									"name": "u_overseas_trading_subsidiary"
+								},
+								"sink": {
+									"name": "u_overseas_trading_subsidiary"
+								}
+							},
+							{
+								"source": {
+									"name": "u_supervisory_division_authority_group"
+								},
+								"sink": {
+									"name": "u_supervisory_division_authority_group"
+								}
+							},
+							{
+								"source": {
+									"name": "u_our_consolidated_voting_rights_ratio"
+								},
+								"sink": {
+									"name": "u_our_consolidated_voting_rights_ratio"
+								}
+							},
+							{
+								"source": {
+									"name": "u_unaffiliated_company"
+								},
+								"sink": {
+									"name": "u_unaffiliated_company"
+								}
+							},
+							{
+								"source": {
+									"name": "u_listed_mark"
+								},
+								"sink": {
+									"name": "u_listed_mark"
+								}
+							},
+							{
+								"source": {
+									"name": "u_performance_info_csi_flg"
+								},
+								"sink": {
+									"name": "u_performance_info_csi_flg"
+								}
+							},
+							{
+								"source": {
+									"name": "u_inflation_country_location_classification"
+								},
+								"sink": {
+									"name": "u_inflation_country_location_classification"
+								}
+							},
+							{
+								"source": {
+									"name": "u_csi_flg"
+								},
+								"sink": {
+									"name": "u_csi_flg"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0244_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0244_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/x_mkilm_invpr_ifout_basic_information_management"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "x_mkilm_invpr_ifout_basic_information_management"
+			}
+		},
+		"folder": {
+			"name": "IMP/invpr"
+		},
+		"annotations": []
+	}
+}

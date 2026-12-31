@@ -1,0 +1,841 @@
+{
+	"name": "SBTIMP0184-pipeline01",
+	"properties": {
+		"description": "ServiceNow取込パイプライン",
+		"activities": [
+			{
+				"name": "SBTIMP0184-pipeline01-copy01",
+				"description": "ServiceNowのデータを一時ファイル（parquet）として取込むアクティビティ",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ServiceNowV2Source",
+						"expression": {
+							"type": "Nary",
+							"operators": [
+								"="
+							],
+							"operands": [
+								{
+									"type": "Field",
+									"value": "active"
+								},
+								{
+									"type": "Constant",
+									"value": "true"
+								}
+							]
+						},
+						"pageSize": 300
+					},
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobStorageWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "active"
+								},
+								"sink": {
+									"name": "active"
+								}
+							},
+							{
+								"source": {
+									"name": "avatar"
+								},
+								"sink": {
+									"name": "avatar"
+								}
+							},
+							{
+								"source": {
+									"name": "building"
+								},
+								"sink": {
+									"name": "building"
+								}
+							},
+							{
+								"source": {
+									"name": "calendar_integration"
+								},
+								"sink": {
+									"name": "calendar_integration"
+								}
+							},
+							{
+								"source": {
+									"name": "city"
+								},
+								"sink": {
+									"name": "city"
+								}
+							},
+							{
+								"source": {
+									"name": "company"
+								},
+								"sink": {
+									"name": "company"
+								}
+							},
+							{
+								"source": {
+									"name": "cost_center"
+								},
+								"sink": {
+									"name": "cost_center"
+								}
+							},
+							{
+								"source": {
+									"name": "country"
+								},
+								"sink": {
+									"name": "country"
+								}
+							},
+							{
+								"source": {
+									"name": "date_format"
+								},
+								"sink": {
+									"name": "date_format"
+								}
+							},
+							{
+								"source": {
+									"name": "default_perspective"
+								},
+								"sink": {
+									"name": "default_perspective"
+								}
+							},
+							{
+								"source": {
+									"name": "department"
+								},
+								"sink": {
+									"name": "department"
+								}
+							},
+							{
+								"source": {
+									"name": "email"
+								},
+								"sink": {
+									"name": "email"
+								}
+							},
+							{
+								"source": {
+									"name": "employee_number"
+								},
+								"sink": {
+									"name": "employee_number"
+								}
+							},
+							{
+								"source": {
+									"name": "enable_multifactor_authn"
+								},
+								"sink": {
+									"name": "enable_multifactor_authn"
+								}
+							},
+							{
+								"source": {
+									"name": "failed_attempts"
+								},
+								"sink": {
+									"name": "failed_attempts"
+								}
+							},
+							{
+								"source": {
+									"name": "fax"
+								},
+								"sink": {
+									"name": "fax"
+								}
+							},
+							{
+								"source": {
+									"name": "federated_id"
+								},
+								"sink": {
+									"name": "federated_id"
+								}
+							},
+							{
+								"source": {
+									"name": "first_name"
+								},
+								"sink": {
+									"name": "first_name"
+								}
+							},
+							{
+								"source": {
+									"name": "gender"
+								},
+								"sink": {
+									"name": "gender"
+								}
+							},
+							{
+								"source": {
+									"name": "home_phone"
+								},
+								"sink": {
+									"name": "home_phone"
+								}
+							},
+							{
+								"source": {
+									"name": "identity_type"
+								},
+								"sink": {
+									"name": "identity_type"
+								}
+							},
+							{
+								"source": {
+									"name": "internal_integration_user"
+								},
+								"sink": {
+									"name": "internal_integration_user"
+								}
+							},
+							{
+								"source": {
+									"name": "introduction"
+								},
+								"sink": {
+									"name": "introduction"
+								}
+							},
+							{
+								"source": {
+									"name": "last_login"
+								},
+								"sink": {
+									"name": "last_login"
+								}
+							},
+							{
+								"source": {
+									"name": "last_login_time"
+								},
+								"sink": {
+									"name": "last_login_time"
+								}
+							},
+							{
+								"source": {
+									"name": "last_name"
+								},
+								"sink": {
+									"name": "last_name"
+								}
+							},
+							{
+								"source": {
+									"name": "ldap_server"
+								},
+								"sink": {
+									"name": "ldap_server"
+								}
+							},
+							{
+								"source": {
+									"name": "location"
+								},
+								"sink": {
+									"name": "location"
+								}
+							},
+							{
+								"source": {
+									"name": "locked_out"
+								},
+								"sink": {
+									"name": "locked_out"
+								}
+							},
+							{
+								"source": {
+									"name": "manager"
+								},
+								"sink": {
+									"name": "manager"
+								}
+							},
+							{
+								"source": {
+									"name": "manager_hp1"
+								},
+								"sink": {
+									"name": "manager_hp1"
+								}
+							},
+							{
+								"source": {
+									"name": "middle_name"
+								},
+								"sink": {
+									"name": "middle_name"
+								}
+							},
+							{
+								"source": {
+									"name": "mobile_phone"
+								},
+								"sink": {
+									"name": "mobile_phone"
+								}
+							},
+							{
+								"source": {
+									"name": "name"
+								},
+								"sink": {
+									"name": "name"
+								}
+							},
+							{
+								"source": {
+									"name": "notification"
+								},
+								"sink": {
+									"name": "notification"
+								}
+							},
+							{
+								"source": {
+									"name": "password_needs_reset"
+								},
+								"sink": {
+									"name": "password_needs_reset"
+								}
+							},
+							{
+								"source": {
+									"name": "phone"
+								},
+								"sink": {
+									"name": "phone"
+								}
+							},
+							{
+								"source": {
+									"name": "photo"
+								},
+								"sink": {
+									"name": "photo"
+								}
+							},
+							{
+								"source": {
+									"name": "preferred_language"
+								},
+								"sink": {
+									"name": "preferred_language"
+								}
+							},
+							{
+								"source": {
+									"name": "roles"
+								},
+								"sink": {
+									"name": "roles"
+								}
+							},
+							{
+								"source": {
+									"name": "schedule"
+								},
+								"sink": {
+									"name": "schedule"
+								}
+							},
+							{
+								"source": {
+									"name": "source"
+								},
+								"sink": {
+									"name": "source"
+								}
+							},
+							{
+								"source": {
+									"name": "sso_source"
+								},
+								"sink": {
+									"name": "sso_source"
+								}
+							},
+							{
+								"source": {
+									"name": "state"
+								},
+								"sink": {
+									"name": "state"
+								}
+							},
+							{
+								"source": {
+									"name": "street"
+								},
+								"sink": {
+									"name": "street"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_class_name"
+								},
+								"sink": {
+									"name": "sys_class_name"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_created_by"
+								},
+								"sink": {
+									"name": "sys_created_by"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_created_on"
+								},
+								"sink": {
+									"name": "sys_created_on"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_domain"
+								},
+								"sink": {
+									"name": "sys_domain"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_domain_path"
+								},
+								"sink": {
+									"name": "sys_domain_path"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_id"
+								},
+								"sink": {
+									"name": "sys_id"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_mod_count"
+								},
+								"sink": {
+									"name": "sys_mod_count"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_updated_by"
+								},
+								"sink": {
+									"name": "sys_updated_by"
+								}
+							},
+							{
+								"source": {
+									"name": "sys_updated_on"
+								},
+								"sink": {
+									"name": "sys_updated_on"
+								}
+							},
+							{
+								"source": {
+									"name": "time_format"
+								},
+								"sink": {
+									"name": "time_format"
+								}
+							},
+							{
+								"source": {
+									"name": "time_zone"
+								},
+								"sink": {
+									"name": "time_zone"
+								}
+							},
+							{
+								"source": {
+									"name": "title"
+								},
+								"sink": {
+									"name": "title"
+								}
+							},
+							{
+								"source": {
+									"name": "user_name"
+								},
+								"sink": {
+									"name": "user_name"
+								}
+							},
+							{
+								"source": {
+									"name": "user_password"
+								},
+								"sink": {
+									"name": "user_password"
+								}
+							},
+							{
+								"source": {
+									"name": "u_address_code"
+								},
+								"sink": {
+									"name": "u_address_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_anaplan_obtain_license"
+								},
+								"sink": {
+									"name": "u_anaplan_obtain_license"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_code_1"
+								},
+								"sink": {
+									"name": "u_client_code_1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_code_2"
+								},
+								"sink": {
+									"name": "u_client_code_2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_code_3"
+								},
+								"sink": {
+									"name": "u_client_code_3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_name_1_en"
+								},
+								"sink": {
+									"name": "u_client_name_1_en"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_name_1_ja"
+								},
+								"sink": {
+									"name": "u_client_name_1_ja"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_name_2_en"
+								},
+								"sink": {
+									"name": "u_client_name_2_en"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_name_2_ja"
+								},
+								"sink": {
+									"name": "u_client_name_2_ja"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_name_3_en"
+								},
+								"sink": {
+									"name": "u_client_name_3_en"
+								}
+							},
+							{
+								"source": {
+									"name": "u_client_name_3_ja"
+								},
+								"sink": {
+									"name": "u_client_name_3_ja"
+								}
+							},
+							{
+								"source": {
+									"name": "u_external_user"
+								},
+								"sink": {
+									"name": "u_external_user"
+								}
+							},
+							{
+								"source": {
+									"name": "u_external_user_employee_number"
+								},
+								"sink": {
+									"name": "u_external_user_employee_number"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_code_1"
+								},
+								"sink": {
+									"name": "u_idm_organization_code_1"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_code_2"
+								},
+								"sink": {
+									"name": "u_idm_organization_code_2"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_code_3"
+								},
+								"sink": {
+									"name": "u_idm_organization_code_3"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_name_1_en"
+								},
+								"sink": {
+									"name": "u_idm_organization_name_1_en"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_name_1_ja"
+								},
+								"sink": {
+									"name": "u_idm_organization_name_1_ja"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_name_2_en"
+								},
+								"sink": {
+									"name": "u_idm_organization_name_2_en"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_name_2_ja"
+								},
+								"sink": {
+									"name": "u_idm_organization_name_2_ja"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_name_3_en"
+								},
+								"sink": {
+									"name": "u_idm_organization_name_3_en"
+								}
+							},
+							{
+								"source": {
+									"name": "u_idm_organization_name_3_ja"
+								},
+								"sink": {
+									"name": "u_idm_organization_name_3_ja"
+								}
+							},
+							{
+								"source": {
+									"name": "u_it_expenses_business_area_code"
+								},
+								"sink": {
+									"name": "u_it_expenses_business_area_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_it_expenses_client_code"
+								},
+								"sink": {
+									"name": "u_it_expenses_client_code"
+								}
+							},
+							{
+								"source": {
+									"name": "u_mbk_logon_id"
+								},
+								"sink": {
+									"name": "u_mbk_logon_id"
+								}
+							},
+							{
+								"source": {
+									"name": "vip"
+								},
+								"sink": {
+									"name": "vip"
+								}
+							},
+							{
+								"source": {
+									"name": "web_service_access_only"
+								},
+								"sink": {
+									"name": "web_service_access_only"
+								}
+							},
+							{
+								"source": {
+									"name": "zip"
+								},
+								"sink": {
+									"name": "zip"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SBTIMP0184_pipeline01_dataset01",
+						"type": "DatasetReference",
+						"parameters": {
+							"sn_table_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SBTIMP0184_pipeline01_dataset02",
+						"type": "DatasetReference",
+						"parameters": {
+							"dir": {
+								"value": "@pipeline().parameters.tmp_dir",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.sn_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "SBTIMP0184-pipeline01-excutePipeline01",
+				"description": "取込パイプライン02を呼び出すアクティビティ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "SBTIMP0184-pipeline01-copy01",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "SBTIMP0184-pipeline02",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"tmp_dir": {
+							"value": "@pipeline().parameters.tmp_dir",
+							"type": "Expression"
+						},
+						"tmp_file_name": {
+							"value": "@pipeline().parameters.sn_table_name",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"policy": {
+			"elapsedTimeMetric": {
+				"duration": "0.01:00:00"
+			}
+		},
+		"parameters": {
+			"tmp_dir": {
+				"type": "string",
+				"defaultValue": "tmp/sys_user"
+			},
+			"sn_table_name": {
+				"type": "string",
+				"defaultValue": "sys_user"
+			}
+		},
+		"folder": {
+			"name": "IMP/ringi"
+		},
+		"annotations": []
+	}
+}

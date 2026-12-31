@@ -1,0 +1,27 @@
+{
+	"name": "SBTIMP0204_pipeline02_dataset03",
+	"properties": {
+		"description": "一時ファイル一覧を取得するためのデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "shmiraicontainer01"
+			}
+		}
+	}
+}

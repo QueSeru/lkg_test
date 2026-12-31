@@ -1,0 +1,78 @@
+{
+	"name": "SBTIMP0077_pipeline01_dataset01",
+	"properties": {
+		"description": "ServiceNowから取得したデータを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_ServiceNow_invpr001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"sn_table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "ServiceNowV2Object",
+		"schema": [
+			{
+				"name": "x_classification_control_number",
+				"type": "String"
+			},
+			{
+				"name": "x_list_control",
+				"type": "String"
+			},
+			{
+				"name": "x_cargo_item_no",
+				"type": "String"
+			},
+			{
+				"name": "x_catch_all_control",
+				"type": "String"
+			},
+			{
+				"name": "x_attached_table_no2",
+				"type": "String"
+			},
+			{
+				"name": "x_attached_table_no2_item_no",
+				"type": "String"
+			},
+			{
+				"name": "x_hs_code_6digits",
+				"type": "String"
+			},
+			{
+				"name": "x_us_products",
+				"type": "String"
+			},
+			{
+				"name": "x_cargo_technology",
+				"type": "String"
+			},
+			{
+				"name": "x_transaction_review_management_number",
+				"type": "String"
+			},
+			{
+				"name": "x_profit_center",
+				"type": "String"
+			},
+			{
+				"name": "x_delete_flag",
+				"type": "String"
+			},
+			{
+				"name": "sys_created_on",
+				"type": "DateTime"
+			}
+		],
+		"typeProperties": {
+			"tableName": {
+				"value": "@dataset().sn_table_name",
+				"type": "Expression"
+			},
+			"valueType": "actual"
+		}
+	}
+}

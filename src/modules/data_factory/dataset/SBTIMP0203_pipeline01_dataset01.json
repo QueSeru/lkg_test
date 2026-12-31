@@ -1,0 +1,1461 @@
+{
+	"name": "SBTIMP0203_pipeline01_dataset01",
+	"properties": {
+		"description": "一時ファイルを定義するデータセット",
+		"linkedServiceName": {
+			"referenceName": "SCP_1_ADFLinkedServices_Blob001_Dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"dir": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().dir",
+					"type": "Expression"
+				},
+				"container": "shmiraicontainer01"
+			},
+			"columnDelimiter": "\t",
+			"encodingName": "UTF-8",
+			"escapeChar": "",
+			"firstRowAsHeader": false,
+			"quoteChar": ""
+		},
+		"schema": [
+			{
+				"name": "MANDT",
+				"type": "string"
+			},
+			{
+				"name": "BUKRS",
+				"type": "string"
+			},
+			{
+				"name": "BELNR",
+				"type": "string"
+			},
+			{
+				"name": "GJAHR",
+				"type": "string"
+			},
+			{
+				"name": "BUZEI",
+				"type": "string"
+			},
+			{
+				"name": "BLART",
+				"type": "string"
+			},
+			{
+				"name": "BLDAT",
+				"type": "string"
+			},
+			{
+				"name": "BUDAT",
+				"type": "string"
+			},
+			{
+				"name": "MONAT",
+				"type": "string"
+			},
+			{
+				"name": "CPUDT",
+				"type": "string"
+			},
+			{
+				"name": "CPUTM",
+				"type": "string"
+			},
+			{
+				"name": "AEDAT",
+				"type": "string"
+			},
+			{
+				"name": "UPDDT",
+				"type": "string"
+			},
+			{
+				"name": "WWERT",
+				"type": "string"
+			},
+			{
+				"name": "USNAM",
+				"type": "string"
+			},
+			{
+				"name": "TCODE",
+				"type": "string"
+			},
+			{
+				"name": "BVORG",
+				"type": "string"
+			},
+			{
+				"name": "XBLNR",
+				"type": "string"
+			},
+			{
+				"name": "DBBLG",
+				"type": "string"
+			},
+			{
+				"name": "STBLG",
+				"type": "string"
+			},
+			{
+				"name": "STJAH",
+				"type": "string"
+			},
+			{
+				"name": "BKTXT",
+				"type": "string"
+			},
+			{
+				"name": "WAERS",
+				"type": "string"
+			},
+			{
+				"name": "KURSF",
+				"type": "string"
+			},
+			{
+				"name": "AUGDT",
+				"type": "string"
+			},
+			{
+				"name": "BSCHL",
+				"type": "string"
+			},
+			{
+				"name": "KOART",
+				"type": "string"
+			},
+			{
+				"name": "SHKZG",
+				"type": "string"
+			},
+			{
+				"name": "GSBER",
+				"type": "string"
+			},
+			{
+				"name": "MWSKZ",
+				"type": "string"
+			},
+			{
+				"name": "DMBTR",
+				"type": "string"
+			},
+			{
+				"name": "WRBTR",
+				"type": "string"
+			},
+			{
+				"name": "HWBAS",
+				"type": "string"
+			},
+			{
+				"name": "FWBAS",
+				"type": "string"
+			},
+			{
+				"name": "VALUT",
+				"type": "string"
+			},
+			{
+				"name": "ZUONR",
+				"type": "string"
+			},
+			{
+				"name": "SGTXT",
+				"type": "string"
+			},
+			{
+				"name": "HKONT",
+				"type": "string"
+			},
+			{
+				"name": "KUNNR",
+				"type": "string"
+			},
+			{
+				"name": "LIFNR",
+				"type": "string"
+			},
+			{
+				"name": "ZFBDT",
+				"type": "string"
+			},
+			{
+				"name": "ZLSCH",
+				"type": "string"
+			},
+			{
+				"name": "ZLSPR",
+				"type": "string"
+			},
+			{
+				"name": "MATNR",
+				"type": "string"
+			},
+			{
+				"name": "MENGE",
+				"type": "string"
+			},
+			{
+				"name": "MEINS",
+				"type": "string"
+			},
+			{
+				"name": "VPTNR",
+				"type": "string"
+			},
+			{
+				"name": "UZAWE",
+				"type": "string"
+			},
+			{
+				"name": "XREF1",
+				"type": "string"
+			},
+			{
+				"name": "XREF3",
+				"type": "string"
+			},
+			{
+				"name": "KIDNO",
+				"type": "string"
+			},
+			{
+				"name": "PARGB",
+				"type": "string"
+			},
+			{
+				"name": "IDXSP",
+				"type": "string"
+			},
+			{
+				"name": "FKBER",
+				"type": "string"
+			},
+			{
+				"name": "KEDPN",
+				"type": "string"
+			},
+			{
+				"name": "DNPYN",
+				"type": "string"
+			},
+			{
+				"name": "DNPGN",
+				"type": "string"
+			},
+			{
+				"name": "DNPYD",
+				"type": "string"
+			},
+			{
+				"name": "SAITO",
+				"type": "string"
+			},
+			{
+				"name": "INSUU",
+				"type": "string"
+			},
+			{
+				"name": "NIUKN",
+				"type": "string"
+			},
+			{
+				"name": "NIUKC",
+				"type": "string"
+			},
+			{
+				"name": "KAIGN",
+				"type": "string"
+			},
+			{
+				"name": "KNSHN",
+				"type": "string"
+			},
+			{
+				"name": "UKBSK",
+				"type": "string"
+			},
+			{
+				"name": "SUITN",
+				"type": "string"
+			},
+			{
+				"name": "SHHNC",
+				"type": "string"
+			},
+			{
+				"name": "SHHNM",
+				"type": "string"
+			},
+			{
+				"name": "SNPOU",
+				"type": "string"
+			},
+			{
+				"name": "SENNM",
+				"type": "string"
+			},
+			{
+				"name": "AITKM",
+				"type": "string"
+			},
+			{
+				"name": "TIAIC",
+				"type": "string"
+			},
+			{
+				"name": "TNTOC",
+				"type": "string"
+			},
+			{
+				"name": "NYSHN",
+				"type": "string"
+			},
+			{
+				"name": "NYSHD",
+				"type": "string"
+			},
+			{
+				"name": "URMSN",
+				"type": "string"
+			},
+			{
+				"name": "URMGN",
+				"type": "string"
+			},
+			{
+				"name": "URMSD",
+				"type": "string"
+			},
+			{
+				"name": "HIRIT",
+				"type": "string"
+			},
+			{
+				"name": "HINSHC",
+				"type": "string"
+			},
+			{
+				"name": "MNK2D",
+				"type": "string"
+			},
+			{
+				"name": "KRBTK",
+				"type": "string"
+			},
+			{
+				"name": "SURY1",
+				"type": "string"
+			},
+			{
+				"name": "TNKAA",
+				"type": "string"
+			},
+			{
+				"name": "KAIRN",
+				"type": "string"
+			},
+			{
+				"name": "DRKIN",
+				"type": "string"
+			},
+			{
+				"name": "KAJIK",
+				"type": "string"
+			},
+			{
+				"name": "RYHIN",
+				"type": "string"
+			},
+			{
+				"name": "RSHSN",
+				"type": "string"
+			},
+			{
+				"name": "LCNUM",
+				"type": "string"
+			},
+			{
+				"name": "ZAIMN",
+				"type": "string"
+			},
+			{
+				"name": "AGEKN",
+				"type": "string"
+			},
+			{
+				"name": "TUMIN",
+				"type": "string"
+			},
+			{
+				"name": "BLDAY",
+				"type": "string"
+			},
+			{
+				"name": "SKKRN",
+				"type": "string"
+			},
+			{
+				"name": "KISND",
+				"type": "string"
+			},
+			{
+				"name": "KTSSN",
+				"type": "string"
+			},
+			{
+				"name": "KOART1",
+				"type": "string"
+			},
+			{
+				"name": "SKSYK",
+				"type": "string"
+			},
+			{
+				"name": "KESKK",
+				"type": "string"
+			},
+			{
+				"name": "KEJKK",
+				"type": "string"
+			},
+			{
+				"name": "HSZIK",
+				"type": "string"
+			},
+			{
+				"name": "KIJNK",
+				"type": "string"
+			},
+			{
+				"name": "UKWTD",
+				"type": "string"
+			},
+			{
+				"name": "BTNTC",
+				"type": "string"
+			},
+			{
+				"name": "NIU2C",
+				"type": "string"
+			},
+			{
+				"name": "NIS2C",
+				"type": "string"
+			},
+			{
+				"name": "INVCC",
+				"type": "string"
+			},
+			{
+				"name": "INVCA",
+				"type": "string"
+			},
+			{
+				"name": "KESNM",
+				"type": "string"
+			},
+			{
+				"name": "TSMIK",
+				"type": "string"
+			},
+			{
+				"name": "SHSKC",
+				"type": "string"
+			},
+			{
+				"name": "SSSKC",
+				"type": "string"
+			},
+			{
+				"name": "SMKCC",
+				"type": "string"
+			},
+			{
+				"name": "GNKCC",
+				"type": "string"
+			},
+			{
+				"name": "THKIK",
+				"type": "string"
+			},
+			{
+				"name": "BBTHK",
+				"type": "string"
+			},
+			{
+				"name": "NSSKC",
+				"type": "string"
+			},
+			{
+				"name": "TNTKC",
+				"type": "string"
+			},
+			{
+				"name": "KOSNK",
+				"type": "string"
+			},
+			{
+				"name": "SKIGN",
+				"type": "string"
+			},
+			{
+				"name": "MDKNY",
+				"type": "string"
+			},
+			{
+				"name": "MDKDN",
+				"type": "string"
+			},
+			{
+				"name": "MDKLN",
+				"type": "string"
+			},
+			{
+				"name": "KSAIC",
+				"type": "string"
+			},
+			{
+				"name": "ZSSFC",
+				"type": "string"
+			},
+			{
+				"name": "EDPYN",
+				"type": "string"
+			},
+			{
+				"name": "EDPNY",
+				"type": "string"
+			},
+			{
+				"name": "EDPLN",
+				"type": "string"
+			},
+			{
+				"name": "SOKNK",
+				"type": "string"
+			},
+			{
+				"name": "NBIKK",
+				"type": "string"
+			},
+			{
+				"name": "NBIKS",
+				"type": "string"
+			},
+			{
+				"name": "CLASC",
+				"type": "string"
+			},
+			{
+				"name": "CLSTM",
+				"type": "string"
+			},
+			{
+				"name": "TWTPC",
+				"type": "string"
+			},
+			{
+				"name": "TWGPC",
+				"type": "string"
+			},
+			{
+				"name": "STEPC",
+				"type": "string"
+			},
+			{
+				"name": "TWMDC",
+				"type": "string"
+			},
+			{
+				"name": "BRTHSC",
+				"type": "string"
+			},
+			{
+				"name": "SFNCD",
+				"type": "string"
+			},
+			{
+				"name": "SYIDX",
+				"type": "string"
+			},
+			{
+				"name": "KIKTOK",
+				"type": "string"
+			},
+			{
+				"name": "BLNUMB",
+				"type": "string"
+			},
+			{
+				"name": "KNSMK",
+				"type": "string"
+			},
+			{
+				"name": "SFNNUM",
+				"type": "string"
+			},
+			{
+				"name": "SFNEDB",
+				"type": "string"
+			},
+			{
+				"name": "SFNRRB",
+				"type": "string"
+			},
+			{
+				"name": "TANMF",
+				"type": "string"
+			},
+			{
+				"name": "KSKMK",
+				"type": "string"
+			},
+			{
+				"name": "KKSFKN",
+				"type": "string"
+			},
+			{
+				"name": "MSSKN",
+				"type": "string"
+			},
+			{
+				"name": "MSSGN",
+				"type": "string"
+			},
+			{
+				"name": "IFFLG",
+				"type": "string"
+			},
+			{
+				"name": "YAENYCYM",
+				"type": "string"
+			},
+			{
+				"name": "YAEBSHCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEGYONO",
+				"type": "string"
+			},
+			{
+				"name": "YAEMSINO",
+				"type": "string"
+			},
+			{
+				"name": "YAEKJACD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKJOCD",
+				"type": "string"
+			},
+			{
+				"name": "YAENYCYD",
+				"type": "string"
+			},
+			{
+				"name": "YAEHKKDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEDNSHU",
+				"type": "string"
+			},
+			{
+				"name": "YAEDNPNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEBMTRN",
+				"type": "string"
+			},
+			{
+				"name": "YAESBMTN",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSTKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEKEKEY",
+				"type": "string"
+			},
+			{
+				"name": "YAEDRENK",
+				"type": "string"
+			},
+			{
+				"name": "YAECRENK",
+				"type": "string"
+			},
+			{
+				"name": "YAEDRGAI",
+				"type": "string"
+			},
+			{
+				"name": "YAECRGAI",
+				"type": "string"
+			},
+			{
+				"name": "YAEDPTKY",
+				"type": "string"
+			},
+			{
+				"name": "YAEMSTKY",
+				"type": "string"
+			},
+			{
+				"name": "YAEHKBCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKHBCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKKBCD",
+				"type": "string"
+			},
+			{
+				"name": "YAESMBCD",
+				"type": "string"
+			},
+			{
+				"name": "YAETSBCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEOKACD",
+				"type": "string"
+			},
+			{
+				"name": "YAEOKOCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSSCD",
+				"type": "string"
+			},
+			{
+				"name": "YAETTSID",
+				"type": "string"
+			},
+			{
+				"name": "YAETTSNM",
+				"type": "string"
+			},
+			{
+				"name": "YAEPHNNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEKZIKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEEDNKB",
+				"type": "string"
+			},
+			{
+				"name": "YAECCLMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEFLAGA",
+				"type": "string"
+			},
+			{
+				"name": "YAEORGDS",
+				"type": "string"
+			},
+			{
+				"name": "YAEORGNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEKYKNO",
+				"type": "string"
+			},
+			{
+				"name": "YAESNBCD",
+				"type": "string"
+			},
+			{
+				"name": "YAESMKCC",
+				"type": "string"
+			},
+			{
+				"name": "YAEGNKCC",
+				"type": "string"
+			},
+			{
+				"name": "YAEBMSCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEUKYNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEKKYNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEUBMTN",
+				"type": "string"
+			},
+			{
+				"name": "YAEUSBTN",
+				"type": "string"
+			},
+			{
+				"name": "YAEKBMTN",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSBTN",
+				"type": "string"
+			},
+			{
+				"name": "YAEUKWDY",
+				"type": "string"
+			},
+			{
+				"name": "YAESKYNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEINCNO",
+				"type": "string"
+			},
+			{
+				"name": "YAESENNA",
+				"type": "string"
+			},
+			{
+				"name": "YAEKNICD",
+				"type": "string"
+			},
+			{
+				"name": "YAERSSKB",
+				"type": "string"
+			},
+			{
+				"name": "YAELC_NO",
+				"type": "string"
+			},
+			{
+				"name": "YAEMNTCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKNSMA",
+				"type": "string"
+			},
+			{
+				"name": "YAEURFNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSKNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEGSKMK",
+				"type": "string"
+			},
+			{
+				"name": "YAENYKNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEHBBRS",
+				"type": "string"
+			},
+			{
+				"name": "YAEHSBRS",
+				"type": "string"
+			},
+			{
+				"name": "YAEKIKAK",
+				"type": "string"
+			},
+			{
+				"name": "YAESRTCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEDRSRY",
+				"type": "string"
+			},
+			{
+				"name": "YAECRSRY",
+				"type": "string"
+			},
+			{
+				"name": "YAEISTCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEDRINS",
+				"type": "string"
+			},
+			{
+				"name": "YAECRINS",
+				"type": "string"
+			},
+			{
+				"name": "YAEUYTKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEZIKKB",
+				"type": "string"
+			},
+			{
+				"name": "YAETGTNO",
+				"type": "string"
+			},
+			{
+				"name": "YAETUBRS",
+				"type": "string"
+			},
+			{
+				"name": "YAETUSRS",
+				"type": "string"
+			},
+			{
+				"name": "YAETFBRS",
+				"type": "string"
+			},
+			{
+				"name": "YAETFSRS",
+				"type": "string"
+			},
+			{
+				"name": "YAEUGBRS",
+				"type": "string"
+			},
+			{
+				"name": "YAEUGSRS",
+				"type": "string"
+			},
+			{
+				"name": "YAEAZTMK",
+				"type": "string"
+			},
+			{
+				"name": "YAETAKCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKZTMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEMSTMK",
+				"type": "string"
+			},
+			{
+				"name": "YAETTTMK",
+				"type": "string"
+			},
+			{
+				"name": "YAETGTKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEUTSKB",
+				"type": "string"
+			},
+			{
+				"name": "YAETGWDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEWTKDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSICD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSKDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEKASYD",
+				"type": "string"
+			},
+			{
+				"name": "YAESIHYD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKEJMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEHSTMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEKESMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSKCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEHKHKY",
+				"type": "string"
+			},
+			{
+				"name": "YAEHKHCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEBMKCD",
+				"type": "string"
+			},
+			{
+				"name": "YAERIKDY",
+				"type": "string"
+			},
+			{
+				"name": "YAESIJCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKKTCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEVALDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEKASDY",
+				"type": "string"
+			},
+			{
+				"name": "YAENYKDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEFRKDY",
+				"type": "string"
+			},
+			{
+				"name": "YAESHRDY",
+				"type": "string"
+			},
+			{
+				"name": "YAENHBCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEGNKCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEGKRNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEKISCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKRICD",
+				"type": "string"
+			},
+			{
+				"name": "YAEGENCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKOZCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEJTKKB",
+				"type": "string"
+			},
+			{
+				"name": "YAECHTCD",
+				"type": "string"
+			},
+			{
+				"name": "YAESETDY",
+				"type": "string"
+			},
+			{
+				"name": "YAETTIDY",
+				"type": "string"
+			},
+			{
+				"name": "YAETTSDY",
+				"type": "string"
+			},
+			{
+				"name": "YAETKSKB",
+				"type": "string"
+			},
+			{
+				"name": "YAESKKCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEJIKDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEHTKMK",
+				"type": "string"
+			},
+			{
+				"name": "YAETUKCD",
+				"type": "string"
+			},
+			{
+				"name": "YAETNRCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEDPDCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKEJRT",
+				"type": "string"
+			},
+			{
+				"name": "YAEKJRKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEKESRT",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSRKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEOKRKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEIKRKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEKURSF",
+				"type": "string"
+			},
+			{
+				"name": "YAEBILNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEMBKNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEYTHMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEYTHRR",
+				"type": "string"
+			},
+			{
+				"name": "YAEYTJSB",
+				"type": "string"
+			},
+			{
+				"name": "YAEYTSDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEKYEMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEYSKNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEYSKCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKRFMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEKYYNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEYKKRT",
+				"type": "string"
+			},
+			{
+				"name": "YAESPYKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEKYGKG",
+				"type": "string"
+			},
+			{
+				"name": "YAEKYRKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEKYTRR",
+				"type": "string"
+			},
+			{
+				"name": "YAEGKYNO",
+				"type": "string"
+			},
+			{
+				"name": "YAERIRIT",
+				"type": "string"
+			},
+			{
+				"name": "YAEGPEKG",
+				"type": "string"
+			},
+			{
+				"name": "YAEVALUT",
+				"type": "string"
+			},
+			{
+				"name": "YAESSNDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEDYCNT",
+				"type": "string"
+			},
+			{
+				"name": "YAERSSCD",
+				"type": "string"
+			},
+			{
+				"name": "YAERSTCD",
+				"type": "string"
+			},
+			{
+				"name": "YAESHZZR",
+				"type": "string"
+			},
+			{
+				"name": "YAESZKHG",
+				"type": "string"
+			},
+			{
+				"name": "YAESZHKB",
+				"type": "string"
+			},
+			{
+				"name": "YAESZZKB",
+				"type": "string"
+			},
+			{
+				"name": "YAESUSKB",
+				"type": "string"
+			},
+			{
+				"name": "YAESMKJC",
+				"type": "string"
+			},
+			{
+				"name": "YAEKOKCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEKCTMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEKTMCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEIVTCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEIVENK",
+				"type": "string"
+			},
+			{
+				"name": "YAEIVGAI",
+				"type": "string"
+			},
+			{
+				"name": "YAEKSNRT",
+				"type": "string"
+			},
+			{
+				"name": "YAEMIGCD",
+				"type": "string"
+			},
+			{
+				"name": "YAEMIGSB",
+				"type": "string"
+			},
+			{
+				"name": "YAETSIKB",
+				"type": "string"
+			},
+			{
+				"name": "YAESSKY1",
+				"type": "string"
+			},
+			{
+				"name": "YAESSKY2",
+				"type": "string"
+			},
+			{
+				"name": "YAESSKY3",
+				"type": "string"
+			},
+			{
+				"name": "YAESEKY1",
+				"type": "string"
+			},
+			{
+				"name": "YAESEKY2",
+				"type": "string"
+			},
+			{
+				"name": "YAESEKY3",
+				"type": "string"
+			},
+			{
+				"name": "YAEYJKKY",
+				"type": "string"
+			},
+			{
+				"name": "YAEEGKID",
+				"type": "string"
+			},
+			{
+				"name": "YAEDSSKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEDPUDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEDPDGB",
+				"type": "string"
+			},
+			{
+				"name": "YAEDUSKB",
+				"type": "string"
+			},
+			{
+				"name": "YAEKJDNS",
+				"type": "string"
+			},
+			{
+				"name": "YAEKJDNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEKJNDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEKJVDY",
+				"type": "string"
+			},
+			{
+				"name": "YAEYKSMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEZDKJN",
+				"type": "string"
+			},
+			{
+				"name": "YAEMTRKB",
+				"type": "string"
+			},
+			{
+				"name": "YAERJHKB",
+				"type": "string"
+			},
+			{
+				"name": "YAESNMMK",
+				"type": "string"
+			},
+			{
+				"name": "YAEMHHMK",
+				"type": "string"
+			},
+			{
+				"name": "YAENTZMK",
+				"type": "string"
+			},
+			{
+				"name": "YAESMMNO",
+				"type": "string"
+			},
+			{
+				"name": "YAEHKHHR",
+				"type": "string"
+			},
+			{
+				"name": "YAETSHSR",
+				"type": "string"
+			},
+			{
+				"name": "YAELCCKB",
+				"type": "string"
+			},
+			{
+				"name": "YAETTBCD",
+				"type": "string"
+			},
+			{
+				"name": "YAESMKTK",
+				"type": "string"
+			}
+		]
+	}
+}

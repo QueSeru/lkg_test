@@ -1,0 +1,64 @@
+{
+	"name": "SBTIMP0111_pipeline01_dataFlow01",
+	"properties": {
+		"description": "一時ファイルから基軸ファイルを作成し、取込側基軸ファイル領域に格納するアクティビティ",
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0111_pipeline01_dataset01",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0111Pipeline01DataFlow01Source01",
+					"description": "一時ファイルを読込む"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "SBTIMP0111_pipeline01_dataset02",
+						"type": "DatasetReference"
+					},
+					"name": "SBTIMP0111Pipeline01DataFlow01Sink01",
+					"description": "取込側基軸ファイルを出力する"
+				}
+			],
+			"transformations": [],
+			"scriptLines": [
+				"parameters{",
+				"     core_file_name as string,",
+				"     core_file_header as string",
+				"}",
+				"source(output(",
+				"          TOTAL_FISCAL_PERIOD as string,",
+				"          CON_FISCAL_PERIOD as string,",
+				"          TOTAL_SEQ_CD as string,",
+				"          CO_TOTAL_REPORT_KBN as string,",
+				"          CO_TOTAL_DATA_KBN as string,",
+				"          CON_COMPANY_KBN as string,",
+				"          CO_COMPANY_CODE as string,",
+				"          CO_BRANCH_CD as string,",
+				"          ACCOUNT_CD as string,",
+				"          ACCOUNT_SUB_CD as string,",
+				"          CON_ADJ_AMOUNT_JPY as string,",
+				"          COMPANY_NM_ABBR as string,",
+				"          COMPANY_NM_ABBR_EN as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 1) ~> SBTIMP0111Pipeline01DataFlow01Source01",
+				"SBTIMP0111Pipeline01DataFlow01Source01 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:[($core_file_name)],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     quoteAll: true,",
+				"     header: (array($core_file_header)),",
+				"     saveOrder: 1,",
+				"     partitionBy('hash', 1)) ~> SBTIMP0111Pipeline01DataFlow01Sink01"
+			]
+		}
+	}
+}
