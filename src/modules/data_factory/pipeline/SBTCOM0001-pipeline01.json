@@ -1,7 +1,7 @@
 {
 	"name": "SBTCOM0001-pipeline01",
 	"properties": {
-		"description": "削除判定パイプライン",
+		"description": "削除判定パイプライン ",
 		"activities": [
 			{
 				"name": "SBTCOM0001-pipeline01-web01",
